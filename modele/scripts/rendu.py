@@ -109,7 +109,7 @@ def shoot(name,az,target,scale,res,el=0,smp=24,ligne=.0034,bg=(222,240,253)):
         S=setup(res);D=mats(tuple(L),mode=='ombre');scene(D,mode,ligne);cam(az,target,scale,el);S.cycles.samples=smp
         if mode=='masque':
             l=bpy.data.objects.new('s',bpy.data.lights.new('s','SUN'));l.data.energy=3;l.data.angle=0;l.rotation_euler=Vec(-L).to_track_quat('-Z','Y').to_euler();S.collection.objects.link(l);S.cycles.max_bounces=0;S.world.node_tree.nodes['Background'].inputs[0].default_value=(0,0,0,1)
-        S.render.filepath=f'/home/claude/work/v15/_{mode}.png';bpy.ops.render.render(write_still=True);im[mode]=cv2.imread(S.render.filepath,-1).astype(np.float32)
+        S.render.filepath=f'/home/claude/work/v16/_{mode}.png';bpy.ops.render.render(write_still=True);im[mode]=cv2.imread(S.render.filepath,-1).astype(np.float32)
     lit=np.clip((im['masque'][...,:1]-12)/25,0,1);c=im['beau'][...,:3]*lit+im['ombre'][...,:3]*(1-lit);al=im['beau'][...,3:]/255;o=c*al+np.array(bg,np.float32)*(1-al);cv2.imwrite(name+'.png',o.astype(np.uint8));return o.astype(np.uint8)
 
 def gris(name,az,target,scale,res,el=0,smp=24,sans=()):
@@ -124,4 +124,4 @@ def gris(name,az,target,scale,res,el=0,smp=24,sans=()):
         me.materials.append(m);S.collection.objects.link(bpy.data.objects.new(k,me))
     cam(az,target,scale,el);S.cycles.max_bounces=1;S.world.node_tree.nodes['Background'].inputs[0].default_value=(.35,.36,.38,1)
     a=math.radians(az-40);L=Vec((math.sin(a)*.6,-math.cos(a)*.6,.5 if el>=0 else -.2));l=bpy.data.objects.new('s',bpy.data.lights.new('s','SUN'));l.data.energy=3.2;l.rotation_euler=(-L).to_track_quat('-Z','Y').to_euler();S.collection.objects.link(l)
-    S.cycles.samples=smp;S.render.film_transparent=False;S.render.filepath=f'/home/claude/work/v15/{name}.png';bpy.ops.render.render(write_still=True);return cv2.imread(S.render.filepath)[...,:3]
+    S.cycles.samples=smp;S.render.film_transparent=False;S.render.filepath=f'/home/claude/work/v16/{name}.png';bpy.ops.render.render(write_still=True);return cv2.imread(S.render.filepath)[...,:3]

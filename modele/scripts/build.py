@@ -10,8 +10,9 @@ def bassin(Q):
     """fessiers, pli sous-fessier, sillon, bombe du pubis : volumes lisses"""
     Q=Q.copy();x,y,z=Q.T;ax=np.abs(x);tr=ax<.185
     bk=sm(y/.04)*tr;G=lambda v,c,w:np.exp(-((v-c)/w)**2)
-    y+=bk*.011*G(ax,.072,.050)*sm((1.10-z)/.09)*sm((z-.946)/.044)
-    y-=bk*.013*G(z,.942,.017)*G(ax,.062,.055)
+    y+=bk*.011*G(ax,.072,.050)*sm((1.10-z)/.09)*sm((z-.948)/.020)
+    y-=bk*.0085*G(z,.944+.16*np.maximum(0,ax-.045),.0085)*sm((.128-ax)/.055)*sm((ax-.008)/.012)
+    y-=sm(-y/.02)*(z>.60)*(z<.72)*.0050*G(z,.662,.020)*G(ax,.100,.020)
     y-=bk*.015*G(x,0,.012)*sm((z-.965)/.02)*sm((1.09-z)/.035)
     y-=sm(-y/.03)*tr*.007*G(x,0,.026)*G(z,1.004,.024)
     # sillon vertebral, muscles du dos, fossettes, haut du sillon interfessier
@@ -24,7 +25,7 @@ def bassin(Q):
     y+=fr*.0026*G(x,0,.0075)*sm((z-1.150)/.02)*sm((1.275-z)/.02);y+=fr*.0040*G(x,0,.0050)*G(z,1.183,.007)
     y+=fr*.0020*np.exp(-((z-(1.250-.55*(ax-.02)))/.007)**2)*sm((ax-.012)/.02)*sm((.075-ax)/.015)
     # coudes : pointe a l'arriere, creux a l'avant
-    am=(ax>.128)&(z>1.0)&(z<1.32);cz=1.160;cxa=armx(np.array([1.088]))[0];y+=am*sm((y+.004)/.012)*.0065*G(z,cz,.013)*G(ax,cxa,.013);y+=am*sm((-y+.004)/.012)*.0022*G(z,cz+.006,.012)
+    am=(ax>.128)&(z>1.0)&(z<1.32);cz=1.160;cxa=armx(np.array([1.088]))[0];y+=am*sm((y+.004)/.012)*.0090*G(z,cz,.0125)*G(ax,cxa,.013);y+=am*sm((-y+.004)/.012)*.0022*G(z,cz+.006,.012)
     return np.c_[x,y,z]
 Q=bassin(Q);S=Surf(Q,T0)
 zmap=lambda z:float(smooth_tab(np.array([z]),(0,0),(.12,.236),(.36,.485),(.515,.655),(.70,.80),(.842,.976),(.90,1.015),(.99,1.10),(1.10,1.215),(1.24,1.335),(1.30,1.388),(1.335,1.418),(1.38,1.45),(1.42,1.488),(1.5,1.568))[0])
@@ -65,8 +66,8 @@ for t in(.75,.5,.25):
     y=yf+(yb-yf)*t;h=S.ray((0,y,1.03),(0,0,-1));cro.append(vadd(h if h is not None else (0,y,.978)))
 for s in(1,-1):
     half=bot[:19] if s>0 else [bot[(-j)%N] for j in range(19)]
-    zs=[.972,.962,.952,.942,.930,.912,.888,.862,.835];limb(half+cro,[legc(s,q) for q in zs],[(0,0,-1)]*9,6)
-za_src=np.array([1.29,1.265,1.24,1.21,1.18,1.15,1.12,1.10,1.08,1.06,1.04,1.02,1.0,.985,.972])
+    zs=[.972,.964,.957,.951,.946,.940,.930,.912,.888,.862,.835];limb(half+cro,[legc(s,q) for q in zs],[(0,0,-1)]*11,6)
+za_src=np.array([1.29,1.265,1.24,1.21,1.18,1.15,1.125,1.107,1.096,1.0875,1.079,1.069,1.052,1.04,1.02,1.0,.985,.972])
 za=smooth_tab(za_src,(.78,.83),(.985,1.012),(1.05,1.115),(1.10,1.175),(1.24,1.33),(1.30,1.385),(1.34,1.415))
 xa=armx(za_src);ya=smooth_tab(za_src,(.80,-.02),(1.0,-.012),(1.15,.006),(1.32,.008))
 ax_=np.c_[xa,ya,za];tan=np.gradient(ax_,axis=0);tan[0]=(1,0,-.45);tan[1]=(.8,0,-.8)

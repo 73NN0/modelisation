@@ -23,9 +23,9 @@ for g,l in groups.items():
     bpy.context.view_layer.objects.active=l[0]
     if len(l)>1:bpy.ops.object.join()
     l[0].name=g;l[0].data.name=g;l[0].data.calc_loop_triangles();print(g,len(l[0].data.loop_triangles))
-bpy.ops.wm.save_as_mainfile(filepath='/home/claude/work/v15/Mira-V15.blend')
-bpy.ops.export_scene.gltf(filepath='/home/claude/work/v15/Mira-V15.glb',export_vertex_color='ACTIVE',export_all_vertex_colors=True)
-bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath='/home/claude/work/v15/Mira-V15.glb')
+bpy.ops.wm.save_as_mainfile(filepath='/home/claude/work/v16/Mira-V16.blend')
+bpy.ops.export_scene.gltf(filepath='/home/claude/work/v16/Mira-V16.glb',export_vertex_color='ACTIVE',export_all_vertex_colors=True)
+bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath='/home/claude/work/v16/Mira-V16.glb')
 t=0
 for q in bpy.context.scene.objects:
     if q.type=='MESH':q.data.calc_loop_triangles();t+=len(q.data.loop_triangles);print(q.name,[c.name for c in q.data.color_attributes])
