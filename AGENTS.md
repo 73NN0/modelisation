@@ -15,7 +15,7 @@ Ne pas tout lire. Commencer par cette page, puis :
 | Cheveux | guide ch. 11 ; section « Cheveux » plus bas ; `sources/dessins/planche-tete.png` |
 | Corps | `sources/notes/Corps-planches-4-vues.md` ; carnet partie 5 ; guide ch. 6, 9, 10 |
 | Regard, moteur | `modele/scripts/LISEZMOI.md` ; `sources/notes/Mira-V21-regard.md` ; guide 8.3 |
-| Tripo | carnet parties 5 et 6 bis ; `sources/astra/3-smart-mesh/` |
+| Tripo | carnet parties 5 à 6 ter ; `sources/astra/3-smart-mesh/` et `4-relief/` |
 | Autre personnage | le guide entier |
 | Chercher un fichier | `INDEX.md` |
 
@@ -54,6 +54,8 @@ python3 outils/mesurer_glb.py modele/mira.glb   # depuis la racine
 ## Corps
 - Garder la face. Reprendre l'avant et l'arrière sur les profils dessinés : buste trop haut et trop avancé, ventre trop creusé, taille et hanches hautes trop épaisses vers l'arrière.
 - Relever aussi le décalage entre les centres du bassin, de la cuisse et du genou. Le contour d'une botte n'est pas celui de la jambe (Astra).
+- Relief : nombril, sillon central, arc des côtes et pli du coude dans la géométrie, comme sur le dessin. Projeter nos anneaux sur la sculpture HD (`sources/lourds/`), avec des arêtes **le long** des plis. Lire `sources/essais/relief/LISEZ-MOI.md` avant.
+- Position et proportions : profils dessinés. Relief fin : sculpture. Ne pas mélanger les deux.
 - La tenue doit suivre. Le raccord du cou reste à 0 mm d'écart.
 - La planche de dos d'origine est inversée : utiliser `corps-dos-corrige.png`.
 - Tête V21 : 32 arêtes à plus de deux triangles et 140 triangles plats, points superposés réunis. Invisible aujourd'hui, à nettoyer avant l'animation, sans changer la forme.

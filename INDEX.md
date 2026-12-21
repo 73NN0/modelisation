@@ -153,6 +153,13 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `*` | Astra : planches visages, orbites, corps, maillage |
 | `avis.md` | Astra : message à Louis sur les deux Smart Mesh |
 
+## sources/astra/4-relief
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Astra : planche du relief perdu |
+| `avis.md` | Astra : ce que le 25 000 perd au ventre et au coude, et son idée de projection |
+
 ## sources/dessins
 
 | Fichier | Contenu |
@@ -171,6 +178,14 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | Fichier | Contenu |
 |---|---|
 | `*` | Démonstrateur du corps en anneaux |
+
+## sources/essais/relief
+
+| Fichier | Contenu |
+|---|---|
+| `LISEZ-MOI.md` | Essai de projection sur la sculpture : résultat et limites |
+| `essai-relief.png` | Essai de projection : la planche |
+| `essai_relief.py` | Essai de projection : le script |
 
 ## sources/louis
 

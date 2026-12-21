@@ -227,6 +227,18 @@ Un générateur d'images vers 3D donne un bon **brouillon de volume**, pas un mo
 
 Deux exports ne diffèrent pas seulement par leur nombre de triangles : la forme des mèches et le découpage changent aussi. On ne peut donc pas en déduire « combien de triangles il faut pour un visage ». Pour le savoir, réduire **un même modèle** de deux façons. (Astra)
 
+**Reprendre le relief d'une sculpture dense.** Idée d'Astra, essayée sur le ventre et le pli du coude de Mira : on pose peu de points sur la sculpture, mais aux bons endroits. [Mesuré]
+
+| Zone | Sculpture | Tripo allégé | Suffisant à l'essai |
+|---|---|---|---|
+| ventre | 43 215 triangles | 190, nombril effacé | 480, nombril et côtes lisibles |
+| pli du coude | 4 983 | 42, pli effacé | 180, si les arêtes suivent le pli |
+
+1. **Le placement compte autant que le nombre.** Au coude, une grille droite de 180 triangles rate le pli en V ; le même nombre posé le long du pli le garde.
+2. **Copier aussi les normales** de la sculpture sur les points. À nombre égal, l'erreur d'ombrage baisse d'environ un tiers à moitié.
+3. **Limites :** essai sur la vue de face, avec des triangles libres. Il reste à le refaire avec des anneaux raccordés et à plier le coude. [Non testé]
+4. En rendu dessin à trois tons, un relief faible peut disparaître. Garder alors un trait peint en plus. [Inference]
+
 ## 7. La tête
 
 C'est la partie la plus difficile et la plus regardée. **Une tête nue validée d'abord, puis les yeux, puis les cheveux.**

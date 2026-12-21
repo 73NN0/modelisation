@@ -29,5 +29,6 @@ Une ligne par décision. « Louis » a tranché ; « usage » est une règle de 
 |---|---|
 | Visage plus sculpté, ou garder le trait anime ? | Astra aime les deux directions ; la V21 suit le dessin |
 | Corriger le corps de profil juste après les cheveux ? | recommandé par Claude, preuves dans le carnet, partie 5 |
+| Relief du corps : jusqu'où ? | le dessin montre nombril, côtes et pli du coude, discrets ; la sculpture est plus musclée. Essai réussi sur deux zones, `sources/essais/relief/` |
 | Atelier natif : Odin, Go ou C ? | Claude recommande Odin, comme le moteur |
 | TripoSG sur la machine de Louis ? | dépend de sa carte graphique (Nvidia, 8 Go au moins) |

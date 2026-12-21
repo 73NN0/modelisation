@@ -170,6 +170,22 @@ Texte complet, scène Blender et planches : `sources/astra/3-smart-mesh/`.
 
 **Reste à faire de sa liste :** le test de flexion au genou et au coude, sur nos anneaux et sur Tripo.
 
+## 6 ter. Peut-on garder le relief de la sculpture ?
+
+Astra regrette que le 25 000 perde le nombril, le sillon du ventre et le pli du coude. Il propose de projeter nos anneaux sur la sculpture HD. Texte : `sources/astra/4-relief/avis.md`.
+
+![Essai sur deux zones. À droite, les points posés là où la lumière se trompe le plus.](images/12-essai-relief.jpg)
+
+**Essai :** peu de points, posés sur la sculpture, au ventre et au coude.
+
+**Vu :** au ventre, 480 triangles gardent le nombril, le sillon et les côtes. Au coude, une grille droite échoue, mais le même nombre de triangles posé le long du pli réussit.
+
+**Conclusion :** Astra a raison, c'est la répartition qui manque au 25 000. Une nuance : au creux même du coude, il n'a que 42 triangles, donc le nombre manque aussi à cet endroit.
+
+**Ce que dit le dessin :** le nombril, l'ombre des côtes et un léger pli au coude y sont. Des abdominaux aussi marqués que ceux de Tripo n'y sont pas.
+
+**Reste ouvert :** refaire l'essai avec de vrais anneaux raccordés, puis plier le coude. L'objectif d'Astra, tout le corps entre 30 000 et 50 000 triangles, n'est pas encore prouvé.
+
 ## 7. Questions ouvertes
 
 | Question | Comment y répondre |
