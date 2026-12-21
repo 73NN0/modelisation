@@ -1,0 +1,522 @@
+import bpy as b, math
+from mathutils import Vector as V
+from math import sin,cos,pi
+b.ops.wm.read_factory_settings(use_empty=True)
+S=b.context.scene
+def obj(name,data):
+ o=b.data.objects.new(name,data);S.collection.objects.link(o);return o
+def col(c):return [((int(c[i:i+2],16)/255)**2.2) for i in (0,2,4)]+[1]
+from math import *
+from mathutils import Matrix
+import os
+S.render.engine='CYCLES';S.cycles.samples=6;S.cycles.use_denoising=False;S.view_settings.view_transform='Standard'
+S.world=b.data.worlds.new('Studio');S.world.color=col('f7eee7')[:3]
+S.render.resolution_percentage=100
+M=b.data.materials.new('Mira • pigment');M.use_nodes=True
+nt=M.node_tree;nt.nodes.clear();c=nt.nodes.new('ShaderNodeVertexColor');c.layer_name='Pigment';e=nt.nodes.new('ShaderNodeEmission');out=nt.nodes.new('ShaderNodeOutputMaterial');c.location=(-420,0);e.location=(-180,0);nt.links.new(c.outputs[0],e.inputs[0]);nt.links.new(e.outputs[0],out.inputs[0])
+D='121020';I='28152a';W='fffff6'
+G=['248e8e','4dc9b3','81e6ca','abf6dc']
+B=['100f20','212037','383950','61627a']
+A=['8d441d','e59030','ffc554','fff0a0']
+R=['820725','c50c28','f92a30','ff583d']
+H=['081527','0d2832','16434b','266268']
+J=['09656e','0d9c99','20cfba','80ffe5']
+L=V((-.39,-.61,.69)).normalized()
+def mix(a,b,t):return [x*(1-t)+y*t for x,y in zip(a,b)]
+def color(p,n):
+ if isinstance(p,str):return col(p)
+ if not isinstance(p[0],str):return p
+ x=n.dot(L)
+ return col(p[0 if x<-.15 else 1 if x<.26 else 2 if x<.78 else 3])
+parts=[]
+def mesh(name,v,f,p,flat=.38):
+ a=b.data.meshes.new(name);a.from_pydata(v,[],f);a.update();o=obj(name,a);a.materials.append(M);parts.append(o);o["section"]=section
+ att=a.color_attributes.new(name='Pigment',type='FLOAT_COLOR',domain='CORNER')
+ for face in a.polygons:
+  for i in face.loop_indices:
+   j=a.loops[i].vertex_index;n=a.vertices[j].normal.lerp(face.normal,flat).normalized()
+   att.data[i].color=color(p(j,face.index,n) if callable(p) else p,n)
+ return o
+def grid(name,rows,p,closed=True,cap=True,flip=False,flat=.38):
+ N=len(rows[0]);v=sum(rows,[]);f=[]
+ for i in range(len(rows)-1):
+  for j in range(N-int(not closed)):
+   a=i*N+j;d=i*N+(j+1)%N;f.append((a,d,d+N,a+N))
+ if cap:f.extend([tuple(reversed(range(N))),tuple(range(len(v)-N,len(v)))])
+ if flip:f=[q[::-1] for q in f]
+ return mesh(name,v,f,p,flat)
+def loft(name,p,rows,N=16,flat=.38):
+ return grid(name,[[(x+w*cos(2*pi*i/N),y+d*sin(2*pi*i/N),z) for i in range(N)] for z,x,y,w,d in rows],p,flip=rows[0][0]>rows[-1][0],flat=flat)
+def ball(p,x,y,z,w,d,h,N=8,name='Perle'):
+ return loft(name,p,[(z+h*sin(t*pi/6),x,y,w*cos(t*pi/6),d*cos(t*pi/6)) for t in range(-2,3)],N)
+def tube(p,pts,N=5,ratio=1,name='Filet'):
+ if max(v[-1] for v in pts)<.036:N=4
+ rows=[]
+ for i,(*pos,r) in enumerate(pts):
+  t=(V(pts[min(i+1,len(pts)-1)][:3])-V(pts[max(i-1,0)][:3])).normalized()
+  u=t.cross(V((0,1,0)) if abs(t.y)<.96 else V((1,0,0))).normalized();w=t.cross(u)
+  rows.append([V(pos)+r*(u*cos(2*pi*j/N)+w*sin(2*pi*j/N)*ratio) for j in range(N)])
+ return grid(name,rows,p)
+def patch(p,v,name='Décor'):
+ return mesh(name,v,[tuple(range(len(v)))],p)
+section="Face"
+profile=[(5.47,.012,-.39,.022),(5.482,.06,-.37,.067),(5.51,.115,-.302,.16),(5.56,.202,-.24,.249),(5.615,.281,-.143,.34),(5.65,.325,-.088,.41),(5.68,.35,-.061,.446),(5.7,.366,-.048,.455),(5.717,.38,-.035,.478),(5.744,.396,-.024,.49),(5.78,.417,-.016,.498),(5.802,.432,-.011,.499),(5.824,.445,-.006,.499),(5.843,.455,-.002,.498),(5.862,.464,0,.499),(5.89,.476,.003,.5),(5.925,.483,.006,.501),(5.96,.49,.009,.505),(6,.496,.012,.51),(6.045,.5,.015,.52),(6.09,.503,.018,.533),(6.13,.507,.022,.548),(6.18,.51,.027,.556),(6.23,.512,.031,.562),(6.29,.515,.035,.561),(6.38,.516,.04,.55),(6.48,.5,.04,.53),(6.56,.47,.04,.49),(6.696,.337,.055,.382),(6.755,.196,.054,.23),(6.79,.03,.047,.05)]
+rows=[]
+N=36
+def gau(x,w):return exp(-(x/w)**2)
+for z,w,y,d in profile:
+ row=[]
+ for i in range(N):
+  a=(i*pi/10 if i<=10 else pi+(i-10)*pi/26);x=w*cos(a);u=abs(x)
+  Y=y+d*sin(a)
+  if i>10:
+   x=w*sin((i-48)*pi/32)**1 if False else w*(1 if i>=23 else -1)*abs(cos(a))**1.32
+   u=abs(x)
+   Y=y-d*sqrt(max(0,1-(u/w)**2.32))
+   Y-=.067*gau(x,.051)*gau(z-5.844,.046)+.038*gau(x,.066)*gau(z-5.906,.103)
+   Y+=.034*gau(u-.215,.151)*gau(z-6.047,.098)
+   Y-=.036*gau(u-.251,.164)*gau(z-5.876,.121)
+   Y-=.021*gau(x,.16)*gau(z-5.718,.083)
+   Y-=.007*gau(x,.098)*gau(z-5.739,.021)+.011*gau(x,.085)*gau(z-5.682,.023)
+   Y+=.011*gau(u-.126,.05)*gau(z-5.746,.039)
+   Y-=.012*gau(x,.115)*gau(z-5.56,.057)
+  row.append((x,Y,z))
+ rows.append(row)
+for step in range(7):
+ prev=rows
+ rows=[list(r) for r in prev]
+ for k in range(1,len(rows)-1):
+  for i in range(N):
+   x,y,z=prev[k][i]
+   if z>5.85 or abs(x)<.066:continue
+   a,b1=V(prev[k-1][i]),V(prev[k+1][i])
+   q=a.lerp(b1,(z-a.z)/(b1.z-a.z))
+   rows[k][i]=tuple(V((x,y,z)).lerp(q,.58*min(1,(abs(x)-.066)/.1)))
+def skin(j,f,n):
+ x,y,z=rows[j//N][j%N];u=abs(x)
+ p=mix(col('bdffe6'),col('76e7c7'),min(1,(u/.47)**2))
+ if y>-.105:return '3da8a0'
+ p=mix(p,col('319f99'),.69*min(1,max(0,(n.y+.74)*3.3))+0.0)
+ p=mix(p,col('289f99'),.48*gau(z-6.109,.079)*gau(u-.23,.195))
+ p=mix(p,col('ffa49d'),.59*gau(u-.29,.096)*gau(z-5.881,.05))
+ p=mix(p,col('309987'),.41*gau(x,.035)*gau(z-5.82,.017))
+ p=mix(p,col('49baa8'),.52*gau(x,.094)*gau(z-5.655,.016))
+ p=mix(p,col('44baa8'),.45*min(1,max(0,(z-6.17-x*.21)*12)))
+ return p
+head=grid('Visage',rows,skin)
+section='Regard'
+from mathutils.bvhtree import BVHTree
+tree=BVHTree.FromPolygons([v.co.copy() for v in head.data.vertices],[list(f.vertices) for f in head.data.polygons])
+def pt(x,z,off):
+ hit=tree.ray_cast((x,-2,z),(0,1,0))[0]
+ return (x,(hit.y if hit else -.37)-off,z)
+for s in [-1,1]:
+ def ribbon(p,v,o):
+  k=2 if max(b-a for x,a,b in v)>.05 else 1
+  grid('Ligne',[[pt(s*x,a+(b-a)*i/k,o) for i in range(k+1)] for x,a,b in v],p,False,False,s==1)
+ def spot(p,x,z,w,h,o,N=14):
+  v=[pt(s*(x+w*cos(i*2*pi/N)),z+h*sin(i*2*pi/N),o) for i in range(N)]
+  patch(p,v if s==1 else v[::-1])
+ def top(t):return 5.987+.076*t+.078*sin(pi*t)
+ def bot(t):return 5.987+.076*t-.106*sin(pi*t)**.86
+ def x(t):return .082+.305*t
+ def eye(p,lo,hi,o):
+  ribbon(p,[(x(t),bot(t)+lo*(top(t)-bot(t)),bot(t)+hi*(top(t)-bot(t))) for t in [i/16 for i in range(17)]],o)
+ section='Regard'
+ eye('fffdf4',0,1,.005)
+ eye('c1b6ca',.72,1,.0075)
+ def iris(r,h,cx,cz,p,o):
+  a=[]
+  for i in range(15):
+   u=cx-r*cos(i*pi/14);t=(u-.082)/.305
+   l=max(bot(t)+.001,cz-h*sin(i*pi/14));v=min(top(t)+.001,cz+h*sin(i*pi/14))
+   if v>=l:a.append((u,l,v))
+  ribbon(p,a,o)
+ iris(.094,.119,.228,6.022,'271224',.0095)
+ iris(.085,.114,.228,6.022,'78202b',.0115)
+ iris(.081,.084,.228,6.001,'ea5718',.013)
+ iris(.072,.048,.228,5.984,'ffae1c',.0145)
+ iris(.055,.027,.228,5.968,'fff374',.016)
+ iris(.036,.068,.229,6.028,'230f23',.018)
+ spot(W,.228-s*.044,6.045-s*.005,.018,.019,.021)
+ spot(W,.265,5.98,.006,.007,.021)
+ ribbon('14202b',[(x(t),top(t)-.004*t,top(t)+.032*sin(t*2.35)+.003) for t in [i/18 for i in range(19)]]+[(.408,6.07,6.108),(.437,6.133,6.133)],.024)
+ ribbon('101625',[(.318,5.975,5.975),(.358,6.032,6.098),(.395,6.05,6.087),(.434,6.118,6.118)],.0245)
+ ribbon('231730',[(x(t),bot(t)-.009*t,bot(t)+.002) for t in [.17,.32,.49,.61,.72,.84,.93,.98]],.021)
+ for t in [.71,.79,.87]:
+  X=x(t);Z=bot(t)
+  ribbon('37253a',[(X,Z-.006,Z+.002),(X+.018,Z-.013,Z-.013)],.018)
+ spot('fffac6',.195,5.972,.009,.006,.02)
+ section='Traits'
+ ribbon('358779',[(.106,6.069,6.069),(.159,6.112,6.118),(.245,6.15,6.157),(.327,6.167,6.167)],.01)
+ ribbon('132b31',[(.07,6.122,6.122),(.112,6.138,6.162),(.208,6.202,6.234),(.277,6.229,6.254),(.358,6.234,6.245),(.406,6.217,6.217)],.014)
+ for j in range(3):
+  u=.268+j*.025
+  ribbon('529f91',[(u,5.885+j*.006,5.885+j*.006),(u+.014,5.901+j*.006,5.91+j*.006)],.008)
+ ball(G,s*.488,.009,5.976,.066,.08,.133)
+ ball(A,s*.507,-.051,5.854,.026,.031,.045)
+s=1
+spot(W,-.01,5.877,.008,.01,.006)
+def smile(t):return 5.717+.033*t*t+.011*t
+def lip(p,l,h,o,w):
+ v=[]
+ for i in range(25):
+  t=w*(i-12)/12
+  d=(1-(t/w)**2)
+  v.append((.135*t,smile(t)+l*d,smile(t)+h*d))
+ ribbon(p,v,o)
+lip('20303c',-.024,.009,.005,1)
+lip('a33d50',-.018,.004,.008,.85)
+lip('fff9dd',-.006,.005,.011,.79)
+spot('edfff7',-.009,5.673,.025,.005,.006)
+section="Cheveux"
+loft('Carré',H,[(5.77,0,.24,.457,.315),(6.02,0,.25,.61,.41),(6.37,0,.184,.619,.471),(6.63,0,.097,.566,.489),(6.8,0,.066,.36,.33),(6.865,0,.04,.12,.17)])
+loft('Couronne',H,[(6.36,0,.01,.597,.574),(6.56,0,.027,.565,.553),(6.752,0,.047,.439,.418),(6.851,0,.064,.209,.242),(6.877,0,.05,.058,.081)],20)
+def lock(pts,tip=True,rat=.48):
+ pts=[V(x) for x in pts]
+ smooth=[]
+ main=pts[-1].x>.9
+ count=3 if main else 2
+ for i in range(len(pts)-1):
+  a,b,c,d=pts[max(0,i-1)],pts[i],pts[i+1],pts[min(len(pts)-1,i+2)]
+  for k in range(count):
+   t=k/count
+   smooth.append(b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a))))
+ smooth.append(pts[-1])
+ N=12 if main else 8
+ def paint(j,f,n):
+  t=j//N;z=smooth[t].z;u=1-(j%N)/N
+  v=t/(len(smooth)-1)
+  light=max(0,n.dot(L))
+  dark=mix(col('061426'),col('145458'),light**1.7)
+  if u<.53 or u>.96:dark=col('071729')
+  if .54<u<.65:dark=mix(dark,col('0d938a'),.29)
+  if .64<u<.88:
+   high=6.47+.06*sin(smooth[t].x*5)
+   if main:high=6.73
+   dark=mix(dark,col('6affdf'),.31*gau(z-high,.081)*gau(u-.74,.089))
+  if tip:
+   gel=mix(col('008485'),col('50ffdc'),max(0,1-abs(u-.72)*4))
+   dark=mix(dark,gel,min(1,max(0,(v-(.39 if main else .60))*3)))
+   if v>.92:dark=mix(dark,col('befff0'),(v-.92)*10)
+  return dark
+ tube(paint,smooth,N,rat,'Mèche')
+for s in [-1,1]:
+ for i in range(5):
+  y=.55-i*.177;x=.325+.055*i
+  lock([(s*.176,y*.68,6.759,.073),(s*x*.89,y,6.53,.174),(s*x,y,6.17,.142),(s*(x+.035),y,5.95,.126),(s*(x+.013),y-.051,5.798+.055*sin(i*2),.079),(s*(x-.09+.034*i+.102*sin(i*3.8)),y-.145,5.64+.087*cos(i*2.7),.002)],True,1.08)
+lock([(.204,-.335,6.74,.043),(.022,-.482,6.68,.125),(-.234,-.532,6.45,.146),(-.432,-.492,6.21,.119),(-.528,-.416,5.95,.092),(-.466,-.401,5.789,.047),(-.329,-.38,5.69,.002)])
+lock([(.13,-.31,6.75,.026),(-.16,-.414,6.662,.143),(-.377,-.41,6.45,.149),(-.528,-.341,6.15,.112),(-.624,-.29,5.969,.069),(-.746,-.21,5.894,.002)])
+lock([(.199,-.318,6.747,.03),(.114,-.502,6.603,.131),(-.009,-.578,6.39,.141),(-.127,-.604,6.238,.09),(-.274,-.589,6.181,.044),(-.422,-.522,6.167,.002)],False)
+lock([(.153,-.435,6.67,.022),(.143,-.587,6.449,.067),(.067,-.62,6.271,.048),(-.096,-.615,6.092,.002)],False)
+lock([(.166,-.354,6.767,.025),(.295,-.49,6.64,.129),(.42,-.467,6.398,.141),(.533,-.413,6.174,.094),(.519,-.384,5.982,.065),(.335,-.376,5.79,.002)],False)
+lock([(.208,-.259,6.772,.024),(.404,-.347,6.62,.131),(.545,-.314,6.313,.113),(.575,-.27,5.987,.081),(.493,-.191,5.721,.003)])
+for x,y,z in [(-.39,-.512,6.497),(-.312,-.584,6.486),(.036,-.644,6.454)]:
+ patch('a6f9e6',[(x-.065,y,z-.055),(x+.012,y,z+.045),(x+.049,y,z+.055),(x+.011,y,z-.024)])
+ball(A,.337,-.57,6.519,.075,.026,.076,12)
+patch(A,[(.326,-.606,6.496),(.321,-.604,6.353),(.467,-.573,6.388),(.366,-.606,6.514)])
+ball(D,.337,-.606,6.519,.034,.008,.035)
+patch(D,[(.331,-.624,6.5),(.36,-.619,6.39),(.42,-.61,6.403),(.35,-.625,6.5)])
+tube(A,[(.314,.14,6.651,.208),(.434,.142,6.753,.204)],12)
+lock([(.328,.155,6.644,.1),(.512,.16,6.911,.195),(.739,.18,7.02,.224),(.939,.195,7.006,.251),(1.159,.205,6.88,.274),(1.322,.247,6.578,.258),(1.331,.243,6.283,.208),(1.197,.192,6.024,.15),(1.108,.152,5.854,.085),(1.17,.115,5.674,.062),(1.303,.113,5.731,.008)],True,.84)
+lock([(.433,.013,6.772,.051),(.749,-.023,6.964,.073),(1.083,-.044,6.789,.13),(1.224,-.048,6.466,.145),(1.156,-.02,6.166,.136),(.981,.005,5.966,.088),(.965,.024,5.776,.047),(1.026,.007,5.669,.009)],True,.66)
+for x,y,z,r in [(1.48,.08,6.054,.05),(1.38,.05,5.907,.028),(-.749,0,6.1,.033),(-.783,0,6.238,.023),(1.105,0,5.57,.045)]:
+ ball(J,x,y,z,r,r,r*1.3);ball(W,x-r*.24,y-r,z+.36*r,.23*r,.13*r,.28*r,5)
+section="Cheveux"
+for i in range(-3,4):
+ x=i*.141;y=.662-.435*x*x
+ lock([(x*.39,.36,6.754,.046),(x*.861,y-.08,6.487,.133),(x,y,6.123,.114),(x*1.075,y-.023,5.864,.092),(x*1.21,y-.077,5.618+.07*cos(i*2),.004)],True,.52)
+
+section='Cheveux'
+def sweep(path,shade):
+ path=[V(a) for a in path]
+ pts=[]
+ for i in range(len(path)-1):
+  a,b,c,d=path[max(i-1,0)],path[i],path[i+1],path[min(len(path)-1,i+2)]
+  for t in (0,.5):
+   pts.append(b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a))))
+ pts.append(path[-1])
+ rows=[]
+ for i,p in enumerate(pts):
+  pos=p.xyz
+  tan=(pts[min(i+1,len(pts)-1)].xyz-pts[max(i-1,0)].xyz).normalized()
+  side=(pos-V((0,.03,6.28))).cross(tan).normalized()
+  up=tan.cross(side)
+  rows.append([pos+p.w*(side*cos(k*pi/4)+.48*up*sin(k*pi/4)) for k in range(8)])
+ def tint(j,f,n):
+  i,k=divmod(j,8)
+  v=i/(len(pts)-1)
+  light=max(0,n.dot(L))
+  base=mix(col('051329'),col('15565b'),light**1.8*shade)
+  if k in (0,4):return mix(base,col('051121'),.78)
+  if k==2:base=mix(base,col('3faaa1'),.18*gau(v-.48,.16))
+  return base
+ grid('Racines',rows,tint)
+root=(.358,.127,6.734,.063)
+sweep([root,(.13,-.04,6.86,.132),(-.13,-.186,6.866,.163),(-.35,-.325,6.737,.142),(-.492,-.381,6.49,.104),(-.55,-.371,6.24,.006)],1.05)
+sweep([root,(.08,.109,6.868,.126),(-.23,.066,6.834,.168),(-.482,-.041,6.68,.189),(-.59,-.153,6.43,.136),(-.58,-.2,6.121,.009)],.91)
+sweep([root,(.11,.274,6.837,.127),(-.124,.334,6.807,.151),(-.38,.298,6.693,.169),(-.547,.179,6.467,.144),(-.569,.041,6.19,.01)],.98)
+for i in range(4):
+ x=-.32+i*.203
+ sweep([root,(.205+x*.39,.344,6.77-.1*x,.108),(x*.77,.50,6.66-.22*abs(x),.148),(x,.61-.4*x*x,6.4,.15),(x,.65-.46*x*x,6.08,.01)],.83)
+sweep([root,(.237,-.113,6.848,.093),(.063,-.305,6.835,.13),(-.121,-.463,6.697,.15),(-.262,-.558,6.477,.059),(-.34,-.53,6.365,.004)],1.12)
+sweep([root,(.345,-.093,6.78,.09),(.333,-.275,6.72,.128),(.429,-.391,6.55,.113),(.518,-.361,6.29,.007)],.86)
+startbody=len(parts)
+def skinbody(j,f,n):
+ t=n.dot(L)
+ return mix(col('31ae9f'),col('acffe0'),max(0,min(1,.39+.73*t)))
+def body(n,p,rows,N=20):
+ return loft(n,p,[(z,0,y,w,d) for z,w,d,y in rows],N)
+section="Corps"
+prof=[(3.21,.13,.159,.024),(3.3,.368,.312,.032),(3.45,.594,.385,.033),(3.58,.673,.398,.039),(3.73,.638,.374,.024),(3.88,.553,.349,.017),(4.05,.468,.308,.0),(4.205,.431,.28,.009),(4.32,.447,.29,.02),(4.51,.515,.313,.021),(4.68,.555,.33,.017),(4.84,.584,.337,.014),(5.01,.621,.295,.021),(5.12,.721,.259,.023),(5.19,.681,.248,.041),(5.265,.41,.202,.045),(5.343,.185,.165,.029),(5.744,.169,.175,.038)]
+def interp(data,x):
+ if x<=data[0][0]:return data[0][1:]
+ for i in range(len(data)-1):
+  a,*r=data[i];b,*q=data[i+1]
+  if b>=x:
+   t=(x-a)/(b-a)
+   def slope(k,j):
+    if k==0 or k==len(data)-1:return 0
+    left,mid,right=data[k-1:k+2]
+    u=(mid[j]-left[j])/(mid[0]-left[0]);v=(right[j]-mid[j])/(right[0]-mid[0])
+    return 0 if u*v<=0 else 2*u*v/(u+v)
+   return [l+(h-l)*t*t*(3-2*t)+(b-a)*t*(1-t)*((1-t)*slope(i,j)-t*slope(i+1,j)) for j,(l,h) in enumerate(zip(r,q),1)]
+ return data[-1][1:]
+def form(a,z,d=0):
+ w,h,y=interp(prof,z)
+ u=cos(a);v=sin(a)
+ q=((abs(a)-.53)/.676)**2+((z-4.794)/.337)**2
+ bump=exp(-.81*q-.195*q*q)
+ 
+ y-=(h+d)*u+.345*bump
+ x=(w+d)*v+.126*bump*v
+ return x,y,z
+angles=[i*pi/24 for i in range(-24,24)]
+levels=sorted(set([v[0] for v in prof]+[4.475+i*.043 for i in range(17)]))
+grid('Buste',[[form(a,z) for a in angles] for z in levels],skinbody,flat=.09)
+section="Armure"
+def edge(a):
+ return interp([(0,4.676,4.79),(.137,4.61,4.876),(.395,4.546,4.991),(.578,4.528,5.044),(.785,4.558,5.08),(1.047,4.611,4.993),(1.31,4.642,4.854),(1.571,4.65,4.776),(pi,4.644,4.771)],abs(a))
+def platepos(a,t,d=.032):
+ lo,hi=edge(a)
+ z=lo+t*(hi-lo)
+ return form(a,z,d+.017*sin(pi*t))
+for s in [-1,1]:
+ aa=[s*(i*pi/48) for i in range(25)]+[s*(pi/2+i*pi/16) for i in range(1,9)]
+ def armor(j,f,n):
+  t=j//len(aa);i=j%len(aa)
+  light=min(1,max(0,.46+.61*n.dot(L)))
+  p=mix(col('101123'),col('474b6c'),light**1.65)
+  if t<=1:p=mix(p,col('080c1a'),.58)
+  if t<4:p=mix(p,col('0d1222'),.42)
+  return mix(p,col('b2c2d8'),.52*exp(-((t-7)/.81)**2-((i-10)/3.2)**2))
+ rr=[[platepos(a,t) for a in aa] for t in (0,.11,.21,.35,.47,.56,.67,.80,.93,1)]
+ grid('Plastron',rr,armor,False,False,s<0,.03)
+ for t in (0,1):
+  grid('Rebord',[[platepos(a,t,d) for a in aa] for d in (.001,.032)],B,False,False)
+  tube(A,[(*platepos(a,t,.034),.016 if abs(a)<1.405 else .007) for a in aa],6)
+ tube(A,[(*platepos(a,.40+.21*abs(a),.04),.011) for a in aa[:22]],6)
+ tube(A,[(*platepos(s*(.446+.339*t),.5+.5*t,.04),.008) for t in [i/8 for i in range(9)]],6)
+ for width,p,d in [(.038,B,.042),(.009,A,.087)]:
+  tube(p,[(*form(s*a,z,d),width) for a,z in [(.785,5.062),(.669,5.13),(.501,5.205),(.533,5.26),(.713,5.302)]],8)
+ for k in range(2):
+  tube('fff4a8',[(*platepos(s*(.75+.044*k),t,.046),r) for t,r in [(.73,.001),(.793,.008),(.84,.001)]],5)
+ for j in range(2):
+  def strap(a,h):return form(a,3.8+s*.114*sin(a)+h,.045+j*.006)
+  if j==0:grid('Cuir',[[strap(a,h) for a in angles] for h in [-.049,.049]],['251623','382332','503543','71473c'],True,False)
+  tube('a36a39',[(*strap(a,(j-.5)*.09),.005) for a in angles+[pi]],5)
+ x,y,z=form(s*.325,3.84,.028)
+ ball(A,x,y,z,.016,.009,.016)
+x,y,z=platepos(0,.5,.067)
+ball(A,x,y,z,.081,.041,.092,14)
+ball(D,x,y-.044,z+.019,.028,.009,.029)
+patch(D,[(-.032,y-.047,z-.053),(.032,y-.047,z-.053),(0,y-.048,z+.015)])
+section="Corps"
+tube('2da68e',[(-.012,-.309,4.089,.002),(0,-.309,4.048,.019),(.003,-.313,4.013,.003)],5,.45)
+tube('d1ffea',[(.053,-.285,4.245,.001),(.038,-.29,4.176,.011),(.032,-.295,4.133,.001)],5,.4)
+section="Foulard"
+body('Écharpe',R,[(5.15,.279,.268,.024),(5.236,.388,.369,.015),(5.30,.349,.329,.024),(5.385,.391,.323,.037),(5.439,.314,.295,.042)],14)
+body('Col',B,[(5.33,.37,.31,.06),(5.477,.429,.339,.067)],14)
+tube(R,[(-.31,-.137,5.357,.045),(-.182,-.287,5.26,.072),(.069,-.332,5.211,.064),(.26,-.234,5.237,.038),(.351,-.127,5.31,.013)],7,.55)
+tube(R,[(.115,.253,5.306,.107),(.43,.473,5.04,.18),(.74,.568,4.81,.222),(1.06,.63,4.52,.23),(1.259,.62,4.182,.203),(1.365,.63,3.84,.184),(1.52,.61,3.51,.173),(1.79,.58,3.22,.177),(2.036,.524,2.966,.16),(2.141,.51,2.72,.121),(2.153,.47,2.38,.002)],8,.2,'Ruban')
+tube(R,[(1.48,.65,3.51,.092),(1.58,.65,3.222,.114),(1.765,.611,2.942,.109),(1.906,.601,2.62,.002)],6,.19)
+# per-leg envelope
+section="Armure"
+leg=[(2.53,.46,-.07,.215,.226),(2.71,.442,-.05,.257,.263),(2.94,.425,-.023,.334,.347),(3.10,.405,-.007,.361,.366),(3.26,.389,.008,.373,.38),(3.408,.369,.021,.373,.395),(3.54,.353,.029,.358,.372),(3.665,.328,.04,.32,.334),(3.88,.297,.04,.239,.278)]
+def smax(a,b):return max(a,b)+.025*max(0,1-abs(a-b)/.10)**2
+def depth(x,z,b):
+ w,d,y=interp(prof,z);c,h,r,l=interp(leg,z)
+ return b*smax(b*y+d*sqrt(max(0,1-(x/w)**2)),b*h+l*sqrt(max(0,1-((abs(x)-c)/r)**2)))+b*.029
+ends=[]
+for sign in [-1,1]:
+ rows=[]
+ for t in [0,.16,.3,.44,.58,.72,.84,.93,1]:
+  row=[]
+  for i in range(-12,13):
+   u=i/12;x=u*(.129+.466*t**1.69);z=3.213+.536*t+.111*u*u*t
+   row.append((x,depth(x,z,sign),z))
+  rows.append(row)
+ grid('Onyx',rows,lambda j,f,n:mix(col('101124'),col('42425e'),max(0,n.dot(L))),False,False,sign>0,.04)
+ ends.append(rows[0])
+ tube(A,[(x,y+sign*.012,z,.022) for x,y,z in rows[-1]],7)
+ for k in (0,-1):
+  tube('171526',[(*r[k],.011) for r in rows],6)
+grid('Fond',ends,B,False,False,True)
+for s in (-1,1):
+ def side(n,p,rows,N=12):return loft(n,p,[(z,s*x,y,w,d) for z,x,y,w,d in rows],N)
+ def path(p,pts,N=6,rat=1,name='Bordure'):return tube(p,[(s*x,y,z,r) for x,y,z,r in pts],N,rat,name)
+ section="Corps"
+ section='Bras'
+ arm=[(0,.63,.02,5.222,.082,.107),(.10,.678,.025,5.154,.155,.166),(.18,.708,.028,5.085,.181,.185),(.26,.737,.029,5.01,.188,.19),(.4,.782,.035,4.876,.171,.179),(.54,.828,.042,4.746,.158,.17),(.69,.879,.052,4.604,.15,.152),(.8,.917,.056,4.5,.133,.137),(.9,.953,.055,4.41,.125,.129),(.98,.984,.043,4.334,.131,.129),(1.08,1.022,.026,4.243,.146,.14),(1.19,1.064,.002,4.144,.149,.143),(1.32,1.114,-.027,4.026,.133,.128),(1.47,1.171,-.061,3.892,.111,.111),(1.62,1.228,-.096,3.757,.09,.094),(1.77,1.285,-.13,3.622,.077,.081),(1.82,1.304,-.14,3.578,.076,.083),(1.91,1.333,-.16,3.494,.084,.111),(2.01,1.362,-.18,3.403,.077,.127),(2.07,1.376,-.192,3.347,.063,.115),(2.10,1.382,-.197,3.32,.04,.087)]
+ def limb(label,p,ts,extra=0,N=16):
+  rows=[]
+  for t in ts:
+   x,y,z,w,h=interp(arm,t)
+   tangent=(V(interp(arm,min(t+.05,2.1))[:3])-V(interp(arm,max(t-.05,0))[:3])).normalized()
+   u=tangent.cross(V((0,1,0))).normalized()
+   v=u.cross(tangent)
+   roll=max(0,t-1.6)*.81
+   row=[]
+   for j in range(N):
+    a=2*pi*j/N
+    P=V((x,y,z))+(w+extra)*cos(a)*(u*cos(roll)-v*sin(roll))+(h+extra)*sin(a)*(v*cos(roll)+u*sin(roll))
+    row.append((s*P.x,P.y,P.z))
+   rows.append(row)
+  grid(label,rows,p,True,True,s>0,.06)
+ limb('Bras et paume',skinbody,[p[0] for p in arm])
+ section='Brassards'
+ for a,b0 in [(.57,.646),(1.46,1.748)]:
+  limb('Cuir',B,[a,(a+b0)*.5,b0],.017,12)
+  for t in (a,b0):limb('Or',A,[t-.009,t+.009],.022,12)
+ section='Bras'
+ for i in range(4):
+  d=(i-1.5)*.056
+  x=1.374+d*.42;y=-.197+d*.902;z=3.365+d*.32
+  length=[.237,.264,.247,.199][i]
+  path(skinbody,[(x,y,z,.033),(x+.028,y+d*.11,z-length*.41,.029),(x+.019,y+d*.18-.009,z-length*.77,.023),(x-.007,y+d*.19-.021,z-length,.014)],6,1,'Doigt')
+ path(skinbody,[(1.279,-.21,3.529,.041),(1.233,-.26,3.438,.04),(1.22,-.28,3.376,.029),(1.229,-.298,3.343,.016)],7,1,'Pouce')
+ section='Corps'
+ side('Cuisse',skinbody,leg,24)
+ section="Bottes"
+ side('Liseré',A,[(2.89,.43,-.033,.372,.38),(2.863,.431,-.034,.37,.378)],20)
+ side('Cuissarde',B,[(2.915,.427,-.03,.347,.352),(2.811,.438,-.04,.331,.342),(2.564,.458,-.06,.283,.295),(2.221,.482,-.084,.217,.227),(2.085,.489,-.091,.208,.229),(1.933,.5,-.05,.186,.196),(1.735,.511,.005,.219,.213),(1.542,.518,.018,.241,.237),(1.321,.525,.031,.216,.213),(.698,.554,.01,.125,.137),(.516,.558,.0,.129,.143),(.398,.56,-.012,.144,.171)],18)
+ side('Ourlet',D,[(2.939,.425,-.03,.366,.373),(2.876,.431,-.034,.364,.375)],20)
+ side('Escarpin',B,[(.492,.559,.004,.137,.155),(.35,.566,-.049,.154,.233),(.226,.591,-.17,.176,.381),(.139,.611,-.376,.191,.394),(.067,.629,-.487,.167,.317),(.027,.63,-.493,.165,.313)],12)
+ side('Talon',D,[(.346,.56,.051,.109,.106),(.188,.56,.075,.05,.058),(.017,.562,.081,.033,.039)],8)
+ side('Genouillère',A,[(2.123,.488,-.087,.221,.245),(2.063,.491,-.086,.222,.242)])
+ def plate(p,pts):return patch(p,[(s*x,y,z) for x,y,z in (pts if s>0 else pts[::-1])])
+ plate(A,[(.368,-.341,2.091),(.49,-.356,1.953),(.611,-.339,2.09),(.49,-.325,2.277)])
+ plate('fff39e',[(.37,-.345,2.091),(.49,-.361,2.052),(.49,-.331,2.27)])
+ path('666980',[(.312,-.368,2.875,.041),(.349,-.346,2.598,.029),(.399,-.293,2.21,.002)],5,.3)
+ path('51566f',[(.443,-.255,1.884,.003),(.434,-.213,1.57,.024),(.486,-.15,1.066,.009),(.524,-.139,.553,.001)],5,.25)
+
+ section="Armure"
+ # cape
+ rows=[]
+ for t in (0,.18,.36,.54,.72,.88,1):
+  row=[]
+  for j in range(17):
+   a=-pi/2+j*pi/16
+   x=.32+t*(.693-.038*abs(sin(a)))+.038*sin(pi*t)
+   y=.038+(.265+.085*sin(pi*t))*sin(a)
+   z=5.29-.282*t**1.87-.161*abs(sin(a))**2+.127*sin(t*pi)
+   row.append((s*x,y,z))
+  rows.append(row)
+ grid('Cape',rows,B,False,False,s==1)
+ grid('Doublure cape',[[(x,y,z-.033) for x,y,z in row] for row in rows],R,False,False,s!=1)
+ for j in (0,-1):
+  tube(A,[(*row[j],.017) for row in rows])
+ tube(A,[(*v,.016) for v in rows[-1]])
+ for i in range(2):
+  rows=[]
+  for t in (0,.36,.78,1):
+   row=[]
+   for j in range(13):
+    a=j*pi/12;z=3.476+.142*i+.208*t-.101*sin(a)**2*(1-t)
+    c,h,r,l=interp(leg,z);rad=.059+.018*i-.034*t
+    row.append((s*(c+.107+(r+rad-.107)*sin(a)),h-(l+rad)*cos(a)*.954,z))
+   rows.append(row)
+  grid('Écaille',rows,B,False,False,s<0)
+  tube(A,[(*v,.016) for v in rows[0]],6)
+  tube(A,[(*v,.012) for v in rows[-1]],6)
+  for k in (0,12):tube(A,[(*row[k],.014) for row in rows],6)
+  ball(A,*rows[2][1],.029,.026,.03)
+section="Accessoires"
+tube(A,[(x,-.41,3.802+z,.031) for x,z in [(0,.137),(.143,0),(0,-.137),(-.143,0),(0,.137)]],6)
+loft('Sacoche',B,[(3.306,.745,-.36,.171,.103),(3.354,.736,-.361,.193,.117),(3.702,.681,-.349,.188,.115)],8)
+patch('48323a',[(.518,-.467,3.7),(.542,-.48,3.574),(.7,-.49,3.504),(.872,-.478,3.561),(.863,-.469,3.7)])
+ball(A,.708,-.498,3.574,.039,.017,.039)
+for i in range(3):
+ x=.621+i*.073;z=3.907+.062*sin(i*3.9)
+ tube(A,[(x,-.361,3.655,.016),(x+.03*(i-1),-.353,z,.012)])
+ ball(A,x+.03*(i-1),-.353,z,.026,.021,.027,6)
+for item in parts[startbody:]:
+ for v in item.data.vertices:
+  x,y,z=v.co
+  hip=exp(-((z-3.49)/.49)**2)
+  thigh=exp(-((z-2.95)/.64)**2)
+  waist=exp(-((z-4.204)/.27)**2)
+  if item['section'] in ('Bras','Brassards'):
+   v.co.x+=copysign(.082*max(0,5.08-z)/1.72,x)
+   v.co.z+=.20
+   continue
+  if item['section']=='Foulard':v.co.z+=.20;continue
+  v.co.x=x*(1+.129*hip+.064*thigh-.055*waist)
+  v.co.y=y*(1+.169*hip+.079*thigh-.024*waist)+.055*hip
+  if z<4.48 and abs(x)<1.02:
+   v.co.y+=.089*exp(-((z-3.457)/.388)**2)*min(1,max(0,y/.24))-.031*exp(-((z-3.986)/.28)**2)
+   v.co.y-=.03*exp(-((z-3.87)/.285)**2)*max(0,min(1,-y/.25))
+  if 3.32<z<3.86 and y>.10:
+   f=min(1,(y-.10)/.20)*sin(pi*(z-3.32)/.54)**2
+   v.co.y-=.036*f
+  v.co.z=z+.20*min(1,max(0,z/3.1))
+for item in parts[:startbody]:
+ for v in item.data.vertices:v.co.z+=.20
+cam=obj('Lens',b.data.cameras.new('Lens'));S.camera=cam;cam.data.type='ORTHO'
+def render(n,x,z,w,ang=0,h=800,r=1):
+ a=radians(ang);cam.location=(x+16*sin(a),-16*cos(a),z);cam.rotation_euler=(pi/2,0,a);cam.data.ortho_scale=w
+ S.render.resolution_x=int(h*r);S.render.resolution_y=h;S.render.filepath='/tmp/'+n+'.png';b.ops.render.render(write_still=True)
+def combine(items,name):
+ b.ops.object.select_all(action='DESELECT')
+ for o in items:o.select_set(True)
+ b.context.view_layer.objects.active=items[0];b.ops.object.join();o=b.context.object;o.name=name;o.data.name=name
+ b.ops.object.mode_set(mode='EDIT');b.ops.mesh.select_all(action='SELECT');b.ops.mesh.quads_convert_to_tris(quad_method='BEAUTY',ngon_method='BEAUTY');b.ops.object.mode_set(mode='OBJECT')
+ if name in ['Cheveux','Col','Face','Armure','Corps']:
+  m=o.modifiers.new('LOD','DECIMATE');m.ratio={'Cheveux':.62,'Col':.65,'Face':.77,'Armure':.84,'Corps':.91}[name]
+  if name=='Face':
+   vg=o.vertex_groups.new(name='Protection')
+   vg.add([v.index for v in o.data.vertices if v.co.y<-.28 and v.co.z<6.28],1,'REPLACE')
+   m.vertex_group=vg.name;m.invert_vertex_group=True;m.vertex_group_factor=100
+  b.ops.object.modifier_apply(modifier=m.name)
+ for f in o.data.polygons:f.use_smooth=True
+ o.scale=(.25,)*3;b.ops.object.transform_apply(location=False,rotation=False,scale=True)
+ return o
+groups={}
+for item in parts:groups.setdefault(item['section'],[]).append(item)
+obs=[combine(v,k) for k,v in groups.items()]
+eyes=next(o for o in obs if o.name=='Regard')
+eyes.shape_key_add(name='Basis')
+for sign,key in [(1,'Blink.L'),(-1,'Blink.R')]:
+ block=eyes.shape_key_add(name=key,from_mix=False)
+ for v in block.data:
+  x,y,z=v.co*4;z-=.2
+  if x*sign<=0:continue
+  t=(abs(x)-.082)/.305
+  close=5.988+.069*t-.054*sin(pi*t)
+  off=pt(x,z,0)[1]-y
+  if off>.022:
+   close+=max(-.008,z-top(t))*.74
+   off=.023
+  else:
+   close+=.004
+   off=.009
+  v.co=V(pt(x,close,off))*.25+V((0,0,.05))
+print([(o.name,len(o.data.polygons)) for o in obs])
+b.ops.object.select_all(action='DESELECT')
+
+cam.location=(.05,-6,.925);cam.data.ortho_scale=1.97;cam.rotation_euler=(pi/2,0,0)
+S.render.resolution_x=1200;S.render.resolution_y=1900;S.cycles.samples=10
+for ar in b.context.screen.areas:
+ if ar.type=='VIEW_3D':
+  sp=ar.spaces.active;sp.region_3d.view_distance=2.8;sp.region_3d.view_location=(.05,0,.925);sp.region_3d.view_rotation=(.7071,.7071,0,0);sp.region_3d.view_perspective='ORTHO';sp.overlay.show_overlays=False;sp.shading.color_type='VERTEX';sp.shading.light='FLAT'
+S.render.filepath='//Mira-';b.context.preferences.filepaths.save_version=0
