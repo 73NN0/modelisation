@@ -1,0 +1,33 @@
+# Texte : mêmes fins de ligne pour tout le monde
+* text=auto eol=lf
+
+# Binaires : Git ne tente ni conversion ni fusion.
+# Deux branches ne doivent pas modifier le même modèle : aucune fusion n'est possible.
+*.blend  binary
+*.glb    binary diff=glb
+*.pkl    binary
+*.png    binary
+*.jpg    binary
+*.webp   binary
+*.pdf    binary
+*.mp4    binary
+*.zip    binary
+# .obj est du texte, mais son détail n'apprend rien dans un diff
+*.obj    text eol=lf -diff
+# Les sources sont des archives : Git ne change jamais leur contenu
+sources/** -text
+# "diff=glb" : après la commande ci-dessous, git diff compare les MESURES de deux modèles.
+#   git config diff.glb.textconv "python3 outils/mesurer_glb.py"
+#
+# Git LFS : inutile tant que le dépôt reste sous quelques centaines de Mo et chez vous.
+# Pour l'activer plus tard, installer git-lfs puis :  git lfs migrate import --include="*.blend,*.glb"
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.pkl filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.pdf filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text

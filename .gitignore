@@ -1,0 +1,17 @@
+# Trop lourds pour Git : gardés à côté, voir sources/lourds/LISEZ-MOI.md
+sources/lourds/*
+!sources/lourds/LISEZ-MOI.md
+
+# Fabriqués par les scripts
+__pycache__/
+*.blend[0-9]
+modele/scripts/mira.pkl
+modele/scripts/cles.pkl
+modele/scripts/Mira-V*.glb
+modele/scripts/Mira-V*.blend
+modele/scripts/*.png
+
+# Jamais de secrets
+.env
+*.key
+.claude/settings.local.json
