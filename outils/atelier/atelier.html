@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier d'anneaux</title>
+<style>
+:root{--fond:#eef1ee;--carte:#fff;--encre:#17211e;--doux:#5b6a65;--trait:#cfd8d3;--fort:#0c6b57;--pale:#dcefe8;--rouge:#c8322b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--encre);font:15px/1.45 system-ui,"Noto Sans","DejaVu Sans",sans-serif;height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--carte);border-bottom:1px solid var(--trait)}
+h1{font-size:17px;margin:0 10px 0 0}
+button,select,label.fichier{font:inherit;color:inherit;background:var(--carte);border:1px solid var(--trait);border-radius:7px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+button:hover,label.fichier:hover{border-color:var(--fort)}
+button:focus-visible,select:focus-visible,input:focus-visible,label.fichier:focus-within{outline:2px solid var(--fort);outline-offset:2px}
+button.principal{background:var(--fort);border-color:var(--fort);color:#fff}
+label.fichier input{position:absolute;opacity:0;width:1px;height:1px}
+main{display:grid;grid-template-columns:1fr 1fr 250px;min-height:0}
+section{position:relative;min-width:0;min-height:0;border-right:1px solid var(--trait)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#dessin{cursor:crosshair;background:#fbfaf6}#volume{cursor:grab;background:#dfe6e2}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.titre{position:absolute;left:10px;top:8px;background:#fffd;padding:2px 9px;border-radius:6px;font-weight:600;pointer-events:none}
+aside{background:var(--carte);padding:12px;overflow:auto}
+aside h2{font-size:14px;margin:14px 0 6px}aside h2:first-child{margin-top:0}
+#pieces{list-style:none;margin:0 0 8px;padding:0}
+#pieces button{width:100%;text-align:left;border-color:transparent;overflow:hidden;text-overflow:ellipsis}
+#pieces button[aria-pressed=true]{background:var(--pale);border-color:var(--fort);font-weight:600}
+.reglage{display:block;margin:9px 0}.reglage span{display:flex;justify-content:space-between}.reglage input[type=range]{width:100%;accent-color:var(--fort)}
+.reglage input[type=text],.reglage input[type=number]{width:100%;font:inherit;padding:5px 8px;border:1px solid var(--trait);border-radius:6px}
+.rang{display:flex;gap:6px;flex-wrap:wrap}
+footer{padding:7px 14px;background:var(--carte);border-top:1px solid var(--trait);color:var(--doux);min-height:36px}
+footer b{color:var(--encre)}
+@media(max-width:820px){body{height:auto}main{grid-template-columns:1fr}section{height:62vh;border-right:0;border-bottom:1px solid var(--trait)}}
+</style></head><body>
+<header><h1>Atelier d'anneaux</h1>
+<label class="fichier">Ouvrir un dessin<input id="image" type="file" accept="image/*"></label>
+<select id="exemple" aria-label="Charger un exemple"><option value="">Exemples…</option><option value="epee">Épée</option><option value="potion">Potion</option><option value="arbre">Arbre</option></select>
+<button id="annuler">Annuler</button><button id="vider">Tout effacer</button>
+<span style="flex:1"></span>
+<label class="fichier">Reprendre un travail<input id="charger" type="file" accept=".json,application/json"></label>
+<button id="garder">Enregistrer le travail</button><button id="obj" class="principal">Exporter le volume (.obj)</button></header>
+<main>
+<section><canvas id="dessin" tabindex="0" aria-label="Dessin : cliquer pour poser des points"></canvas><div class="titre">1. Votre dessin</div><div class="zoom"><button id="moins" aria-label="Dézoomer">−</button><button id="plein">Tout voir</button><button id="plus" aria-label="Zoomer">+</button></div></section>
+<section><canvas id="volume" aria-label="Volume : glisser pour tourner"></canvas><div class="titre">2. Le volume</div></section>
+<aside><h2>Pièces</h2><ul id="pieces"></ul><div class="rang"><button id="ajouter">Nouvelle pièce</button><button id="oter">Supprimer</button></div>
+<h2>Réglages de la pièce</h2>
+<label class="reglage"><span>Nom</span><input id="nom" type="text" maxlength="40"></label>
+<label class="reglage"><span>Épaisseur <output id="oplat"></output></span><input id="plat" type="range" min="0.05" max="2" step="0.05"></label>
+<label class="reglage"><span>Forme : pointue, ronde, carrée <output id="orond"></output></span><input id="rond" type="range" min="1.2" max="6" step="0.1"></label>
+<label class="reglage"><span>Avant / arrière <output id="oprof"></output></span><input id="prof" type="range" min="-200" max="200" step="1"></label>
+<label class="reglage"><span>Points par anneau <output id="otour"></output></span><input id="tour" type="range" min="4" max="32" step="2"></label>
+<label class="reglage"><span>Anneaux entre deux points <output id="ofin"></output></span><input id="fin" type="range" min="1" max="8" step="1"></label>
+<h2>Affichage</h2><label><input id="fil" type="checkbox" checked> Montrer les anneaux</label>
+<label class="reglage"><span>Hauteur réelle à l'export (m)</span><input id="haut" type="number" min="0.01" max="1000" step="0.01" value="1"></label></aside>
+</main><footer id="aide" aria-live="polite"></footer>
+<script>
+"use strict";
+// Atelier d'anneaux : des points et une largeur donnent un volume. Aucune IA, aucun envoi reseau.
+// Donnee : { pieces: [ { nom, plat, rond, prof, tour, fin, pts: [ {x, y, r} ] } ] }, en pixels du dessin.
+const $ = id => document.getElementById(id);
+const borne = (v, a, b) => Math.min(b, Math.max(a, v));
+const neuve = (nom, pts = [], o = {}) => ({ nom, plat: 1, rond: 2, prof: 0, tour: 16, fin: 4, ...o, pts: pts.map(([x, y, r]) => ({ x, y, r })) });
+const EXEMPLES = {
+  epee: () => [neuve("Lame", [[300, 40, 2], [300, 90, 24], [300, 300, 30], [300, 500, 32]], { plat: .2, rond: 1.3, tour: 8 }), neuve("Garde", [[200, 512, 9], [250, 508, 15], [350, 508, 15], [400, 512, 9]], { plat: .9 }), neuve("Poignée", [[300, 515, 13], [300, 570, 16], [300, 635, 13]]), neuve("Pommeau", [[300, 632, 8], [300, 650, 25], [300, 672, 8]])],
+  potion: () => [neuve("Verre", [[300, 170, 38], [300, 260, 40], [300, 330, 95], [300, 430, 140], [300, 530, 120], [300, 575, 70]], { tour: 24 }), neuve("Bouchon", [[300, 115, 30], [300, 130, 40], [300, 195, 34]]), neuve("Col", [[300, 180, 50], [300, 195, 56], [300, 210, 50]])],
+  arbre: () => [neuve("Tronc", [[300, 330, 22], [292, 430, 30], [302, 540, 38], [296, 640, 62]]), neuve("Branche", [[298, 420, 18], [370, 360, 14], [430, 300, 8]], { tour: 10 }), neuve("Feuillage", [[300, 60, 20], [300, 120, 110], [296, 220, 160], [300, 310, 120], [300, 360, 30]], { rond: 2.3, tour: 14 }), neuve("Touffe", [[440, 210, 12], [445, 250, 62], [440, 300, 66], [436, 340, 14]], { tour: 12, prof: 20 })]
+};
+let pieces = EXEMPLES.epee(), ici = 0, choisi = -1, fond = null, passe = [], tx = .55, ty = -.25, geste = null, vue = { z: 1, x: 0, y: 0 }, main = null;
+const courante = () => pieces[ici];
+
+// ---- geometrie : courbe lisse, puis un anneau perpendiculaire a chaque pas
+function courbe(P, m) { // Catmull-Rom : passe par tous les points poses
+  const o = [], f = (a, b, c, d, t) => b + .5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
+  for (let i = 0; i < P.length - 1; i++) {
+    const [a, b, c, d] = [P[Math.max(i - 1, 0)], P[i], P[i + 1], P[Math.min(i + 2, P.length - 1)]];
+    for (let k = 0; k < m; k++) { const t = k / m; o.push({ x: f(a.x, b.x, c.x, d.x, t), y: f(a.y, b.y, c.y, d.y, t), r: Math.max(.5, f(a.r, b.r, c.r, d.r, t)) }); }
+  }
+  return o.concat(P.slice(-1));
+}
+function maille(p) {
+  if (p.pts.length < 2) return { V: [], F: [] };
+  const C = courbe(p.pts, p.fin), n = p.tour, V = [], F = [];
+  C.forEach((c, i) => {
+    const a = C[Math.max(i - 1, 0)], b = C[Math.min(i + 1, C.length - 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1, sx = -(b.y - a.y) / l, sy = (b.x - a.x) / l;
+    for (let k = 0; k < n; k++) { // superellipse : rond = 2 ovale, plus grand = plus carre
+      const q = 2 * Math.PI * k / n, u = Math.cos(q), v = Math.sin(q), e = (Math.abs(u) ** p.rond + Math.abs(v) ** p.rond) ** (-1 / p.rond) * c.r;
+      V.push([c.x + sx * u * e, c.y + sy * u * e, p.prof + v * e * p.plat]);
+    }
+  });
+  for (let i = 0; i < C.length - 1; i++) for (let k = 0; k < n; k++) { const a = i * n + k, b = i * n + (k + 1) % n; F.push([a, a + n, b + n, b]); }
+  const der = (C.length - 1) * n;
+  F.push([...Array(n).keys()], [...Array(n).keys()].map(k => k + der).reverse()); // bouchons, faces vers l'exterieur
+  return { V, F };
+}
+
+// ---- vues
+const cd = $("dessin"), cv = $("volume");
+function cadre() { // zone affichee du dessin
+  const w = fond ? fond.width : 600, h = fond ? fond.height : 700, s = Math.min(cd.clientWidth / w, cd.clientHeight / h) * .96 * vue.z;
+  return { s, dx: (cd.clientWidth - w * s) / 2 + vue.x, dy: (cd.clientHeight - h * s) / 2 + vue.y, w, h };
+}
+function toile(c) { const d = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const g = c.getContext("2d"); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return g; }
+function anse(p, i) { // poignee qui regle la largeur, sur le cote de l'anneau
+  const a = p.pts[Math.max(i - 1, 0)], b = p.pts[Math.min(i + 1, p.pts.length - 1)], l = Math.hypot(b.x - a.x, b.y - a.y), q = p.pts[i];
+  const sx = l ? -(b.y - a.y) / l : -1, sy = l ? (b.x - a.x) / l : 0; return { x: q.x - sx * q.r, y: q.y - sy * q.r, sx, sy };
+}
+function peindreDessin() {
+  const g = toile(cd), k = cadre(), X = x => k.dx + x * k.s, Y = y => k.dy + y * k.s;
+  if (fond) g.drawImage(fond, k.dx, k.dy, k.w * k.s, k.h * k.s);
+  else { g.strokeStyle = "#e3e0d5"; g.lineWidth = 1; g.beginPath(); for (let x = 0; x <= k.w; x += 50) { g.moveTo(X(x), Y(0)); g.lineTo(X(x), Y(k.h)); } for (let y = 0; y <= k.h; y += 50) { g.moveTo(X(0), Y(y)); g.lineTo(X(k.w), Y(y)); } g.stroke(); }
+  pieces.forEach((p, j) => {
+    const act = j === ici, C = p.pts.length > 1 ? courbe(p.pts, 8) : [];
+    if (C.length) { // contour obtenu
+      const G = [], D = []; C.forEach((c, i) => { const a = C[Math.max(i - 1, 0)], b = C[Math.min(i + 1, C.length - 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1, sx = -(b.y - a.y) / l * c.r, sy = (b.x - a.x) / l * c.r; G.push([c.x + sx, c.y + sy]); D.unshift([c.x - sx, c.y - sy]); });
+      g.beginPath(); G.concat(D).forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.closePath();
+      g.fillStyle = act ? "#0c6b5726" : "#5b6a6514"; g.fill(); g.strokeStyle = act ? "#0c6b57" : "#8d9a95"; g.lineWidth = act ? 2 : 1; g.stroke();
+      if (act) { g.beginPath(); C.forEach((c, i) => i ? g.lineTo(X(c.x), Y(c.y)) : g.moveTo(X(c.x), Y(c.y))); g.strokeStyle = "#c8322b"; g.lineWidth = 1.5; g.stroke(); }
+    }
+    if (act) p.pts.forEach((q, i) => {
+      const h = anse(p, i); g.strokeStyle = "#0c6b57"; g.lineWidth = 1; g.beginPath(); g.moveTo(X(q.x), Y(q.y)); g.lineTo(X(h.x), Y(h.y)); g.stroke();
+      g.fillStyle = "#fff"; g.fillRect(X(h.x) - 5, Y(h.y) - 5, 10, 10); g.strokeRect(X(h.x) - 5, Y(h.y) - 5, 10, 10);
+      g.beginPath(); g.arc(X(q.x), Y(q.y), i === choisi ? 8 : 6, 0, 7); g.fillStyle = "#c8322b"; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 2; g.stroke();
+    });
+  });
+}
+function peindreVolume() {
+  const g = toile(cv), M = pieces.map(maille), T = M.flatMap(m => m.V); if (!T.length) return;
+  const m = [0, 1, 2].map(i => { let a = Infinity, b = -Infinity; for (const v of T) { a = Math.min(a, v[i]); b = Math.max(b, v[i]); } return [(a + b) / 2, b - a]; });
+  const s = .84 * Math.min(cv.clientWidth / (Math.hypot(m[0][1], m[2][1]) || 1), cv.clientHeight / (Math.hypot(m[1][1], m[2][1] * .3) || 1)), [ca, sa, cb, sb] = [Math.cos(tx), Math.sin(tx), Math.cos(ty), Math.sin(ty)], Q = [];
+  M.forEach((o, j) => {
+    const R = o.V.map(v => { const x = v[0] - m[0][0], y = v[1] - m[1][0], z = v[2] - m[2][0], x1 = x * ca + z * sa, z1 = z * ca - x * sa; return [x1, y * cb - z1 * sb, y * sb + z1 * cb]; });
+    o.F.forEach(f => {
+      const [a, b, d] = [R[f[0]], R[f[1]], R[f[f.length - 1]]], e = f.length > 4 ? R[f[f.length >> 1]] : R[f[2]]; // normale par les diagonales
+      const u = [e[0] - a[0], e[1] - a[1], e[2] - a[2]], w = [d[0] - b[0], d[1] - b[1], d[2] - b[2]];
+      let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const l = Math.hypot(...n) || 1; n = n.map(v => v / l); if (n[2] < 0) n = n.map(v => -v);
+      Q.push({ z: f.reduce((t, i) => t + R[i][2], 0) / f.length, p: f.map(i => R[i]), l: .42 + .58 * Math.max(0, n[0] * -.42 + n[1] * -.55 + n[2] * .72), act: j === ici });
+    });
+  });
+  Q.sort((a, b) => a.z - b.z); const fil = $("fil").checked, W = cv.clientWidth / 2, H = cv.clientHeight / 2;
+  for (const q of Q) {
+    g.beginPath(); q.p.forEach((v, i) => i ? g.lineTo(W + v[0] * s, H + v[1] * s) : g.moveTo(W + v[0] * s, H + v[1] * s)); g.closePath();
+    const c = q.act ? [150, 222, 196] : [214, 216, 212]; g.fillStyle = `rgb(${c.map(v => Math.round(v * q.l * 1.06))})`; g.fill(); g.strokeStyle = fil ? "#17211e66" : g.fillStyle; g.lineWidth = fil ? .7 : 1; g.stroke();
+  }
+}
+function compte() { return pieces.reduce((t, p) => t + maille(p).F.reduce((n, f) => n + f.length - 2, 0), 0); }
+let prevu = 0;
+function tout() { if (!prevu) prevu = requestAnimationFrame(() => { prevu = 0; peindreDessin(); peindreVolume(); }); }
+function aide(t) { $("aide").textContent = t; }
+function panneau() {
+  $("pieces").replaceChildren(...pieces.map((p, i) => { const li = document.createElement("li"), b = document.createElement("button"); b.textContent = p.nom || "Sans nom"; b.setAttribute("aria-pressed", i === ici); b.onclick = () => { ici = i; choisi = -1; panneau(); }; li.append(b); return li; }));
+  const p = courante(); $("nom").value = p.nom; for (const k of ["plat", "rond", "prof", "tour", "fin"]) { $(k).value = p[k]; $("o" + k).textContent = String(p[k]).replace(".", ","); }
+  $("annuler").disabled = !passe.length; tout(); etat();
+}
+function etat() { const n = courante().pts.length; aide(n < 2 ? "Cliquez au milieu de la forme, d'un bout à l'autre, pour poser les points." : `Rond rouge : déplacer. Carré blanc : largeur. Clic sur la ligne rouge : ajouter un point au milieu. Suppr : enlever. Molette : zoom. Clic droit : déplacer le dessin. Total : ${compte()} triangles.`); try { localStorage.setItem("atelier", JSON.stringify({ pieces })); } catch (e) { /* stockage refuse : sans gravite */ } }
+function retenir() { passe.push(JSON.stringify(pieces)); if (passe.length > 100) passe.shift(); }
+
+// ---- gestes sur le dessin
+const lieu = e => { const r = cd.getBoundingClientRect(), k = cadre(); return { x: (e.clientX - r.left - k.dx) / k.s, y: (e.clientY - r.top - k.dy) / k.s, t: 13 / k.s }; };
+cd.oncontextmenu = e => e.preventDefault();
+function zoomer(f, cx = cd.clientWidth / 2, cy = cd.clientHeight / 2) { // garde le point vise en place
+  const k = cadre(), x = (cx - k.dx) / k.s, y = (cy - k.dy) / k.s; vue.z = borne(vue.z * f, .3, 20); const n = cadre(); vue.x += cx - (n.dx + x * n.s); vue.y += cy - (n.dy + y * n.s); tout();
+}
+cd.addEventListener("wheel", e => { e.preventDefault(); const r = cd.getBoundingClientRect(); zoomer(Math.exp(-e.deltaY * .0015), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+cd.onpointerdown = e => {
+  if (e.button) { main = [e.clientX - vue.x, e.clientY - vue.y]; cd.setPointerCapture(e.pointerId); return; } // autre bouton : deplacer le dessin
+  cd.focus(); const m = lieu(e), p = courante(), d = q => Math.hypot(q.x - m.x, q.y - m.y); const pres = (L, t) => L.reduce((b, v, j) => v < t && (b < 0 || v < L[b]) ? j : b, -1); // le plus proche
+  let i = pres(p.pts.map(d), m.t); const h = pres(p.pts.map((q, j) => d(anse(p, j))), m.t * .75); retenir();
+  if (i >= 0) geste = { i }; else if (h >= 0) { geste = { i: h, large: true, depart: m }; i = h; }
+  else {
+    const f = 8, C = p.pts.length > 1 ? courbe(p.pts, f) : [], c = C.findIndex(q => d(q) < m.t); // sur la ligne : inserer
+    const der = p.pts[p.pts.length - 1], q = { x: m.x, y: m.y, r: c >= 0 ? C[c].r : der ? der.r : cadre().w * .03 }; i = c >= 0 ? Math.min(Math.floor(c / f) + 1, p.pts.length - 1) : p.pts.length; p.pts.splice(i, 0, q); geste = { i };
+  }
+  choisi = i; cd.setPointerCapture(e.pointerId); panneau();
+};
+cd.onpointermove = e => { if (main) { vue.x = e.clientX - main[0]; vue.y = e.clientY - main[1]; return tout(); } if (!geste) return; const m = lieu(e), p = courante(), q = p.pts[geste.i]; if (geste.depart) { if (Math.hypot(m.x - geste.depart.x, m.y - geste.depart.y) < m.t * .08) return; geste.depart = null; } if (geste.large) { const h = anse(p, geste.i); q.r = Math.max(1, Math.abs((m.x - q.x) * h.sx + (m.y - q.y) * h.sy)); } else { q.x = m.x; q.y = m.y; } tout(); };
+cd.onpointerup = cd.onpointercancel = e => { // simple clic sur un carre, sans glisser : on voulait poser un point
+  if (main) { main = null; return; }
+  if (e.type === "pointerup" && geste && geste.large && geste.depart && geste.i === courante().pts.length - 1) { const p = courante(), der = p.pts[geste.i]; p.pts.push({ x: geste.depart.x, y: geste.depart.y, r: der.r }); choisi = p.pts.length - 1; }
+  geste = null; panneau();
+};
+cd.onkeydown = e => { if ((e.key === "Delete" || e.key === "Backspace") && choisi >= 0) { e.preventDefault(); retenir(); courante().pts.splice(choisi, 1); choisi = -1; panneau(); } };
+let tourne = null;
+cv.onpointerdown = e => { tourne = [e.clientX, e.clientY, tx, ty]; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = e => { if (tourne) { tx = tourne[2] + (e.clientX - tourne[0]) * .01; ty = borne(tourne[3] - (e.clientY - tourne[1]) * .01, -1.5, 1.5); tout(); } };
+cv.onpointerup = cv.onpointercancel = () => { tourne = null; };
+
+// ---- commandes
+$("plus").onclick = () => zoomer(1.4); $("moins").onclick = () => zoomer(1 / 1.4); $("plein").onclick = () => { vue = { z: 1, x: 0, y: 0 }; tout(); };
+for (const k of ["plat", "rond", "prof", "tour", "fin"]) { $(k).onpointerdown = $(k).onkeydown = retenir; $(k).oninput = () => { courante()[k] = +$(k).value; $("o" + k).textContent = $(k).value.replace(".", ","); tout(); etat(); }; }
+$("nom").onchange = () => { retenir(); courante().nom = $("nom").value; panneau(); };
+$("fil").onchange = tout;
+$("ajouter").onclick = () => { retenir(); pieces.push(neuve("Pièce " + (pieces.length + 1))); ici = pieces.length - 1; choisi = -1; panneau(); };
+$("oter").onclick = () => { retenir(); pieces.splice(ici, 1); if (!pieces.length) pieces = [neuve("Pièce 1")]; ici = Math.min(ici, pieces.length - 1); choisi = -1; panneau(); };
+$("vider").onclick = () => { retenir(); pieces = [neuve("Pièce 1")]; ici = 0; choisi = -1; panneau(); };
+const annuler = () => { if (!passe.length) return; pieces = JSON.parse(passe.pop()); ici = Math.min(ici, pieces.length - 1); choisi = -1; panneau(); };
+$("annuler").onclick = annuler;
+addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "z" && e.target.type !== "text") { e.preventDefault(); annuler(); } });
+$("exemple").onchange = e => { const f = EXEMPLES[e.target.value]; if (f) { retenir(); fond = null; pieces = f(); ici = 0; choisi = -1; panneau(); } e.target.value = ""; };
+$("image").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { fond = await createImageBitmap(f); vue = { z: 1, x: 0, y: 0 }; retenir(); pieces = [neuve("Pièce 1")]; ici = 0; choisi = -1; panneau(); } catch (x) { aide("Cette image n'a pas pu être ouverte. Essayez un PNG ou un JPEG."); } };
+function donner(nom, texte, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texte], { type })); a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+$("garder").onclick = () => donner("atelier.json", JSON.stringify({ version: 1, unite: "pixel du dessin, y descend", pieces }, null, 1), "application/json");
+function lire(t) { // un fichier recu est une donnee : tout est verifie et borne
+  const d = JSON.parse(t), nb = (v, a, b, s) => Number.isFinite(+v) ? borne(+v, a, b) : s; if (!Array.isArray(d.pieces) || !d.pieces.length) throw Error("vide");
+  return d.pieces.slice(0, 500).map(p => ({ nom: String(p.nom ?? "").slice(0, 40), plat: nb(p.plat, .05, 2, 1), rond: nb(p.rond, 1.2, 6, 2), prof: nb(p.prof, -1e4, 1e4, 0), tour: Math.round(nb(p.tour, 4, 32, 16) / 2) * 2, fin: Math.round(nb(p.fin, 1, 8, 4)), pts: (Array.isArray(p.pts) ? p.pts : []).slice(0, 500).map(q => ({ x: nb(q.x, -1e5, 1e5, 0), y: nb(q.y, -1e5, 1e5, 0), r: nb(q.r, .5, 1e4, 20) })) }));
+}
+$("charger").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { const p = lire(await f.text()); retenir(); pieces = p; ici = 0; choisi = -1; panneau(); } catch (x) { aide("Ce fichier n'est pas un travail de l'atelier."); } };
+function enObj() { // metres, y vers le haut, sol a zero : pret pour Blender ou un moteur
+  const M = pieces.map(maille), T = M.flatMap(m => m.V); let bas = -Infinity, top = Infinity, g = Infinity, d = -Infinity; for (const v of T) { bas = Math.max(bas, v[1]); top = Math.min(top, v[1]); g = Math.min(g, v[0]); d = Math.max(d, v[0]); }
+  const s = Math.max(.01, +$("haut").value || 1) / ((bas - top) || 1), cx = (g + d) / 2, o = ["# Atelier d'anneaux, metres"]; let n = 1;
+  M.forEach((m, i) => { if (!m.V.length) return; o.push("o " + (pieces[i].nom || "piece").replace(/\s+/g, "_")); m.V.forEach(v => o.push(`v ${((v[0] - cx) * s).toFixed(5)} ${((bas - v[1]) * s).toFixed(5)} ${(v[2] * s).toFixed(5)}`)); m.F.forEach(f => o.push("f " + f.map(k => k + n).join(" "))); n += m.V.length; });
+  return o.join("\n") + "\n";
+}
+$("obj").onclick = () => { if (!pieces.some(p => p.pts.length > 1)) return aide("Posez au moins deux points avant d'exporter."); donner("volume.obj", enObj(), "text/plain"); };
+try { const t = localStorage.getItem("atelier"); if (t) pieces = lire(t); } catch (e) { /* rien a reprendre */ }
+new ResizeObserver(tout).observe(cd); new ResizeObserver(tout).observe(cv); panneau();
+</script></body></html>

@@ -1,0 +1,248 @@
+# Index
+
+Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
+
+## Racine
+
+| Fichier | Contenu |
+|---|---|
+| `.gitattributes` | Dit à Git comment traiter les modèles et les images |
+| `.gitignore` | Ce que Git ne garde pas |
+| `AGENTS.md` | Consignes et état du projet, pour toutes les IA |
+| `CLAUDE.md` | Renvoie Claude Code vers AGENTS.md |
+| `DECISIONS.md` | Ce qui est tranché, par qui, pourquoi, et ce qui attend |
+| `INDEX.md` | Cette page |
+| `README.md` | Page d'accueil, pour Louis |
+| `VERSIONS.md` | Chaque version : ce qui change, avis de Louis, où la trouver |
+
+## .claude/skills/modelisation-personnage-3d
+
+| Fichier | Contenu |
+|---|---|
+| `SKILL.md` | Le skill : résumé de la méthode pour une IA |
+
+## .claude/skills/modelisation-personnage-3d/exemple
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Exemple complet : planche, relevé et tête obtenue |
+
+## .claude/skills/modelisation-personnage-3d/images
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Images du guide |
+
+## .claude/skills/modelisation-personnage-3d/references
+
+| Fichier | Contenu |
+|---|---|
+| `guide.md` | Le guide complet, texte source du PDF |
+
+## .claude/skills/modelisation-personnage-3d/scripts
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Scripts réutilisables pour un autre personnage |
+
+## modele
+
+| Fichier | Contenu |
+|---|---|
+| `mira.blend` | Mira, version actuelle, pour Blender |
+| `mira.glb` | Mira, version actuelle, pour le moteur |
+
+## modele/scripts
+
+| Fichier | Contenu |
+|---|---|
+| `LISEZMOI.md` | Comment reconstruire Mira, et les formules du regard pour le moteur |
+| `armure.py` | Toute la tenue |
+| `build.py` | Lance toute la construction : corps, mains, tête, tenue |
+| `cles.py` | Déformations du regard selon l'angle |
+| `corps.py` | Proportions du corps |
+| `export.py` | Écrit le .glb et le .blend |
+| `lib.py` | Formes de base communes |
+| `oreille.py` | Oreille |
+| `oreille_validee.pkl` | Oreille acceptée par Louis, figée |
+| `planche21.py` | Fabrique la planche de contrôle |
+| `poids.py` | Dosage du regard selon l'angle |
+| `regard.py` | Teste l'œil lointain, de 0 à 90° |
+| `releve.py` | Lecture des contours sur la planche |
+| `rendu.py` | Rendu façon dessin |
+| `scene.py` | Prépare la scène Blender |
+| `sec38.json` | Réglages des sections de la tête |
+| `sections.py` | Volume de la tête, en anneaux inclinés |
+| `tete.py` | Assemble la tête et le cou |
+| `v20.pkl` | Géométrie de la V20, pour comparer |
+| `verif21.py` | Contrôle les fichiers exportés |
+| `yeux.py` | Yeux, cils et sourcils, tracés pour chaque vue |
+
+## modele/scripts/sources
+
+| Fichier | Contenu |
+|---|---|
+| `Mira-V12.blend` | Surface de départ du corps, lue par les scripts |
+| `*` | Planches lues par les scripts, copies de sources/dessins |
+
+## outils
+
+| Fichier | Contenu |
+|---|---|
+| `descriptions.tsv` | Les descriptions de cet index |
+| `indexer.py` | Fabrique cet index |
+| `mesurer_glb.py` | Mesure un modèle : triangles, pièces, défauts |
+| `pdf.css` | Apparence des PDF |
+| `pdf.sh` | Refait les deux PDF |
+
+## outils/atelier
+
+| Fichier | Contenu |
+|---|---|
+| `atelier.html` | L'atelier : points sur un dessin, volume en anneaux. Double-clic |
+
+## planches
+
+| Fichier | Contenu |
+|---|---|
+| `V03.jpg` | V3, premiers essais d'Astra |
+| `V04-V05.jpg` | V4 et V5, études de tête |
+| `V05-V06-coiffure.jpg` | V5 et V6, coiffure |
+| `V07-expressions.jpg` | V7, clin d'œil et fermeture |
+| `V08-V09.jpg` | V8 et V9, tenue |
+| `V10-V12.jpg` | V10 et V12, corps seul |
+| `V12.jpg` | V12, corps sous tous les angles |
+| `V13-*` | V13 : comparaison au dessin, portrait, vues, rotation |
+| `V14-*` | V14 : comparaison, détails, portrait, vues, rotation |
+| `V15-*` | V15 : comparaison, détails, gris, portrait, visage, vues |
+| `V16-controle.jpg` | V16 : coudes et fessiers |
+| `V17-tete.png` | V17 : tête nue, dessin en haut |
+| `V18-volume.png` | V18 : volume, traits du dessin en rouge |
+| `V19-oreille.png` | V19 : oreille |
+| `V19-tete.png` | V19 : tête et yeux |
+| `V20-controle.png` | V20 : tête branchée au corps |
+| `V21-regard.png` | V21 : le regard sous tous les angles |
+
+## sources/astra/0-dossier-V12
+
+| Fichier | Contenu |
+|---|---|
+| `Mira-Opus.*` | Astra : dossier complet sur la V12 |
+| `*` | Astra : mesures en coupes de V10 à V12 |
+
+## sources/astra/1-regard-V20
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Astra : modèle de l'étude du regard |
+| `*.zip` | Astra : scripts et explication de l'étude du regard |
+
+## sources/astra/2-sculpture
+
+| Fichier | Contenu |
+|---|---|
+| `avis.md` | Astra : avis complet sur la sculpture Tripo |
+| `*` | Astra : planches de comparaison avec la sculpture |
+
+## sources/astra/3-smart-mesh
+
+| Fichier | Contenu |
+|---|---|
+| `Mira-Smart-Mesh.blend` | Astra : les deux Smart Mesh démontés, 100 pièces |
+| `Mira-Smart-Mesh.md` | Astra : note détaillée, mesures et propositions |
+| `*` | Astra : planches visages, orbites, corps, maillage |
+| `avis.md` | Astra : message à Louis sur les deux Smart Mesh |
+
+## sources/dessins
+
+| Fichier | Contenu |
+|---|---|
+| `corps-dos-corrige.png` | RÉFÉRENCE du corps, dos remis à l'endroit |
+| `corps-dos-original-INVERSE.png` | Dos d'origine, queue et foulard du mauvais côté : ne pas utiliser |
+| `corps-face.png` | RÉFÉRENCE du corps, face |
+| `corps-profil-droit.png` | RÉFÉRENCE du corps, profil droit |
+| `corps-profil-gauche.png` | RÉFÉRENCE du corps, profil gauche |
+| `planche-armure.png` | RÉFÉRENCE de la tenue et de la pose |
+| `planche-combinaison.png` | Première piste de costume, non retenue |
+| `planche-tete.png` | RÉFÉRENCE de la tête : quatre vues, avec et sans cheveux |
+
+## sources/essais/anneaux
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Démonstrateur du corps en anneaux |
+
+## sources/louis
+
+| Fichier | Contenu |
+|---|---|
+| `01-*` | Louis : bikini déchiré en V14 |
+| `02-*` | Louis : arrière des cheveux troué en V14 |
+| `03-*` | Louis : dessin contre modèle V14 |
+| `04-*` | Louis : le visage à atteindre |
+| `05-*` | Louis : la nuque à atteindre |
+| `06-*` | Louis : trois quarts faux de la V17, entouré |
+| `07-*` | Louis : profil de la V17, entouré |
+| `08-*` | Louis : yeux de travers dans l'étude d'Astra |
+| `09-*` | Louis : schéma de sa machine et de sa VM |
+| `10-*` | Louis : réglages de Tripo |
+| `11-*` | Louis : option Smart Mesh de Tripo |
+
+## sources/lourds
+
+| Fichier | Contenu |
+|---|---|
+| `LISEZ-MOI.md` | Les deux fichiers trop lourds pour Git |
+
+## sources/notes
+
+| Fichier | Contenu |
+|---|---|
+| `Corps-planches-4-vues.md` | Lecture des quatre planches du corps |
+| `Methode-modelisation-Mira.md` | Claude : première méthode, celle qu'Astra a retrouvée. Remplacée par le guide |
+| `Mira-V13-notes.md` | Note de la V13 |
+| `Mira-V14-notes.md` | Note de la V14 |
+| `Mira-V15-construction.md` | V15 : comment elle est construite, corps et tenue |
+| `Mira-V15-etat.md` | V15 : état et pourquoi le profil échoue |
+| `Mira-V17-tete.md` | Note de la V17 |
+| `Mira-V18-volume.md` | Note de la V18 |
+| `Mira-V19-oreille-yeux.md` | Note de la V19 |
+| `Mira-V20-revue.md` | Critique de la V20 et de l'étude d'Astra |
+| `Mira-V20-tete-branchee.md` | Note de la V20 |
+| `Mira-V21-regard.md` | Note de la V21, avec les formules pour le moteur |
+| `Revue-Opus-V12.md` | Claude : revue de la V12 |
+| `Tete-V16-ecarts-mesures.md` | V16 : écarts de la tête avec le dessin |
+| `Tete-V17-revue.md` | Critique de la V17 |
+| `Tripo-reference-revue.md` | Première lecture de la sculpture Tripo |
+| `Video-Manaimovie-lecons.md` | Leçons de la vidéo de Manaimovie |
+
+## sources/references-externes
+
+| Fichier | Contenu |
+|---|---|
+| `cap*` | Captures de cette vidéo |
+| `ref2.webp` | Niveau 3 visé plus tard, d'un autre auteur |
+| `ref3.webp` | Femme-chat de Manaimovie, niveau 2, d'un autre auteur |
+| `ref4.webp` | Religieuse, niveau 1, d'un autre auteur |
+| `video-religieuse.mp4` | Vidéo low poly de 37 s, d'un autre auteur |
+
+## sources/tripo
+
+| Fichier | Contenu |
+|---|---|
+| `mira-10000.glb` | Tripo 10 000 quads : pour la silhouette de loin |
+| `mira-25000.glb` | Tripo 25 000 quads : pour démonter et mesurer |
+
+## syntheses
+
+| Fichier | Contenu |
+|---|---|
+| `Carnet-Mira.md` | Le pourquoi : essais, trouvailles, erreurs, questions ouvertes |
+| `Carnet-Mira.pdf` | Le carnet, à lire |
+| `Guide-modelisation.pdf` | Le comment : la méthode complète, à lire |
+
+## syntheses/images
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Images du carnet |
