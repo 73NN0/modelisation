@@ -9,22 +9,15 @@ x,y,z=base.T
 def sm(t):
  t=np.clip(t,0,1);return t*t*(3-2*t)
 def ga(t):return np.exp(-t*t)
-mask=sm((.939-abs(x))/.09)*sm((4.38-z)/.22)*sm((z-2.22)/.43)
-outer=sm((abs(x)-.19)/.49)
-rear=sm((y+.03)/.49)
+mask=sm((.94-abs(x))/.12)*sm((4.36-z)/.41)*sm((z-1.6)/1.13)
 pts=base.copy()
-pts[:,0]-=np.sign(x)*outer*mask*(.061*ga((z-3.49)/.50)+.043*ga((z-2.99)/.48))
-pts[:,1]-=mask*rear*(.109*ga((z-3.635)/.46)+.039*ga((z-3.53)/.177)+.032*ga((z-4.02)/.24))
-edges=np.array([e.vertices[:] for e in mesh.edges]);i,j=edges.T
-I=np.r_[i,j];J=np.r_[j,i]
-cnt=np.bincount(I)
-weight=(mask*(.3+.67*rear+.25*outer))[:,None]
-for k in range(19):
- avg=np.column_stack([np.bincount(I,weights=a[J])/cnt for a in pts.T])
- pts+=weight*(avg-pts)*.72
+shrink=.119*mask*(.81+.19*ga((z-3.63)/.52))
+pts[:,0]*=1-shrink
+pts[:,0]-=np.sign(x)*.038*sm((z-.3)/1.7)*sm((3.11-z)/.7)
+pts[:,1]*=1-.042*mask
 for key in keys:
  v=np.array([p.co[:] for p in key.data])*4
- v=pts+(v-base)*(.68 if key.name=='Galbe arrière' else 1)
+ v=pts+(v-base)*1
  key.data.foreach_set('co',(v/4).astype('f').ravel())
 mesh.vertices.foreach_set('co',(pts/4).astype('f').ravel());mesh.update();b.context.view_layer.update()
 def col(s):return np.array([(int(s[i:i+2],16)/255)**2.2 for i in [0,2,4]])
