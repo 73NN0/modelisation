@@ -26,8 +26,8 @@ def warp(P):
     arm=sm((ax-edge+.008)/.05)*(z>.78)*sm((1.345-z)/.04)
     cs_=smooth_tab(z,(.80,.365),(.90,.35),(.96,.336),(1.0,.316),(1.05,.29),(1.10,.271),(1.24,.208),(1.30,.168))
     ya=smooth_tab(z,(.80,-.02),(1.0,-.012),(1.15,.006),(1.32,.008))
-    aw=np.where(z<.985,.62,.56)
-    xa=armx(z)+(ax-cs_)*aw; xt=xt*(1-arm)+xa*arm; yt=yt*(1-arm)+(ya+(y-ya)*.62)*arm
+    aw=np.where(z<.985,.62,.625)
+    xa=armx(z)+(ax-cs_)*aw; xt=xt*(1-arm)+xa*arm; yt=yt*(1-arm)+(ya+(y-ya)*.70)*arm
     za=smooth_tab(z,(.78,.83),(.985,1.012),(1.05,1.115),(1.10,1.175),(1.24,1.33),(1.30,1.385),(1.34,1.415))
     zz=zn*(1-arm)+za*arm
     # jambes : axe et epaisseur du dessin

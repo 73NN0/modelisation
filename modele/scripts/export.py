@@ -4,7 +4,7 @@ m=bpy.data.materials.new('Mira pigment');m.use_nodes=True;nt=m.node_tree;nt.node
 ST=lambda x,a,b:np.clip((x-a)/(b-a),0,1)
 groups={}
 for k,(v,f,mat,sm,tip,line) in M.items():
-    b=k.split('.')[0];G_=('Tete' if b in('Visage','Oeil blanc','Oeil ombre','Iris','Eclat','Paupiere','Cil','Cil bas','Bas oeil','Pli','Sourcil','Bouche','Nez eclat','Narine','Levre haut','Levre bas','Levre eclat','Levre ombre') else 'Cheveux' if mat in('cheveux','calotte','goutte') or b in('Attache','Barrette') or (b=='Trou' and v[0][2]>1.5) else 'Corps' if b in('Corps','Main','Sillon','Doigt','Pli aine','Pli fessier','Reflet fesse','Nombril','Ventre','Cotes','Reflet ventre','Reflet cuisse') else 'Foulard' if mat=='rouge' and b!='Doublure' else 'Cape' if b in('Cape','Doublure','Galon cape') else 'Bottes' if mat=='botte' or b in('Jonc genou','Genouillere','Ourlet') else 'Armure')
+    b=k.split('.')[0];G_=('Tete' if b in('Visage','Oreille','Cou','Oeil blanc','Oeil ombre','Iris','Eclat','Paupiere','Cil','Cil bas','Bas oeil','Pli','Sourcil','Bouche','Nez eclat','Narine','Levre haut','Levre bas','Levre eclat','Levre ombre') else 'Cheveux' if mat in('cheveux','calotte','goutte','meche_c') or b in('Attache','Barrette') or (b=='Trou' and v[0][2]>1.5) else 'Corps' if b in('Corps','Main','Sillon','Doigt','Pli aine','Pli fessier','Reflet fesse','Nombril','Ventre','Cotes','Reflet ventre','Reflet cuisse') else 'Foulard' if mat=='rouge' and b!='Doublure' else 'Cape' if b in('Cape','Doublure','Galon cape') else 'Bottes' if mat=='botte' or b in('Jonc genou','Genouillere','Ourlet') else 'Armure')
     me=bpy.data.meshes.new(k);me.from_pydata([tuple(p) for p in v],[],f);me.update();fixn(me,b in NAPPES)
     for p in me.polygons:p.use_smooth=sm
     n=np.array([q.vector for q in me.corner_normals]);vi=np.array([l.vertex_index for l in me.loops])
@@ -15,7 +15,7 @@ for k,(v,f,mat,sm,tip,line) in M.items():
         d=(n@L)[:,None];T=lambda A:(lambda a,b,c:a+(b-a)*ST(d,-.12,.12)+(c-b)*ST(d,.70,.90))(*[np.array(h(x)) for x in A])
         C=T(PAL[mat][:3])
         if tip is not None:t=tip[vi][:,None];C=C*(1-t)+T(TIP)*t
-    a=me.color_attributes.new('Pigment','FLOAT_COLOR','CORNER');a.data.foreach_set('color',np.c_[C,np.ones(len(C))].astype('f').ravel())
+    a=me.color_attributes.new('Pigment','FLOAT_COLOR','CORNER');a.data.foreach_set('color',np.c_[C,(1-.35*tip[vi]) if (tip is not None and mat=='cheveux') else np.ones(len(C))].astype('f').ravel())
     me.materials.append(m);ob=bpy.data.objects.new(k,me);S.collection.objects.link(ob);groups.setdefault(G_,[]).append(ob)
 for g,l in groups.items():
     bpy.ops.object.select_all(action='DESELECT')
@@ -23,9 +23,9 @@ for g,l in groups.items():
     bpy.context.view_layer.objects.active=l[0]
     if len(l)>1:bpy.ops.object.join()
     l[0].name=g;l[0].data.name=g;l[0].data.calc_loop_triangles();print(g,len(l[0].data.loop_triangles))
-bpy.ops.wm.save_as_mainfile(filepath='/home/claude/work/v14/Mira-V14.blend')
-bpy.ops.export_scene.gltf(filepath='/home/claude/work/v14/Mira-V14.glb',export_vertex_color='ACTIVE',export_all_vertex_colors=True)
-bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath='/home/claude/work/v14/Mira-V14.glb')
+bpy.ops.wm.save_as_mainfile(filepath='/home/claude/work/v15/Mira-V15.blend')
+bpy.ops.export_scene.gltf(filepath='/home/claude/work/v15/Mira-V15.glb',export_vertex_color='ACTIVE',export_all_vertex_colors=True)
+bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath='/home/claude/work/v15/Mira-V15.glb')
 t=0
 for q in bpy.context.scene.objects:
     if q.type=='MESH':q.data.calc_loop_triangles();t+=len(q.data.loop_triangles);print(q.name,[c.name for c in q.data.color_attributes])
