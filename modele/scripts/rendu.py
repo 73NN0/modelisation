@@ -3,10 +3,10 @@ from mathutils import Vector as Vec
 M=pickle.load(open('mira.pkl','rb'))
 def h(c):return tuple((int(c[i:i+2],16)/255)**2.2 for i in(0,2,4))
 # ombre, base, clair, reflet, seuil reflet (None = sans)
-PAL=dict(calotte=('051012','0b2023','0f2b2f',None,None),visage=('3fae93','74d9b4','8de6c6',None,None),peau=('3fae93','74d9b4','8de6c6','e9fff6',.985),noir=('0c0c12','1c1c25','2c2c38','7d7d90',.985),plaque=('12131d','282b3c','474c66','a9b0cc',.95),botte=('08080c','1a1a20','2c2c35','8d8796',.982),
+PAL=dict(tissu=('0f0f16','1c1c25','2c2c38','7d7d90',.99),calotte=('051012','0b2023','0f2b2f',None,None),visage=('3fae93','74d9b4','8de6c6',None,None),peau=('3fae93','74d9b4','8de6c6','e9fff6',.985),noir=('0c0c12','1c1c25','2c2c38','7d7d90',.985),plaque=('12131d','282b3c','474c66','a9b0cc',.95),botte=('08080c','1a1a20','2c2c35','8d8796',.982),
  rouge=('a3131c','d81f27','ee3b36',None,None),**{'or':('9a5a18','e0a12c','ffcf5a','fff6c8',.93)},cuir=('24140f','49302a','60423a',None,None),cuir_c=('301c16','5a3c33','745046',None,None),goutte=('2bb596','74e6cb','a9f6e2','ffffff',.95),cheveux=('051012','0d2629','15393a','dffcf5',.962))
 TIP=('22a68e','4fdcbd','93f7de')
-FLAT=dict(blanc_p='d8fbef',blanc='f7fbf2',blanc_o='9fc9c0',iris_bord='4a1c10',iris_h='c8690f',iris_b='ffb21e',iris_c='ffe88a',pupille='1c0c0a',trait='0a1417',trait_b='17413c',peau_o='41a98f')
+FLAT=dict(peau_f='1f7564',cuir_f='2a1812',levre='3da48c',blanc_p='d8fbef',blanc='f7fbf2',blanc_o='9fc9c0',iris_bord='3a1a0c',iris_h='b8640f',iris_b='f7a51c',iris_c='ffd552',pupille='1c0c0a',trait='0a1417',trait_b='17413c',peau_o='41a98f')
 def setup(res):
     bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.use_denoising=False;S.cycles.max_bounces=128;S.cycles.transparent_max_bounces=128;S.view_settings.view_transform='Standard'
     S.render.resolution_x,S.render.resolution_y=res;W=bpy.data.worlds.new('w');S.world=W;W.use_nodes=True;S.render.film_transparent=True;return S
@@ -30,7 +30,7 @@ def mats(L,shade):
         def dot(v):
             if k=='visage':
                 a=g.n('ShaderNodeVectorMath',operation='SUBTRACT');g.l(geo.outputs['Position'],a.inputs[0]);a.inputs[1].default_value=(0,.02,1.600)
-                b=g.n('ShaderNodeVectorMath',operation='MULTIPLY');g.l(a.outputs[0],b.inputs[0]);b.inputs[1].default_value=(1,.75,.45)
+                b=g.n('ShaderNodeVectorMath',operation='MULTIPLY');g.l(a.outputs[0],b.inputs[0]);b.inputs[1].default_value=(.8,1.1,.35)
                 c_=g.n('ShaderNodeVectorMath',operation='NORMALIZE');g.l(b.outputs[0],c_.inputs[0]);d=g.n('ShaderNodeVectorMath',operation='DOT_PRODUCT');g.l(c_.outputs[0],d.inputs[0]);d.inputs[1].default_value=v
                 q=g.n('ShaderNodeMath',operation='MULTIPLY_ADD');q.inputs[1].default_value=.5;q.inputs[2].default_value=.5;g.l(d.outputs['Value'],q.inputs[0]);return q.outputs[0]
             d=g.n('ShaderNodeVectorMath',operation='DOT_PRODUCT');g.l(geo.outputs['Normal'],d.inputs[0]);
@@ -74,7 +74,7 @@ def fixn(me,nappe=False):
         def ref(p):return Vec((p.x,p.y-.01,0)) if nappe else p-c
         if sum(f.calc_area()*f.normal.dot(ref(f.calc_center_median())) for f in ile)<0:bmesh.ops.reverse_faces(bm,faces=ile)
     bm.to_mesh(me);bm.free()
-NAPPES={'Culotte','Bande dos','Attache culotte','Coque','Tassette','Cape','Pan','Genouillere','Ceinture','Nombril','Ventre','Cotes','Reflet ventre','Reflet cuisse'}
+NAPPES={'Sillon','Oeillet','Pli aine','Pli fessier','Reflet fesse','Bande or','Culotte','Bande dos','Attache culotte','Coque','Tassette','Cape','Pan','Genouillere','Ceinture','Nombril','Ventre','Cotes','Reflet ventre','Reflet cuisse'}
 OPEN={'Doublure','Culotte','Bande dos','Attache culotte'}
 def scene(D,mode,ligne=.0034,only=None):
     S=bpy.context.scene
@@ -90,6 +90,7 @@ def scene(D,mode,ligne=.0034,only=None):
         flat=mat in FLAT
         me.materials.append(D['masque'] if mode=='masque' and not flat else D[mat])
         if mat in('visage','goutte') and mode=='masque':o.visible_shadow=False
+        if mat in('visage','tissu') and mode=='masque':me.materials[0]=D['blanc'];o.visible_diffuse=False;D['blanc'].cycles.emission_sampling='NONE'
         if flat and mode=='masque':o.hide_render=True
         if line and not flat and mode!='masque':
             me.materials.append(D['contour']);q=o.modifiers.new('contour','SOLIDIFY');q.thickness=ligne*line;q.offset=1;q.use_flip_normals=True;q.material_offset=1;q.use_rim=False;q.use_quality_normals=True
@@ -102,5 +103,5 @@ def shoot(name,az,target,scale,res,el=0,smp=24,ligne=.0034,bg=(222,240,253)):
         S=setup(res);D=mats(tuple(L),mode=='ombre');scene(D,mode,ligne);cam(az,target,scale,el);S.cycles.samples=smp
         if mode=='masque':
             l=bpy.data.objects.new('s',bpy.data.lights.new('s','SUN'));l.data.energy=3;l.data.angle=0;l.rotation_euler=Vec(-L).to_track_quat('-Z','Y').to_euler();S.collection.objects.link(l);S.cycles.max_bounces=0;S.world.node_tree.nodes['Background'].inputs[0].default_value=(0,0,0,1)
-        S.render.filepath=f'/home/claude/work/v13/_{mode}.png';bpy.ops.render.render(write_still=True);im[mode]=cv2.imread(S.render.filepath,-1).astype(np.float32)
+        S.render.filepath=f'/home/claude/work/v14/_{mode}.png';bpy.ops.render.render(write_still=True);im[mode]=cv2.imread(S.render.filepath,-1).astype(np.float32)
     lit=np.clip((im['masque'][...,:1]-12)/25,0,1);c=im['beau'][...,:3]*lit+im['ombre'][...,:3]*(1-lit);al=im['beau'][...,3:]/255;o=c*al+np.array(bg,np.float32)*(1-al);cv2.imwrite(name+'.png',o.astype(np.uint8));return o.astype(np.uint8)

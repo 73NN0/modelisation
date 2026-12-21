@@ -39,5 +39,5 @@ def box(name,c,s,mat,ax=np.eye(3)):
     v=[np.array(c)+ax.T@(np.array(q)*s) for q in [(x,y,z) for x in(-1,1) for y in(-1,1) for z in(-1,1)]]
     return add(name,v,[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)],mat,False)
 def ball(name,c,r,mat,n=8,sq=(1,1,1)):
-    rows=[[np.array(c)+r*np.array(sq)*np.array((math.cos(p)*math.cos(2*math.pi*k/n),math.cos(p)*math.sin(2*math.pi*k/n),math.sin(p))) for k in range(n)] for p in np.linspace(-1.35,1.35,6)]
+    rows=[[np.array(c)+r*np.array(sq)*np.array((math.cos(p)*math.cos(2*math.pi*k/n),math.cos(p)*math.sin(2*math.pi*k/n),math.sin(p))) for k in range(n)] for p in np.linspace(-1.3,1.3,max(3,n//2+(n>7)))]
     v,f=grid(rows,True,True,True);return add(name,v,f,mat)
