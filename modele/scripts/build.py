@@ -125,16 +125,14 @@ def keyhole(r,n=10):
     o=[(r*math.sin(t),r*math.cos(t)) for t in np.linspace(-2.5,2.5,n)];return o+[(r*1.0,-r*2.4),(-r*1.0,-r*2.4)]
 def flat(name,pts,c,ex,ez,mat):add(name,[np.array(c)+np.array(ex)*x+np.array(ez)*z for x,z in pts],[tuple(range(len(pts)))],mat,line=0)
 
-exec(open('tete_mesh.py').read())
-# queue haute : S du dessin
-qx=lambda X,Y:((X-1210)*.002985,1.4175+(149-Y)*.002985)
-def tail(pts,**k):lock('Queue',[(*[qx(X,Y)[0],y,qx(X,Y)[1]],w) for X,Y,y,w in pts],polar=False,**k)
-tail([(1232,42,.02,.030),(1240,30,.03,.045),(1258,23,.045,.058),(1280,32,.06,.064),(1298,56,.07,.066),(1306,88,.07,.064),(1298,120,.06,.058),(1284,148,.045,.050),(1280,172,.035,.042),(1294,192,.03,.036),(1305,212,.035,.022),(1296,232,.04,.001)],m=4,th=.62,n=10,tip0=.38)
-tail([(1236,40,-.01,.018),(1256,32,.0,.030),(1282,46,.01,.036),(1303,76,.02,.036),(1311,108,.025,.030),(1302,136,.02,.024),(1306,152,.015,.014),(1318,150,.012,.001)],m=3,th=.7,tip0=.45)
-tail([(1238,36,.06,.018),(1262,28,.08,.032),(1292,44,.10,.034),(1314,82,.11,.034),(1318,112,.10,.026),(1309,142,.09,.02),(1296,176,.08,.016),(1284,205,.075,.001)],m=3,th=.7,tip0=.42)
-# gouttes
-for X,Y,r in((1318,42,.010),(1323,98,.012),(1318,118,.006),(1302,236,.008),(1124,146,.012),(1133,157,.006)):
-    ball('Goutte',((X-1210)*K,.0,(910-Y)*K),r,'goutte',8,(1,1,1.12))
+# V17 : tete refaite d'apres Planche-tete-Mira.png. Espace de noms a part, pour ne pas ecraser les variables du corps.
+# Cheveux, queue et gouttes : a refaire (anciennes versions dans tete_mesh.py et build_v16.py)
+# V20 : le moignon de cou du corps (3 anneaux du haut) est retire ; l'anneau d'epaules sert de couture
+from collections import Counter
+vC,fC=M['Corps'][:2];eg=Counter(tuple(sorted((t[i],t[(i+1)%len(t)]))) for t in fC for i in range(len(t)));bo={q for e,n in eg.items() if n==1 for q in e if vC[q][2]>1.3}
+r1={q for t in fC if set(t)&bo for q in t}-bo;r2={q for t in fC if set(t)&r1 for q in t}-bo-r1;r1|=r2;r2={q for t in fC if set(t)&r2 for q in t}-bo-r1 # 3 anneaux de moignon, le suivant est celui des epaules
+ea=sorted(r2,key=lambda q:math.atan2(vC[q][0],-(vC[q][1]-.0055))%(2*math.pi-1e-6));EPAULE=np.array([vC[q] for q in ea]);print('anneau epaules',len(ea),(EPAULE[[0,9,18,27]]*1000).round())
+NS=dict(np=np,math=math,bpy=bpy,Vec=Vec,BVHTree=BVHTree,add=add,grid=grid,cr=cr,unit=unit,M=M,EPAULE=EPAULE);exec(open('tete.py').read(),NS)
 def dos(x,z,o):
     h=S.ray((x,.5,z),(0,-1,0));h=S.near((x,.06,z))[0] if h is None else h;n=S.near(h)[1];return h+n*o
 exec(open('armure.py').read())
@@ -161,7 +159,8 @@ for s in(1,-1):
     decal('Pli aine',[(s*.092,1.052),(s*.070,1.024),(s*.047,.996),(s*.030,.980)],.0011,'peau_o')
     decalb('Pli fessier',[(s*.0115,.9615),(s*.045,.9500),(s*.078,.9525),(s*.108,.962),(s*.126,.976)],.0019,'peau_f')
     decalb('Reflet fesse',[(s*.079,1.037),(s*.080,1.024),(s*.079,1.011)],.0100,'blanc_p')
-import pickle;pickle.dump(M,open('mira.pkl','wb'))
+ote=bo|r1;ga=[i for i in range(len(vC)) if i not in ote];nw_={q:i for i,q in enumerate(ga)};C_=list(M['Corps']);C_[0]=C_[0][ga];C_[1]=[tuple(nw_[q] for q in t) for t in fC if not set(t)&ote];M['Corps']=tuple(C_)
+import pickle;pickle.dump(M,open('mira.pkl','wb'));pickle.dump(NS['CLE'],open('cles.pkl','wb'));print('triangles',sum(len(q)-2 for m in M.values() for q in m[1]))
 tri=lambda f:sum(len(q)-2 for q in f)
 from collections import Counter
 C=Counter()

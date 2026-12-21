@@ -1,33 +1,30 @@
-# Mira / dossier de reprise
+# Mira V21 / scripts
 
-Mira est une voleuse slime adulte, destinée à un moteur de jeu personnel. Propriétaire du projet : Louis.
-Version actuelle : **V16**. Corps et tenue avancés. **La tête est à refaire** à partir de la planche.
+Python avec bpy, numpy, scipy, opencv-python-headless. Lancer depuis ce dossier, dans cet ordre :
 
-## Contenu
+1. `python3 build.py` : construit tout (mira.pkl, cles.pkl)
+2. `python3 regard.py` : test de l'oeil lointain, de 0 a 90 deg
+3. `python3 export.py` : Mira-V21.glb et Mira-V21.blend
+4. `python3 verif21.py` : controle des fichiers et des pilotes
+5. `python3 planche21.py 14 1000` : planche
 
-- `Planche-tete-Mira.png` : référence de la tête. Rangée du haut avec cheveux, rangée du bas sans. Face, trois quarts, profil, dos.
-- `Mira-armure.png` : référence du corps et de la tenue.
-- `Mira-V12.blend` : surface de départ lue par les scripts. Ce n'est pas la version actuelle.
-- `corps.py` proportions, `build.py` corps et mains, `tete_mesh.py` tête et cheveux, `armure.py` tenue, `lib.py` formes, `rendu.py` shader et vues grises, `export.py` GLB, `gros.py` et `final.py` planches.
+yeux.py contient les traces de l'oeil dans chaque vue (TR_, CILS). Modifier un trace suffit : la cle suit.
 
-## Démarrer
+## Poids pour le moteur (poids.py)
+a = angle horizontal camera/tete en degres, + = camera a la gauche de Mira. x = valeur absolue de a.
+P = cote proche (G si a >= 0, sinon D), L = l'autre cote.
 
-1. Installer Blender en module Python : `pip install bpy` (5.3.1 utilisé, Python 3.13), avec numpy et opencv.
-2. Remplacer les chemins `/home/claude/...` dans les scripts par ceux du dossier.
-3. `final.py` lit aussi `v14/f0.png`, absent d'ici : retirer cette partie de la comparaison.
-4. `python3 build.py`, puis `python3 export.py`.
+- t = lissage(15, 38, x) si x < 38, sinon max(0, (90 - x) / 52)
+- p = borne entre 0 et 1 de (x - 38) / 52
+- l = lissage(15, 38, x) si x < 38, sinon 1
+- lissage(b, h, x) : q = borne 0-1 de (x - b) / (h - b), puis q*q*(3 - 2*q)
 
-## Travail demandé
+| Objet | Cle | Poids |
+|---|---|---|
+| Tete | trois_quarts_P | t |
+| Tete | profil_P | p |
+| Aile_P, Sourcil_P | trois_quarts | t |
+| Aile_P, Sourcil_P | profil | p |
+| Aile_L, Sourcil_L | lointain | l |
 
-1. Refaire le crâne et le visage sans cheveux, en traçant sur face, trois quarts et profil. Faire valider avant la suite.
-2. Refaire les cheveux d'après la rangée du haut. Queue et barrette du côté gauche de Mira.
-3. Garder le corps et la tenue tels quels.
-
-## Règles
-
-- Le dessin passe avant toute règle générale de proportion.
-- Les vues de la planche ne sont pas parfaitement alignées en hauteur : recaler chaque vue sur le sommet du crâne, les yeux et le menton avant de mesurer.
-- Montrer le visage avec le shader. En gris, les couches de l'œil paraissent empilées.
-- Rester économe : une planche de contrôle par étape, pas de vidéo sans demande.
-- Budget : 50 000 à 70 000 triangles au maximum, sans chercher à les remplir.
-- Détails : document `claude/Mira-V15-construction.md` du projet.
+Toutes les autres cles a 0. Difference avec l'etude d'Astra : rien ne bouge avant 15 deg, « lointain » reste a 1 jusqu'au profil, et Sourcil a aussi une cle trois_quarts.

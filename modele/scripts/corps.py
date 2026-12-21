@@ -2,7 +2,7 @@
 import bpy,numpy as np,math
 from mathutils import Vector as Vec
 from mathutils.bvhtree import BVHTree
-SRC="/home/claude/mira_src/modeles/Mira-V12.blend"
+SRC="sources/Mira-V12.blend"
 K=.00197 # metre par pixel du dessin, semelle y=910, axe x=1210
 sm=lambda t:(lambda u:u*u*(3-2*u))(np.clip(t,0,1))
 def tab(z,*p):
@@ -51,7 +51,7 @@ class Surf:
 if __name__=="__main__":
     P,T=load();Q=warp(P);np.savez('surf.npz',P=Q,T=T);S=Surf(Q,T)
     import cv2
-    d=cv2.imread('/home/claude/mira_src/art/Mira-armure.png');s=2
+    d=cv2.imread('sources/Mira-armure.png');s=2
     im=cv2.resize(d[0:941,1050:1370],None,fx=s,fy=s,interpolation=cv2.INTER_CUBIC);ov=im.copy()
     px=np.c_[(1210+Q[:,0]/K-1050)*s,(910-Q[:,2]/K)*s]
     m=np.zeros(im.shape[:2],np.uint8)

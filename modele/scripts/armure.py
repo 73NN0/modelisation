@@ -9,7 +9,7 @@ for hw,df,db,Yf,Ys_,Yb in((15,.036,.040,166,166,162),(25,.060,.058,161,157,153),
         Y=Ys_+((Yf-Ys_)*max(0,c_)**1.7 if c_>0 else (Yb-Ys_)*abs(c_)**1.5)+.9*math.sin(3*a+hw)*(hw>24);row.append((x,y,(910-Y)*K))
     rows.append(row)
 v,f=grid(rows);add('Foulard',v,f,'rouge')
-rows=[[(r*math.sin(a),.0-r*1.02*math.cos(a),z) for a in np.linspace(0,2*np.pi,17)[:-1]] for r,z in((.0385,1.478),(.0365,1.499),(.0350,1.499))];v,f=grid(rows);add('Tour de cou',v,f,'noir')
+rows=[[(r*math.sin(a),.0-r*(1.07 if math.cos(a)>0 else 1.02)*math.cos(a),z) for a in np.linspace(0,2*np.pi,17)[:-1]] for r,z in((.0385,1.478),(.0365,1.499),(.0350,1.499))];v,f=grid(rows);add('Tour de cou',v,f,'noir')
 # pan qui tombe dans le dos, a sa gauche
 pts=cr([(.045,.082,1.455,.024),(.062,.112,1.40,.030),(.082,.128,1.30,.036),(.108,.135,1.18,.043),(.150,.140,1.03,.050),(.183,.135,.90,.050),(.205,.125,.77,.044),(.222,.115,.64,.034),(.232,.105,.55,.022)],4)
 rows=[];L=len(pts)
