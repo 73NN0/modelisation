@@ -106,6 +106,15 @@ sources/references-externes/cap*	Captures de cette vidéo
 sources/references-externes/ref2.webp	Niveau 3 visé plus tard, d'un autre auteur
 sources/references-externes/ref3.webp	Femme-chat de Manaimovie, niveau 2, d'un autre auteur
 sources/references-externes/ref4.webp	Religieuse, niveau 1, d'un autre auteur
+sources/references-externes/A-TRIER.md	Liens non triés vus sur X, à évaluer avant usage
+sources/references-externes/A-TRIER/*	Images collées en vrac depuis A-TRIER.md
+sources/references-externes/anastasia-codex/LIENS.md	Modèle 3D de tête fait avec Codex dans Blender, validé de face seulement
+sources/references-externes/anastasia-codex/*	Capture liée à anastasia-codex/LIENS.md
+sources/references-externes/character-3d/LIENS.md	Dépôt CheshireMew/character-3d, licence MPL-2.0, scripts à lire avant installation
+sources/references-externes/religieuse-maj/LIENS.md	Religieuse refaite avec Opus 5.6 et nano banana 3, chiffres de l'auteur non vérifiés
+sources/references-externes/religieuse-maj/*	Vidéo liée à religieuse-maj/LIENS.md
+sources/references-externes/topologie-boucles/LIENS.md	Images de topologie (boucles et lignes musculaires) trouvées par Louis, auteur à retrouver
+sources/references-externes/topologie-boucles/*	Image de topologie liée à topologie-boucles/LIENS.md
 sources/essais/anneaux/*	Démonstrateur du corps en anneaux
 sources/notes/Revue-Opus-V12.md	Claude : revue de la V12
 sources/notes/Methode-modelisation-Mira.md	Claude : première méthode, celle qu'Astra a retrouvée. Remplacée par le guide

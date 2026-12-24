@@ -235,11 +235,45 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
+| `A-TRIER.md` | Liens non triés vus sur X, à évaluer avant usage |
 | `cap*` | Captures de cette vidéo |
 | `ref2.webp` | Niveau 3 visé plus tard, d'un autre auteur |
 | `ref3.webp` | Femme-chat de Manaimovie, niveau 2, d'un autre auteur |
 | `ref4.webp` | Religieuse, niveau 1, d'un autre auteur |
 | `video-religieuse.mp4` | Vidéo low poly de 37 s, d'un autre auteur |
+
+## sources/references-externes/A-TRIER
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Images collées en vrac depuis A-TRIER.md |
+
+## sources/references-externes/anastasia-codex
+
+| Fichier | Contenu |
+|---|---|
+| `LIENS.md` | Modèle 3D de tête fait avec Codex dans Blender, validé de face seulement |
+| `*` | Capture liée à anastasia-codex/LIENS.md |
+
+## sources/references-externes/character-3d
+
+| Fichier | Contenu |
+|---|---|
+| `LIENS.md` | Dépôt CheshireMew/character-3d, licence MPL-2.0, scripts à lire avant installation |
+
+## sources/references-externes/religieuse-maj
+
+| Fichier | Contenu |
+|---|---|
+| `LIENS.md` | Religieuse refaite avec Opus 5.6 et nano banana 3, chiffres de l'auteur non vérifiés |
+| `*` | Vidéo liée à religieuse-maj/LIENS.md |
+
+## sources/references-externes/topologie-boucles
+
+| Fichier | Contenu |
+|---|---|
+| `LIENS.md` | Images de topologie (boucles et lignes musculaires) trouvées par Louis, auteur à retrouver |
+| `*` | Image de topologie liée à topologie-boucles/LIENS.md |
 
 ## sources/tripo
 
