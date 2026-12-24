@@ -18,9 +18,14 @@ YTOP = 455.      # sommet des cheveux, Y de face (dessin : 447 de face, 461 de p
 # ---- bord bas, en fonction de l'angle (0 devant, 90 gauche de Mira, 180 derrière, 270 droite)
 # relevé sur les masques (voir cheveux_releve.masse, bas de chaque colonne) et sur les repères du visage :
 # devant, la coque s'arrête sous la frange ; à gauche elle contourne l'oreille, visible sur le dessin.
-BORD = [(0, 585), (20, 555), (45, 550), (60, 540), (72, 550), (82, 600), (90, 628), (108, 628), (114, 705),
-        (126, 712), (150, 718), (180, 734), (210, 718), (240, 712), (270, 726), (300, 700), (330, 625),
-        (345, 598), (360, 585)]
+# Relevés du 24 décembre : devant (0 à 34 degrés), haut de la peau visible de face ; côté gauche (40 à 121),
+# haut de la peau visible de profil, converti en angle par le crâne V21. De 74 à 92 degrés, le dessin montre
+# une mèche devant l'oreille : elle sera une pièce à part, la coque s'arrête au-dessus. L'encoche suit le haut
+# de l'oreille (627 px) au lieu d'un créneau rectangulaire (signalé par Louis).
+BORD = [(0, 588), (15, 590), (22, 558), (27, 555), (34, 556), (44, 547), (50, 547), (56, 555), (61, 564),
+        (66, 576), (70, 589), (74, 601), (80, 614), (86, 622), (92, 630), (98, 632), (104, 626), (111, 625),
+        (116, 631), (121, 650), (126, 688), (132, 700), (140, 710), (150, 718), (180, 734), (210, 716), (240, 706),
+        (270, 726), (300, 700), (330, 625), (345, 598), (360, 588)]
 
 
 def bord(theta):
@@ -38,7 +43,10 @@ def cibles(ys_haut=np.arange(64, 346, 4.)):
     for y, f, dd, p in zip(ys_haut, F, D, P):
         _, Y = recale('face', 0, y)
         g = np.nanmean([recale('face', f[1], y)[0], (AXD - dd[0]) * s])     # gauche de Mira
-        dr = np.nanmean([-recale('face', f[0], y)[0], (dd[1] - AXD) * s])   # droite de Mira
+        # droite de Mira : vue de dos seulement. De face, ce côté est élargi par les mèches balayées de la
+        # frange, qui passent devant le visage : ce volume appartient à la frange, pas à la coque.
+        # (Avant le 24 décembre : moyenne face et dos ; de dos, la coque débordait. Signalé par Louis.)
+        dr = (dd[1] - AXD) * s if not np.isnan(dd[1]) else -recale('face', f[0], y)[0]
         av, Yp = recale('profil', p[0], y)
         ar, _ = recale('profil', p[1], y)
         rows.append((Y, g, dr, -av, ar, Yp))
@@ -48,6 +56,17 @@ def cibles(ys_haut=np.arange(64, 346, 4.)):
     r[top, 1] = r[top, 2] = np.fmax(r[top, 1], r[top, 2])
     # sous la masse, seules restent des pointes : on garde la dernière mesure fiable
     r = r[r[:, 0] <= 712]
+    # arrière, de profil : sous la queue de cheval, le dessin ne montre rien. La mesure tombait sur le bord
+    # du polygone tracé pour retirer la queue, et la coque copiait ce trait droit (signalé par Louis).
+    # Entre Y 560 et 700, on prend donc l'arrière du carré de Tripo (zone cachée, valeur [Inference]),
+    # sans jamais rentrer en deçà de ce qui était mesuré.
+    zone = (r[:, 0] >= 560) & (r[:, 0] <= 700)
+    if zone.any():
+        from cheveux_tripo import arriere_tripo
+        t = arriere_tripo(r[zone, 0]) + 2
+        # entrée et sortie en douceur sur 30 px, sinon un pli horizontal traverse le dos
+        w = np.clip(np.minimum(r[zone, 0] - 560, 700 - r[zone, 0]) / 30, 0, 1)
+        r[zone, 4] = r[zone, 4] + w * np.fmax(t - r[zone, 4], 0)
     # le profil a ses propres hauteurs : on remet avant et arrière sur la grille de face
     ok = ~np.isnan(r[:, 3])
     r[:, 3] = np.interp(r[:, 0], r[ok, 5], r[ok, 3], left=0, right=np.nan)
@@ -113,7 +132,9 @@ def construire(glb):
             if not np.isnan(rc):
                 # devant (moins de 60 degrés de l'axe), le bord vient se poser sur le crâne : naissance
                 # des cheveux. Sur les côtés et derrière, le carré garde son épaisseur jusqu'en bas.
-                av = np.clip((60 - min(t, 360 - t)) / 20, 0, 1)
+                # côté gauche (barrette), les cheveux sont plaqués jusqu'à l'oreille : pose jusqu'à 80 degrés
+                lim = 80 if t < 180 else 60
+                av = np.clip((lim - min(t, 360 - t)) / 20, 0, 1)
                 q = np.clip((i / NLIG - .7) / .3, 0, 1)
                 w = av * q * q * (3 - 2 * q)
                 r = max(r * (1 - w) + (rc + JEU) * w, rc + JEU)

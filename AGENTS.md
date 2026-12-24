@@ -27,7 +27,28 @@ cd modele/scripts
 python3 build.py && python3 export.py      # bpy, numpy, scipy, opencv
 python3 outils/mesurer_glb.py modele/mira.glb   # depuis la racine
 ```
-`export.py` écrit `Mira-V21.glb` et `.blend` sur place : les copier en `modele/mira.glb` et `modele/mira.blend` une fois la version acceptée. Testé avec bpy 5.3.1 ; Louis utilise Blender 4.3.
+`export.py` écrit `Mira-V21.glb` et `.blend` sur place : les copier en `modele/mira.glb` et `modele/mira.blend` une fois la version acceptée.
+
+**Sur la machine de Louis (NixOS) :** `nix develop` à la racine, puis les commandes ci-dessus. Le flake fournit Python, numpy, scipy, opencv, pandoc et chromium ; Blender est celui du système (5.1.1 au 24 décembre). Dans une VM, Blender exige un affichage virtio, les pilotes graphiques et l'accélération graphique activée dans NixOS ; sinon il plante (« Failed loading SDL3 library », puis erreur EGL au rendu). Les messages EGL qui restent ensuite sont sans effet : les images sont écrites.
+
+## Se corriger seul
+Louis ne doit pas avoir à repérer les défauts à votre place. Tout ce qu'il fait, c'est comparer le rendu au dessin : faites-le d'abord.
+
+**La boucle, à chaque modification :**
+1. `python3 cheveux_lance.py` (ou l'équivalent de l'étape) : planche, pourcentages et `cheveux-defauts.txt`.
+2. Lire la section **À CORRIGER** de `cheveux-defauts.txt`. Chaque ligne est une tache d'erreur, avec sa place sur la planche.
+3. Pour chaque défaut : le corriger dans les **données** (relevé, bord, cotes), jamais en déplaçant des sommets à la main. Ou bien, s'il vient d'une vraie contradiction entre deux vues du dessin, le classer dans `CONTRADICTIONS` de `cheveux_controle.py`, avec sa raison, après l'avoir vérifié sur les deux vues.
+4. Relancer. S'arrêter quand la liste À CORRIGER est vide, ou après trois tours. Au-delà, montrer à Louis ce qui résiste, sans s'acharner.
+5. **Regarder la planche, pas seulement les chiffres.** En particulier la dernière rangée : les vues **sans dessin** (profil droit, trois quarts arrière). Aucun contrôle ne les mesure. Y chercher les murs droits, les angles vifs, les bandes et les plis, et les comparer au modèle Tripo, qui y sert de référence.
+6. Seulement alors, une planche et un compte rendu pour Louis.
+
+**Classer chaque écart** (idée reprise du skill `character-3d`) : écart du modèle, à corriger ; contradiction du dessin, à écrire ; zone cachée, à remplir avec Tripo et à étiqueter [Inference]. Jamais un écart « gommé » sans être classé.
+
+**Pièges déjà vécus :**
+- Une zone que le dessin cache (sous la queue de cheval) ne se mesure pas : la coque y copiait le bord du polygone tracé pour retirer la queue, d'où un mur droit. On la remplit avec Tripo.
+- Un pourcentage global cache les défauts locaux : 1 % d'une vue peut être un bord bien visible.
+- Une coque **en trop** ne s'excuse jamais par une pièce à venir. Seules la frange et la queue peuvent la couvrir.
+- Les retours de Louis sont des images annotées dans `sources/louis/`. Une consigne qui en cite une demande de l'**ouvrir** et de la regarder.
 
 ## Ranger son travail
 1. Travailler dans une branche à son nom : `claude/cheveux`, `astra/regard`. Ne jamais écrire dans `main` sans l'accord de Louis.

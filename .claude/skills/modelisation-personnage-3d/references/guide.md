@@ -157,6 +157,10 @@ Cette procédure est **obligatoire avant toute forme**. Deux essais de cheveux o
 8. **Contrôler ce qui se voit,** pas la silhouette remplie. On rend la tête et la pièce ensemble, de la plus loin à la plus proche. Puis on compare pixel par pixel aux cheveux du dessin : **rouge** pour la pièce en trop, **bleu** pour le dessin non couvert, **jaune** pour ce qui revient à une autre pièce. Donner un pourcentage par vue.
 9. **Vérifier le contrôle lui-même.** Le contour du dessin doit tomber sur le dessin. Un contour rouge collé au bord de l'image veut dire que le recalage est faux, et que les chiffres ne valent rien. [Vécu]
 10. **Dire quelle vue a servi au réglage.** Chez Mira, la face, le profil et le dos donnent les cotes, et le trois quarts règle la carrure de l'arrière. Le dos reste donc le seul contrôle indépendant.
+11. **Marquer ce que le dessin cache.** Sous une queue de cheval, derrière un bras : rien à mesurer. Ne jamais laisser la forme suivre le bord d'un polygone de séparation : chez Mira, l'arrière des cheveux est devenu un mur droit. Remplir ces zones avec une autre source (Tripo), recalée sur des repères qui ne bougent pas, et étiqueter la valeur [Inference]. [Vécu]
+12. **Lister les défauts locaux**, pas seulement un pourcentage. Chaque tache d'erreur, avec sa place et son type ; puis la corriger, ou la classer : contradiction du dessin, zone cachée, pièce à venir. Une pièce **en trop** n'est jamais excusée par une pièce à venir. [Vécu]
+13. **Rendre aussi des vues sans dessin** (l'autre profil, un trois quarts arrière) et les regarder : aucun contrôle ne les mesure.
+14. **Boucler seul** : corriger, relancer, jusqu'à ce que la liste soit vide ou trois tours. L'auteur ne doit pas avoir à trouver les défauts à la place de l'agent.
 
 ## 5. Proportions
 
@@ -717,6 +721,7 @@ Doigts, traits du coude, cheveux sur la nouvelle tête, squelette et animation. 
 ## Sources
 
 - Dessins et planches de Mira fournis par Louis, dont la planche de tête produite avec Astra.
+- Skill `character-3d` (CheshireMew, licence MPL-2.0), `references/alignment.md` : recalage sur des repères fixes, classement des écarts, zones cachées laissées ouvertes. Idées reprises, pas de code.
 - Étude des deux Smart Mesh par Astra, 21 décembre 2026 : regard sans iris, budget des gouttes, défauts des fichiers.
 - `syntheses/Mira-reference.md` : le cas de Mira, problème par problème.
 - Notes du projet « modelisation », versions V12 à V19, dont les V17 à V21 réalisées dans une autre conversation Claude.

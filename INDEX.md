@@ -14,6 +14,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `INDEX.md` | Cette page |
 | `README.md` | Page d'accueil, pour Louis |
 | `VERSIONS.md` | Chaque version : ce qui change, avis de Louis, où la trouver |
+| `flake.lock` | Versions exactes des paquets du flake |
+| `flake.nix` | Environnement de travail Nix : Python, numpy, scipy, opencv, pandoc, chromium |
 
 ## .claude/skills/modelisation-personnage-3d
 
@@ -64,7 +66,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `cheveux_crane.py` | Cheveux : coupes du crâne V21, pour ne jamais rentrer dans la tête |
 | `cheveux_lance.py` | Cheveux : refait relevé, coque, contrôle et planche en une commande |
 | `cheveux_releve.py` | Cheveux : relevé sur la planche (masques, queue, yeux, recalage) |
-| `cheveux_rendu.py` | Cheveux : rendu gris avec Blender |
+| `cheveux_rendu.py` | Cheveux : rendu gris avec Blender, dont deux vues sans dessin |
+| `cheveux_tripo.py` | Cheveux : l'arrière caché par la queue, pris sur Tripo et recalé sur la tête V21 |
 | `cles.py` | Déformations du regard selon l'angle |
 | `corps.py` | Proportions du corps |
 | `export.py` | Écrit le .glb et le .blend |
@@ -215,6 +218,11 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `09-*` | Louis : schéma de sa machine et de sa VM |
 | `10-*` | Louis : réglages de Tripo |
 | `11-*` | Louis : option Smart Mesh de Tripo |
+| `12-*` | Louis : coque trop large à droite, de dos |
+| `13-*` | Louis : arrière de la coque en mur droit, de profil |
+| `14-*` | Louis : la queue cache l'arrière sur le contrôle de profil |
+| `15-*` | Louis : encoche de l'oreille, de trois quarts |
+| `16-*` | Louis : bord droit sur le front, côté barrette |
 
 ## sources/lourds
 

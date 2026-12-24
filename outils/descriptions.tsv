@@ -32,7 +32,8 @@ modele/scripts/cheveux_releve.py	Cheveux : relevé sur la planche (masques, queu
 modele/scripts/cheveux_coque.py	Cheveux : construction de la coque, bord bas par angle
 modele/scripts/cheveux_crane.py	Cheveux : coupes du crâne V21, pour ne jamais rentrer dans la tête
 modele/scripts/cheveux_controle.py	Cheveux : contrôle de ce qui se voit, rouge, bleu, jaune
-modele/scripts/cheveux_rendu.py	Cheveux : rendu gris avec Blender
+modele/scripts/cheveux_rendu.py	Cheveux : rendu gris avec Blender, dont deux vues sans dessin
+modele/scripts/cheveux_tripo.py	Cheveux : l'arrière caché par la queue, pris sur Tripo et recalé sur la tête V21
 modele/scripts/sec38.json	Réglages des sections de la tête
 modele/scripts/v20.pkl	Géométrie de la V20, pour comparer
 modele/scripts/oreille_validee.pkl	Oreille acceptée par Louis, figée
@@ -69,6 +70,8 @@ planches/V18-volume.png	V18 : volume, traits du dessin en rouge
 planches/V19-oreille.png	V19 : oreille
 planches/V19-tete.png	V19 : tête et yeux
 planches/V20-controle.png	V20 : tête branchée au corps
+flake.nix	Environnement de travail Nix : Python, numpy, scipy, opencv, pandoc, chromium
+flake.lock	Versions exactes des paquets du flake
 planches/cheveux-coque-etape1.png	Cheveux, étape 1 : dessin, rendu gris, contrôle de la coque
 planches/V21-regard.png	V21 : le regard sous tous les angles
 sources/dessins/planche-tete.png	RÉFÉRENCE de la tête : quatre vues, avec et sans cheveux
@@ -90,6 +93,11 @@ sources/louis/08-*	Louis : yeux de travers dans l'étude d'Astra
 sources/louis/09-*	Louis : schéma de sa machine et de sa VM
 sources/louis/10-*	Louis : réglages de Tripo
 sources/louis/11-*	Louis : option Smart Mesh de Tripo
+sources/louis/12-*	Louis : coque trop large à droite, de dos
+sources/louis/13-*	Louis : arrière de la coque en mur droit, de profil
+sources/louis/14-*	Louis : la queue cache l'arrière sur le contrôle de profil
+sources/louis/15-*	Louis : encoche de l'oreille, de trois quarts
+sources/louis/16-*	Louis : bord droit sur le front, côté barrette
 sources/astra/0-dossier-V12/Mira-Opus.*	Astra : dossier complet sur la V12
 sources/astra/0-dossier-V12/*	Astra : mesures en coupes de V10 à V12
 sources/astra/1-regard-V20/*.zip	Astra : scripts et explication de l'étude du regard

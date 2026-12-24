@@ -29,7 +29,7 @@ Mira est une voleuse slime adulte : peau menthe, armure-bikini noir et or, foula
 | Partie | État au 24 décembre |
 |---|---|
 | Tête, oreilles, regard | V21, jugés très réussis par Louis : **ne pas y toucher** |
-| Cheveux | étape 1 faite : la coque, en attente de l'avis de Louis |
+| Cheveux | étape 1, la coque : acceptée comme brouillon, corrigée le 24 décembre (P29) ; frange ensuite |
 | Tenue | faite, à réajuster quand le corps changera |
 | Corps | bon de face, **faux de profil** (fiche P20) |
 | Mains | doigts encore groupés |
@@ -596,6 +596,37 @@ Les coupes du Tripo vont dans le même sens que le dessin.
 
 ---
 
+### P29. Ce que les pourcentages ne voyaient pas (coque des cheveux)
+
+**Objectif.** Une coque acceptable comme brouillon, avant la frange.
+
+**Ce qui s'est vu, par Louis, sur la planche** (`sources/louis/12` à `16`) :
+1. de dos, la coque déborde à droite de Mira et finit en angle ;
+2. de profil, l'arrière est un mur droit, alors que le crâne est rond ;
+3. de trois quarts, une encoche rectangulaire autour de l'oreille ;
+4. de face, côté barrette, un bord droit en travers du front.
+
+Les pourcentages étaient bons (0 à 6 % en trop). Aucun de ces défauts n'y apparaissait. [Vécu]
+
+**Raisonnement, défaut par défaut.**
+1. Le côté droit prenait la moyenne de la face et du dos. Or, de face, ce côté est élargi par les mèches balayées de la frange. → Côté droit pris sur le dos seulement ; le volume de face reviendra à la frange.
+2. De profil, la queue cache l'arrière. La mesure tombait sur le bord du polygone tracé pour retirer la queue : la coque a copié **mon trait de coupe**. → Zone cachée remplie avec l'arrière du carré de Tripo, recalé sur le nez et le menton, échelle 0,97 (`cheveux_tripo.py`), avec une entrée et une sortie douces pour ne pas plisser le dos. Tripo bombe l'arrière jusqu'à environ 1,4 cm de plus vers le bas du crâne.
+3. et 4. Le bord bas avait été choisi à l'œil autour de l'oreille et de la tempe. → Relevé sur le dessin : haut de la peau visible de face pour le devant, de profil pour le côté, converti en angle avec le crâne V21. L'encoche suit le haut de l'oreille ; la ligne d'implantation monte de la tempe vers le front. Côté barrette, le bord se pose sur le crâne jusqu'à 80°.
+
+**Puis, l'outil.** Pour qu'un agent trouve seul ce que Louis a vu : `cheveux_controle.py` liste chaque tache d'erreur (`cheveux-defauts.txt`), la classe (frange à venir, pointes à venir, bord de la queue, contradiction écrite) et laisse le reste « à corriger ». La planche gagne une rangée de vues **sans dessin**, profil droit et trois quarts arrière. Trois tours de boucle ont suffi : la liste « à corriger » est vide.
+
+**Une erreur pendant la correction.** Le premier tri classait « pointes à venir » une zone où la coque était **en trop**. Une pièce à venir ne couvre jamais un excès. Règle corrigée. [Vécu]
+
+**Preuve.** [Mesuré] En trop : face 0 %, trois quarts 2 %, profil 1 %, dos 1 % (6 % avant). Défauts à corriger : 0 sur 16, tous classés.
+
+**Ce qui reste.** De profil droit, sans dessin, le devant de la coque descend comme un rabat le long de la joue ; la frange le couvrira, à revoir ensuite. De légères bandes horizontales dans le dos, au rendu lissé.
+
+**Leçon.** Un pourcentage ne remplace pas une liste de défauts localisés. Ce que le dessin cache ne se mesure pas : il se remplit avec une autre source, et s'étiquette. Et l'agent doit trouver ces défauts avant l'auteur. → guide 4.7, points 11 à 14 ; `AGENTS.md`, « Se corriger seul ».
+
+**Sources.** `sources/louis/12-*` à `16-*`, `modele/scripts/cheveux_*.py`, skill `character-3d` (`references/alignment.md`).
+
+---
+
 ### P28. Les pistes vues ailleurs, et leurs limites
 
 - **Religieuse refaite avec une carte de normales** : une IA d'image colore le visage selon l'orientation de la surface, et ces couleurs deviennent du relief. Louis remarque que le nez y disparaît, alors que la V21 le garde. Une carte de normales donne du relief doux ; elle ne garantit pas les traits du dessin. À essayer pour le corps, pas pour le visage. [Vu, Inference]
@@ -626,6 +657,8 @@ Des erreurs courtes, chacune vécue, à vérifier avant d'accuser autre chose.
 | Silhouette remplie pour contrôler | le visage compte comme cheveux | contrôler ce qui se voit |
 | `FB_ngon_encoding` dans un `.glb` | on croit avoir des quads | Blender importe des triangles |
 | `export.py` et l'attribut « tip » | erreur hors des cheveux | l'ignorer pour les autres pièces |
+| Blender dans la VM NixOS, au démarrage | « Failed loading SDL3 library », abandon | affichage virtio et pilotes graphiques. Le `shellHook` du flake ajoute aussi la bibliothèque SDL3 de nixpkgs à `LD_LIBRARY_PATH`, parade connue pour sdl2-compat |
+| Blender dans la VM NixOS, au rendu | erreur EGL, plantage | activer l'accélération graphique de NixOS ; les messages EGL restants sont sans effet |
 
 ## 6. Travailler avec des IA : ce qui a marché
 
@@ -637,6 +670,7 @@ Des erreurs courtes, chacune vécue, à vérifier avant d'accuser autre chose.
 - **Demander les images intermédiaires**, pas seulement le bilan. Un agent juge souvent son travail trop gentiment.
 - **Un tri hebdomadaire des trouvailles** (`sources/references-externes/A-TRIER.md`) : une ligne par lien, rien de plus, pour ne pas se noyer.
 - **Sécurité** : un skill ou un script trouvé en ligne est lu avant d'être installé.
+- **Se corriger seul** (P29) : la liste des défauts locaux et les vues sans dessin permettent à un agent de trouver ce que Louis trouvait à l'œil. La boucle est écrite dans `AGENTS.md`.
 
 ## 7. Chiffres de référence
 

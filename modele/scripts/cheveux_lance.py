@@ -6,7 +6,8 @@
 2. construit la coque sur la tête V21 (cheveux_coque.py) -> cheveux_coque.obj, en mètres ;
 3. la compare au dessin, pixel à pixel (cheveux_controle.py) ;
 4. la rend en gris avec Blender (cheveux_rendu.py) ;
-5. assemble une seule planche : cheveux-controle.png.
+5. assemble une seule planche : cheveux-controle.png ;
+6. liste chaque défaut local dans cheveux-defauts.txt (voir AGENTS.md, « Se corriger seul »).
 Environ une minute. Demande numpy, scipy, opencv et bpy.
 """
 import importlib.util
@@ -17,7 +18,7 @@ import cv2
 import numpy as np
 
 from cheveux_coque import construire, maillage, metres
-from cheveux_controle import planche_visible
+from cheveux_controle import planche_visible, rapport
 from cheveux_crane import lire_glb, vers_px
 from cheveux_releve import PL
 
@@ -39,6 +40,11 @@ res = planche_visible([(vers_px(Vt), Tt, 1), (V, F, 2)], '/tmp/cheveux_ctl.png')
 for v, (trop, manque, tot, fr) in res.items():
     print(f'{v:7}: coque en trop {100 * trop / tot:3.0f} %   dessin non couvert {100 * manque / tot:3.0f} %'
           f'   frange à venir {100 * fr / tot:3.0f} %')
+L = rapport()
+A = [t for t in L if not t['classe']]
+print(f'défauts locaux : {len(L)}, dont {len(A)} à corriger (détail : cheveux-defauts.txt)')
+for t in A:
+    print(f"  {t['id']:5} {t['vue']:7} {t['genre']:12} aire {t['aire']}")
 
 # rendu gris : Blender tourne dans un processus à part (bpy remet sa scène à zéro)
 # Sur ce poste (nix develop), le bpy pip n'est pas installé : on ne fournit que Python, numpy,
@@ -68,5 +74,15 @@ for v, (a, b) in VUES.items():
     lignes[1].append(cv2.resize(g, (w, w * 445 // w))[:445] if False else cv2.resize(g, (w, w))[(w - 445) // 2:(w - 445) // 2 + 445] if w >= 445 else cv2.resize(g, (445, 445))[:, (445 - w) // 2:(445 - w) // 2 + w])
     lignes[2].append(ctl[:, x:x + w])
     x += w
-cv2.imwrite('cheveux-controle.png', np.vstack([np.hstack(r) for r in lignes]))
-print('planche : cheveux-controle.png (dessin, rendu gris, contrôle)')
+# quatrième rangée : les vues sans dessin, du côté sans queue de cheval
+W = sum(b - a for a, b in VUES.values())
+cachees = np.full((445, W, 3), 236, np.uint8)
+for k, v in enumerate(('profil_d', 'arriere_d')):
+    g = cv2.imread(f'/tmp/cheveux_gris_{v}.png', cv2.IMREAD_UNCHANGED)
+    fond = np.full((g.shape[0], g.shape[1], 3), 236, np.uint8)
+    al = g[..., 3:] / 255.
+    g = cv2.resize((g[..., :3] * al + fond * (1 - al)).astype(np.uint8), (445, 445))
+    cachees[:, 60 + k * 500:60 + k * 500 + 445] = g
+cv2.putText(cachees, 'sans dessin : profil droit, trois quarts arriere droit. A juger a l oeil.', (1080, 230), 0, .5, (60, 60, 60), 1)
+cv2.imwrite('cheveux-controle.png', np.vstack([np.hstack(r) for r in lignes] + [cachees]))
+print('planche : cheveux-controle.png (dessin, rendu gris, contrôle, vues sans dessin)')
