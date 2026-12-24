@@ -31,6 +31,8 @@ Méthode : **relever sur le dessin, construire en anneaux, superposer, faire val
 
 Regarder les images de `images/` citées dans ces chapitres : elles montrent ce que le texte décrit.
 
+Dans le dépôt de Mira, `syntheses/Mira-reference.md` raconte chaque erreur déjà commise, avec sa cause et sa solution. C'est l'exemple complet de la méthode appliquée : le lire avant une étape nouvelle.
+
 ## Marche à suivre
 
 1. **Relever** avec `scripts/planche.py` (`grille`). Mettre les points dans un fichier `.json` comme `exemple/releve-tete.json`.

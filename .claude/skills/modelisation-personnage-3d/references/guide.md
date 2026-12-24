@@ -588,31 +588,33 @@ Repères des vidéos étudiées : 110 os annoncés pour la religieuse, 105 os et
 
 ## 15. Les erreurs et leurs remèdes
 
-| Ce qu'on voit | Cause trouvée | Remède |
-|---|---|---|
-| Personnage enfantin | tête trop grosse | compter les têtes, reproportionner |
-| Bon de face, gênant de profil | profil inventé | demander une planche |
-| Bon de face et de profil, faux de trois quarts | rondeur des joues non réglée | régler l'exposant sur le trois quarts |
-| Museau | nez et lèvres élargissent la section | reliefs étroits au milieu |
-| Menton interminable | règle générale appliquée au lieu du dessin | tracer au pixel |
-| Coudes invisibles | anneaux trop espacés | un anneau sur la crête |
-| Pli mou | transition trop longue | la raccourcir |
-| Tissu déchiré, nœud au milieu | faces retournées sur une moitié | réorienter avant de couper |
-| Tissu qui décroche | bande séparée du corps | découper la peau |
-| Zones noires ou transparentes | normales inversées sur maillage ouvert | réorienter chaque morceau séparément |
-| Bracelet traversé | section ronde sur un bras ovale | suivre la section du membre |
-| Tête creuse vue de dos | arrière supprimé pour économiser | crâne fermé |
-| Œil faux de profil | iris collé à la peau | disque séparé |
-| Cassure sous l'oreille | tête et cou en deux maillages | un seul maillage |
-| Cou tordu | aminci pour éviter le foulard | évaser le cou, élargir le tissu |
-| Yeux de travers presque de face | clés de forme réglées pour un autre angle | piloter les clés par la caméra, zone neutre jusqu'à 15° |
-| Œil faux de profil malgré de bons cils | seuls les cils et sourcils changent | déformer tout l'œil |
-| Bandes sur la joue | découpe qui touche l'arrière du crâne | limiter la zone |
-| Cheveux en casque | mèches posées sans mesure, trop loin du crâne | relever la masse, construire une coque (11.2) |
-| Bord en escalier | découpe ligne par ligne, ou dans les triangles d'un autre maillage | colonnes qui descendent chacune jusqu'à leur bord |
-| Écart énorme annoncé comme « timide » | valeurs inventées quand la mesure automatique échouait | séparer à la main, ne jamais inventer (4.7) |
-| Contrôle qui ne contrôle rien | contour du dessin mal recalé, collé au bord de l'image | regarder le contrôle avant de lire ses chiffres |
-| Haut des cheveux tassé | interpolation qui bloque aux bornes | interpolation prolongée |
+Chaque erreur a été commise sur Mira. Sa fiche, dans `syntheses/Mira-reference.md`, raconte comment on l'a vue, les fausses pistes, la solution en détail et la preuve.
+
+| Ce qu'on voit | Cause trouvée | Remède | Fiche |
+|---|---|---|---|
+| Personnage enfantin | tête trop grosse | compter les têtes, reproportionner | P01 |
+| Bon de face, gênant de profil | profil inventé | demander une planche | P03 |
+| Bon de face et de profil, faux de trois quarts | rondeur des joues non réglée | régler l'exposant sur le trois quarts | P09 |
+| Museau | nez et lèvres élargissent la section | reliefs étroits au milieu | P11 |
+| Menton interminable | règle générale appliquée au lieu du dessin | tracer au pixel | P04 |
+| Coudes invisibles | anneaux trop espacés | un anneau sur la crête | P06 |
+| Pli mou | transition trop longue | la raccourcir | P06 |
+| Tissu déchiré, nœud au milieu | faces retournées sur une moitié | réorienter avant de couper | P05 |
+| Tissu qui décroche | bande séparée du corps | découper la peau | P05 |
+| Zones noires ou transparentes | normales inversées sur maillage ouvert | réorienter chaque morceau séparément | partie 5 |
+| Bracelet traversé | section ronde sur un bras ovale | suivre la section du membre |  |
+| Tête creuse vue de dos | arrière supprimé pour économiser | crâne fermé |  |
+| Œil faux de profil | iris collé à la peau | disque séparé |  |
+| Cassure sous l'oreille | tête et cou en deux maillages | un seul maillage | P13 |
+| Cou tordu | aminci pour éviter le foulard | évaser le cou, élargir le tissu | P14 |
+| Yeux de travers presque de face | clés de forme réglées pour un autre angle | piloter les clés par la caméra, zone neutre jusqu'à 15° | P18 |
+| Œil faux de profil malgré de bons cils | seuls les cils et sourcils changent | déformer tout l'œil | P19 |
+| Bandes sur la joue | découpe qui touche l'arrière du crâne | limiter la zone |  |
+| Cheveux en casque | mèches posées sans mesure, trop loin du crâne | relever la masse, construire une coque (11.2) | P27 |
+| Bord en escalier | découpe ligne par ligne, ou dans les triangles d'un autre maillage | colonnes qui descendent chacune jusqu'à leur bord | P27 |
+| Écart énorme annoncé comme « timide » | valeurs inventées quand la mesure automatique échouait | séparer à la main, ne jamais inventer (4.7) | P27 |
+| Contrôle qui ne contrôle rien | contour du dessin mal recalé, collé au bord de l'image | regarder le contrôle avant de lire ses chiffres | P27 |
+| Haut des cheveux tassé | interpolation qui bloque aux bornes | interpolation prolongée | P27 |
 
 ## 16. Adapter à un autre personnage
 
@@ -712,6 +714,7 @@ Doigts, traits du coude, cheveux sur la nouvelle tête, squelette et animation. 
 
 - Dessins et planches de Mira fournis par Louis, dont la planche de tête produite avec Astra.
 - Étude des deux Smart Mesh par Astra, 21 décembre 2026 : regard sans iris, budget des gouttes, défauts des fichiers.
+- `syntheses/Mira-reference.md` : le cas de Mira, problème par problème.
 - Notes du projet « modelisation », versions V12 à V19, dont les V17 à V21 réalisées dans une autre conversation Claude.
 - Vidéo low poly de 37 s (religieuse) et vidéo Manaimovie de 4 min (femme-chat), fournies par Louis. La seconde a été vue par images, sans le son.
 - Tutoriels d'Inari Sensei, utilisés comme vérification et non comme règle.

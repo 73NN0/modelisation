@@ -11,7 +11,8 @@ Mira est une voleuse slime, modélisée pour un moteur de jeu écrit en Odin. Ce
 | voir Mira | `modele/mira.blend` ou `modele/mira.glb` (version actuelle, V21) |
 | comprendre où on en est | `VERSIONS.md` |
 | savoir pourquoi on a fait un choix | `DECISIONS.md` |
-| lire tranquillement | `syntheses/Carnet-Mira.pdf`, puis `syntheses/Guide-modelisation.pdf` |
+| comprendre chaque erreur et sa solution | `syntheses/Mira-reference.pdf` |
+| apprendre la méthode générale | `syntheses/Guide-modelisation.pdf` |
 | essayer l'outil de dessin | double-clic sur `outils/atelier/atelier.html` |
 | retrouver un fichier précis | `INDEX.md`, qui les décrit tous |
 

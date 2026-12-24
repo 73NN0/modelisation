@@ -8,14 +8,14 @@
 - Ensuite : corps de profil, tenue qui suit, mains, squelette, moteur Odin.
 
 ## Que lire
-Ne pas tout lire. Commencer par cette page, puis :
+Ne pas tout lire. Commencer par cette page. **Avant toute étape, lire dans `syntheses/Mira-reference.md` les fiches qui la concernent** : chaque erreur déjà faite y est décrite avec sa cause et sa solution. Puis :
 
 | Tâche | Lire |
 |---|---|
 | Cheveux | **guide 4.7 puis 11** ; section « Mesurer » et « Cheveux » plus bas ; `modele/scripts/cheveux_*.py` |
-| Corps | `sources/notes/Corps-planches-4-vues.md` ; carnet partie 5 ; guide ch. 6, 9, 10 |
+| Corps | `sources/notes/Corps-planches-4-vues.md` ; `syntheses/Mira-reference.md` fiches P06, P20, P24 ; guide ch. 6, 9, 10 |
 | Regard, moteur | `modele/scripts/LISEZMOI.md` ; `sources/notes/Mira-V21-regard.md` ; guide 8.3 |
-| Tripo | carnet parties 5 à 6 ter ; `sources/astra/3-smart-mesh/` et `4-relief/` |
+| Tripo | `syntheses/Mira-reference.md` fiches P21 à P24 ; `sources/astra/3-smart-mesh/` et `4-relief/` |
 | Autre personnage | le guide entier |
 | Chercher un fichier | `INDEX.md` |
 

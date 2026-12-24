@@ -299,12 +299,11 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
-| `Carnet-Mira.md` | Le pourquoi : essais, trouvailles, erreurs, questions ouvertes |
-| `Carnet-Mira.pdf` | Le carnet, à lire |
 | `Guide-modelisation.pdf` | Le comment : la méthode complète, à lire |
+| `Mira-reference.md` | Le cas de référence : chaque problème, son raisonnement, sa solution, sa preuve (remplace le carnet) |
 
 ## syntheses/images
 
 | Fichier | Contenu |
 |---|---|
-| `*` | Images du carnet |
+| `*` | Images du cas de référence |

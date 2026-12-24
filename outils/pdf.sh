@@ -18,4 +18,4 @@ pdf() { # source sortie
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 pdf "$G/guide.md" Guide-modelisation
-pdf syntheses/Carnet-Mira.md Carnet-Mira
+pdf syntheses/Mira-reference.md Mira-reference

@@ -38,10 +38,10 @@ modele/scripts/v20.pkl	Géométrie de la V20, pour comparer
 modele/scripts/oreille_validee.pkl	Oreille acceptée par Louis, figée
 modele/scripts/sources/Mira-V12.blend	Surface de départ du corps, lue par les scripts
 modele/scripts/sources/*	Planches lues par les scripts, copies de sources/dessins
-syntheses/Carnet-Mira.md	Le pourquoi : essais, trouvailles, erreurs, questions ouvertes
-syntheses/Carnet-Mira.pdf	Le carnet, à lire
+syntheses/Mira-reference.md	Le cas de référence : chaque problème, son raisonnement, sa solution, sa preuve (remplace le carnet)
+syntheses/Mira-reference.pdf	Le cas de référence, à lire
 syntheses/Guide-modelisation.pdf	Le comment : la méthode complète, à lire
-syntheses/images/*	Images du carnet
+syntheses/images/*	Images du cas de référence
 .claude/skills/modelisation-personnage-3d/SKILL.md	Le skill : résumé de la méthode pour une IA
 .claude/skills/modelisation-personnage-3d/references/guide.md	Le guide complet, texte source du PDF
 .claude/skills/modelisation-personnage-3d/images/*	Images du guide
