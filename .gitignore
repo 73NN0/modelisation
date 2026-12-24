@@ -15,3 +15,7 @@ modele/scripts/*.png
 .env
 *.key
 .claude/settings.local.json
+
+# Fabriqués par cheveux_lance.py
+modele/scripts/cheveux_coque.obj
+modele/scripts/cheveux-controle.png

@@ -141,6 +141,21 @@ Test pour savoir si c'est une contradiction : calculer où le point devrait êtr
 
 Le relevé est une **donnée**, pas du code. L'exemple `exemple/releve-tete.json` contient l'échelle, les axes des trois vues et les contours. Un artiste peut le corriger sans toucher au programme.
 
+### 4.7 La procédure complète, pas à pas
+
+Cette procédure est **obligatoire avant toute forme**. Deux essais de cheveux ont échoué en décembre 2026 parce qu'elle avait été sautée. Le code de référence est dans `modele/scripts/cheveux_releve.py` (projet Mira) : il fait exactement ce qui suit.
+
+1. **Masques par couleur.** Fond, peau claire, peau dans l'ombre : trois couleurs relevées au pixel. Ce qui n'est ni fond ni peau est l'objet mesuré. Garder la peau reliée au visage, et retirer les reflets isolés.
+2. **Afficher chaque masque en couleur sur le dessin**, et le regarder avant de continuer. On y voit tout de suite l'ombre du cou comptée comme cheveux, ou les yeux pris pour des cheveux. [Vécu]
+3. **Séparer à la main ce que la couleur ne sépare pas.** La queue de cheval de Mira a la même couleur et le même trait que le reste. On la retire avec un polygone tracé sur la grille, vue par vue, puis on le vérifie à l'image. Un outil automatique qui échoue ne justifie jamais des valeurs inventées.
+4. **Retirer les détails parasites.** Les yeux sont enlevés par des ellipses relevées à la loupe. Pour une **masse**, on efface ensuite les mèches fines par une ouverture morphologique, avec un disque de 15 px. Pour un **contour fin**, on n'efface rien.
+5. **Recaler deux dessins différents.** Une planche peut avoir deux rangées à des échelles différentes : chez Mira, la tête nue et la tête coiffée. On relève quatre repères par vue, présents dans les deux rangées (iris, nez, menton, haut de l'oreille). On calcule la meilleure échelle et le meilleur décalage par moindres carrés, et on **affiche l'erreur restante de chaque repère**. Chez Mira, elle va de 2 à 13 px : un dessin d'IA n'est pas cohérent au pixel près. Ne jamais recaler sur deux points seulement, ni sur le bas du cou.
+6. **Prolonger les interpolations.** `np.interp` bloque aux bornes : tout ce qui dépasse le crâne était ramené sur son sommet, et la calotte perdait sa hauteur. Utiliser une interpolation linéaire prolongée. [Vécu]
+7. **Construire en colonnes.** Chaque colonne part du sommet et descend jusqu'à **son** bord. Le bord devient une courbe lisse. Découper ligne par ligne produit l'escalier vu sur les deux premiers essais.
+8. **Contrôler ce qui se voit,** pas la silhouette remplie. On rend la tête et la pièce ensemble, de la plus loin à la plus proche. Puis on compare pixel par pixel aux cheveux du dessin : **rouge** pour la pièce en trop, **bleu** pour le dessin non couvert, **jaune** pour ce qui revient à une autre pièce. Donner un pourcentage par vue.
+9. **Vérifier le contrôle lui-même.** Le contour du dessin doit tomber sur le dessin. Un contour rouge collé au bord de l'image veut dire que le recalage est faux, et que les chiffres ne valent rien. [Vécu]
+10. **Dire quelle vue a servi au réglage.** Chez Mira, la face, le profil et le dos donnent les cotes, et le trois quarts règle la carrure de l'arrière. Le dos reste donc le seul contrôle indépendant.
+
 ## 5. Proportions
 
 Compter en **hauteurs de tête** (sommet du crâne au menton) avant tout le reste. Une tête trop grosse ruine un personnage plus sûrement qu'un détail manquant.
@@ -473,18 +488,47 @@ Une sacoche se **pose contre** ce qui la porte, avec des pattes autour de la cei
 
 ## 11. Cheveux
 
-![Une mèche : cinq points et une largeur, puis une courbe, des sections, un maillage.](../images/10-meche.jpg)
+![Coque de Mira, étape 1 : le dessin, le rendu gris, le contrôle (rouge en trop, bleu non couvert, jaune réservé à la frange).](../images/14-cheveux-coque.jpg)
 
-1. **Calotte** fermée qui suit le crâne et rentre sous les mèches. Elle bouche les vides.
-2. **Grandes masses** : 8 à 12 mèches lisibles. Placer d'abord celles qui font la silhouette.
-3. **Chaque mèche** : 5 à 8 points `(x, y, z, demi-largeur)`, une courbe lisse, une section aplatie (épaisseur environ 0,34 fois la largeur).
-4. **Forme** : racine étroite, milieu large, pointe fine. Une mèche de largeur constante fait saucisse.
-5. **Petites mèches** seulement ensuite, pour casser les vides.
-6. **Arrière** : regarder comment la masse converge. Celle de Mira forme un V sur la nuque.
+**On mesure avant de placer quoi que ce soit.** Les cheveux se construisent comme la tête : relevé, sections, contrôle. Ce ne sont pas d'abord des mèches. Lire 4.7 avant de commencer.
 
-Devant, tracer les mèches **sur le dessin**. Pour la profondeur, partir du crâne et ajouter 1 à 3 cm.
+### 11.1 Les pièces, dans l'ordre
 
-Repères de la vidéo Manaimovie pour une grosse queue : 14 points de guidage, 159 sections, 54 points par tour. C'est beaucoup plus dense que nécessaire en temps réel. [Inference]
+1. **La coque** : une seule surface, du sommet au bord bas des grandes masses. Pas de queue, de frange ni de mèches.
+2. **La frange** : une pièce à part, posée devant la coque. Sur le dessin, c'est elle qui couvre le front et parfois un œil.
+3. **Les mèches** des côtés et de la nuque, par-dessus la coque.
+4. **La queue de cheval**, s'il y en a une.
+5. **Les pointes**, qui découpent le bord.
+
+On montre la coque seule, puis on attend l'accord avant la frange.
+
+### 11.2 La coque
+
+- **Relevé :** masse des cheveux sur chaque vue, queue retirée, mèches fines effacées (4.7).
+- **Cotes à chaque hauteur :** côtés pris sur la face **et** le dos, avant et arrière pris sur le profil.
+- **Carrure :** chaque coupe est une superellipse. Le trois quarts dit si l'arrière est rond ou carré. Pour Mira, l'exposant vaut 2,4 devant et 4 derrière ; le trois quarts demanderait 6. [Mesuré]
+- **Jamais dans le crâne :** à chaque point, le rayon reste au moins 2,5 mm au-dessus de la tête. On le revérifie après le lissage.
+- **Bord bas :** une hauteur par angle autour de la tête, relevée sur les masques. Là où une oreille est visible, le bord remonte au-dessus d'elle : c'est une encoche.
+- **Devant :** sous le haut du front, la coque vient se poser sur le crâne. Le volume dessiné devant le visage appartient à la frange, pas à la coque.
+- **Lisser :** les contours d'un dessin de cheveux sautent de quelques pixels d'une ligne à l'autre. On les lisse en hauteur, puis on lisse le rayon autour de la tête.
+
+### 11.3 Mèches, frange, queue
+
+- **Une mèche** : 5 à 8 points `(x, y, z, demi-largeur)`, une courbe lisse, une section aplatie (épaisseur environ 0,34 fois la largeur).
+- **Forme** : racine étroite, milieu large, pointe fine. Une mèche de largeur constante fait saucisse.
+- **Courbes :** dans le code, une courbe de Catmull-Rom passe par les points relevés. Pour qu'un humain la retouche, on la convertit en Bézier : ses poignées se tirent à la souris dans Blender. Les deux sont aussi lisses l'une que l'autre.
+- **Pas de tubes posés au hasard.** Une mèche part d'une ligne tracée sur le dessin, jamais d'une position inventée.
+- **Queue** : courbe guide et section qui varie en taille **et** en inclinaison (Manaimovie : 14 points de guidage). Pour une queue liquide comme celle de Mira, les pointes s'étirent et se détachent en gouttes.
+
+### 11.4 Ce qui a raté sur Mira, et pourquoi
+
+| Essai | Ce qu'on a vu | Cause |
+|---|---|---|
+| 1 | casque, tentacule, front en escalier | aucune mesure ; tubes à 5 cm du crâne ; calotte découpée dans les triangles de la tête |
+| 2 | champignon, écart de 130 à 190 px | queue non séparée, valeurs inventées « à l'œil » ; contour de contrôle hors de l'image ; bord découpé ligne par ligne |
+| 3 | carré reconnaissable | procédure 4.7 suivie : masques regardés, queue retirée à la main, recalage sur quatre repères, contrôle de ce qui se voit |
+
+**Résultat de l'essai 3** [Mesuré] : coque en trop 0 à 2 % de face, de trois quarts et de profil, 6 % de dos. Cheveux dessinés non couverts, hors frange : 8 % de face, 9 % de trois quarts, 19 % de profil (frange avancée devant le front, mèches derrière l'oreille), 5 % de dos.
 
 ## 12. Rendu façon dessin
 
@@ -564,6 +608,11 @@ Repères des vidéos étudiées : 110 os annoncés pour la religieuse, 105 os et
 | Yeux de travers presque de face | clés de forme réglées pour un autre angle | piloter les clés par la caméra, zone neutre jusqu'à 15° |
 | Œil faux de profil malgré de bons cils | seuls les cils et sourcils changent | déformer tout l'œil |
 | Bandes sur la joue | découpe qui touche l'arrière du crâne | limiter la zone |
+| Cheveux en casque | mèches posées sans mesure, trop loin du crâne | relever la masse, construire une coque (11.2) |
+| Bord en escalier | découpe ligne par ligne, ou dans les triangles d'un autre maillage | colonnes qui descendent chacune jusqu'à leur bord |
+| Écart énorme annoncé comme « timide » | valeurs inventées quand la mesure automatique échouait | séparer à la main, ne jamais inventer (4.7) |
+| Contrôle qui ne contrôle rien | contour du dessin mal recalé, collé au bord de l'image | regarder le contrôle avant de lire ses chiffres |
+| Haut des cheveux tassé | interpolation qui bloque aux bornes | interpolation prolongée |
 
 ## 16. Adapter à un autre personnage
 
@@ -587,6 +636,10 @@ Repères des vidéos étudiées : 110 os annoncés pour la religieuse, 105 os et
 - **Nouvelle conversation par grande étape.** L'essentiel est dans les notes, pas dans l'historique.
 - **Donner le fichier de relevé et les scripts**, pas seulement des images.
 - Décrire ce qui choque avec un **contour dessiné sur la capture** : c'est ce qui a le mieux marché avec Louis.
+- **Un agent qui démarre à froid n'a que ce qui est écrit.** Avant de lui confier une étape nouvelle, vérifier que sa procédure existe noir sur blanc, avec le script de référence. Les deux échecs des cheveux venaient d'un chapitre qui disait « placez des mèches » sans dire « mesurez d'abord ».
+- **Demander les images intermédiaires** : masques, polygones, recalage. Une erreur s'y voit en une seconde, alors qu'elle se cache dans un chiffre.
+- **Refuser un bilan sans planche superposée**, et regarder la planche avant le texte. Un agent juge souvent son travail trop gentiment.
+- **Effort de raisonnement :** le relevé est l'étape qui demande le plus de soin. Ne pas l'économiser. [Inference]
 
 Demande type :
 

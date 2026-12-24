@@ -59,6 +59,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `LISEZMOI.md` | Comment reconstruire Mira, et les formules du regard pour le moteur |
 | `armure.py` | Toute la tenue |
 | `build.py` | Lance toute la construction : corps, mains, tête, tenue |
+| `cheveux_controle.py` | Cheveux : contrôle de ce qui se voit, rouge, bleu, jaune |
+| `cheveux_coque.py` | Cheveux : construction de la coque, bord bas par angle |
+| `cheveux_crane.py` | Cheveux : coupes du crâne V21, pour ne jamais rentrer dans la tête |
+| `cheveux_lance.py` | Cheveux : refait relevé, coque, contrôle et planche en une commande |
+| `cheveux_releve.py` | Cheveux : relevé sur la planche (masques, queue, yeux, recalage) |
+| `cheveux_rendu.py` | Cheveux : rendu gris avec Blender |
 | `cles.py` | Déformations du regard selon l'angle |
 | `corps.py` | Proportions du corps |
 | `export.py` | Écrit le .glb et le .blend |
@@ -122,6 +128,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `V19-tete.png` | V19 : tête et yeux |
 | `V20-controle.png` | V20 : tête branchée au corps |
 | `V21-regard.png` | V21 : le regard sous tous les angles |
+| `cheveux-coque-etape1.png` | Cheveux, étape 1 : dessin, rendu gris, contrôle de la coque |
 
 ## sources/astra/0-dossier-V12
 
@@ -178,6 +185,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | Fichier | Contenu |
 |---|---|
 | `*` | Démonstrateur du corps en anneaux |
+
+## sources/essais/cheveux-coque
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Coque des cheveux, étape 1, en .obj (mètres, Z vers le haut) |
 
 ## sources/essais/relief
 

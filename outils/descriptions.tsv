@@ -27,6 +27,12 @@ modele/scripts/export.py	Écrit le .glb et le .blend
 modele/scripts/regard.py	Teste l'œil lointain, de 0 à 90°
 modele/scripts/verif21.py	Contrôle les fichiers exportés
 modele/scripts/planche21.py	Fabrique la planche de contrôle
+modele/scripts/cheveux_lance.py	Cheveux : refait relevé, coque, contrôle et planche en une commande
+modele/scripts/cheveux_releve.py	Cheveux : relevé sur la planche (masques, queue, yeux, recalage)
+modele/scripts/cheveux_coque.py	Cheveux : construction de la coque, bord bas par angle
+modele/scripts/cheveux_crane.py	Cheveux : coupes du crâne V21, pour ne jamais rentrer dans la tête
+modele/scripts/cheveux_controle.py	Cheveux : contrôle de ce qui se voit, rouge, bleu, jaune
+modele/scripts/cheveux_rendu.py	Cheveux : rendu gris avec Blender
 modele/scripts/sec38.json	Réglages des sections de la tête
 modele/scripts/v20.pkl	Géométrie de la V20, pour comparer
 modele/scripts/oreille_validee.pkl	Oreille acceptée par Louis, figée
@@ -63,6 +69,7 @@ planches/V18-volume.png	V18 : volume, traits du dessin en rouge
 planches/V19-oreille.png	V19 : oreille
 planches/V19-tete.png	V19 : tête et yeux
 planches/V20-controle.png	V20 : tête branchée au corps
+planches/cheveux-coque-etape1.png	Cheveux, étape 1 : dessin, rendu gris, contrôle de la coque
 planches/V21-regard.png	V21 : le regard sous tous les angles
 sources/dessins/planche-tete.png	RÉFÉRENCE de la tête : quatre vues, avec et sans cheveux
 sources/dessins/planche-armure.png	RÉFÉRENCE de la tenue et de la pose
@@ -115,6 +122,7 @@ sources/references-externes/religieuse-maj/LIENS.md	Religieuse refaite avec Opus
 sources/references-externes/religieuse-maj/*	Vidéo liée à religieuse-maj/LIENS.md
 sources/references-externes/topologie-boucles/LIENS.md	Images de topologie (boucles et lignes musculaires) trouvées par Louis, auteur à retrouver
 sources/references-externes/topologie-boucles/*	Image de topologie liée à topologie-boucles/LIENS.md
+sources/essais/cheveux-coque/*	Coque des cheveux, étape 1, en .obj (mètres, Z vers le haut)
 sources/essais/anneaux/*	Démonstrateur du corps en anneaux
 sources/notes/Revue-Opus-V12.md	Claude : revue de la V12
 sources/notes/Methode-modelisation-Mira.md	Claude : première méthode, celle qu'Astra a retrouvée. Remplacée par le guide

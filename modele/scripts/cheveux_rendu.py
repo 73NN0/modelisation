@@ -1,0 +1,41 @@
+"""Rendu en gris de la tête V21 et de la coque, en caméra orthographique, pour la planche de contrôle.
+
+    python3 cheveux_rendu.py ../mira.glb cheveux_coque.obj /tmp/rendu   (Blender en module bpy)
+"""
+import math
+import sys
+
+import bpy
+
+glb, obj, out = sys.argv[-3:]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=glb)
+for o in list(bpy.data.objects):
+    if o.name not in ('Tete', 'Sourcil_D', 'Sourcil_G', 'Aile_D', 'Aile_G'):
+        bpy.data.objects.remove(o)
+bpy.ops.wm.obj_import(filepath=obj, forward_axis='Y', up_axis='Z')
+sc = bpy.context.scene
+sc.render.engine = 'BLENDER_WORKBENCH'
+sc.display.shading.light = 'STUDIO'
+sc.display.shading.color_type = 'OBJECT'
+sc.display.shading.show_cavity = False
+sc.render.resolution_x, sc.render.resolution_y = 600, 600
+sc.render.film_transparent = True
+for o in bpy.data.objects:
+    if o.type == 'MESH':
+        o.color = (.82, .82, .80, 1) if o.name.startswith(('Tete', 'Sour', 'Aile')) else (.30, .42, .40, 1)
+        for p in o.data.polygons:
+            p.use_smooth = True
+cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
+sc.collection.objects.link(cam)
+sc.camera = cam
+cam.data.type = 'ORTHO'
+cam.data.ortho_scale = .36
+C = (0, -.0156, 1.60)
+# angle : 0 = de face ; 38 = trois quarts côté gauche de Mira ; 90 = profil gauche ; 180 = dos
+for nom, a in (('face', 0), ('q', 38), ('profil', 90), ('dos', 180)):
+    r = math.radians(a)
+    cam.location = (C[0] + 2 * math.sin(r), C[1] - 2 * math.cos(r), C[2])
+    cam.rotation_euler = (math.pi / 2, 0, r)
+    sc.render.filepath = f'{out}_{nom}.png'
+    bpy.ops.render.render(write_still=True)

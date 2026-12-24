@@ -4,7 +4,7 @@
 
 ## État
 - **Version actuelle : V21**, dans `modele/`. Tête, oreilles et regard jugés très réussis par Louis : **ne pas y toucher**.
-- **Prochaine étape : les cheveux.** Pas commencés sur cette tête.
+- **Cheveux, en cours.** Étape 1, la coque : faite par Opus le 24 décembre (branche `opus/cheveux-mesure`). Elle attend l'accord de Louis. Les deux essais de la branche `claude/cheveux` sont **abandonnés** : n'en reprendre ni le code ni les valeurs.
 - Ensuite : corps de profil, tenue qui suit, mains, squelette, moteur Odin.
 
 ## Que lire
@@ -12,7 +12,7 @@ Ne pas tout lire. Commencer par cette page, puis :
 
 | Tâche | Lire |
 |---|---|
-| Cheveux | guide ch. 11 ; section « Cheveux » plus bas ; `sources/dessins/planche-tete.png` |
+| Cheveux | **guide 4.7 puis 11** ; section « Mesurer » et « Cheveux » plus bas ; `modele/scripts/cheveux_*.py` |
 | Corps | `sources/notes/Corps-planches-4-vues.md` ; carnet partie 5 ; guide ch. 6, 9, 10 |
 | Regard, moteur | `modele/scripts/LISEZMOI.md` ; `sources/notes/Mira-V21-regard.md` ; guide 8.3 |
 | Tripo | carnet parties 5 à 6 ter ; `sources/astra/3-smart-mesh/` et `4-relief/` |
@@ -43,13 +43,26 @@ python3 outils/mesurer_glb.py modele/mira.glb   # depuis la racine
 - Dire franchement ce qui reste faux. Son œil a corrigé nos mesures plusieurs fois.
 - Séparer ce qui est mesuré, vu, déduit et proposé. Ne jamais supprimer les commentaires du code. La sécurité passe avant la performance.
 
+## Mesurer : règles absolues
+Ces règles viennent d'erreurs réelles (guide 4.7 et 15). Ne pas les discuter.
+1. **Mesurer avant de construire.** Aucune forme sans relevé sur la planche.
+2. **Ne jamais inventer une valeur.** Si la séparation automatique échoue, tracer un polygone à la main sur la grille. Sinon, s'arrêter et le dire.
+3. **Regarder chaque étape en image** avant de s'en servir : masque en couleur sur le dessin, polygone, recalage.
+4. **Recaler sur au moins quatre repères** par vue, et donner l'erreur restante de chacun.
+5. **Contrôler ce qui se voit** (pièce devant la tête), avec un pourcentage en trop et un pourcentage manquant par vue.
+6. **Vérifier le contrôle :** le contour du dessin doit tomber sur le dessin. Sinon, les chiffres sont faux.
+7. **Dire honnêtement ce qui reste faux**, en commençant par le plus visible.
+
 ## Cheveux
 - Le dessin gagne : rangée du haut de `planche-tete.png`.
-- D'abord la calotte et les grandes masses, sans petites mèches. Planche face, trois quarts, profil, dos à côté du dessin, puis attendre l'accord.
+- **Outils prêts** dans `modele/scripts`, depuis ce dossier : `python3 cheveux_lance.py` refait le relevé, la coque, le contrôle et la planche en une minute environ. Lire l'en-tête de chaque `cheveux_*.py` avant de modifier.
+- Relevé (`cheveux_releve.py`) : couleurs, polygones de la queue, ellipses des yeux, repères de recalage. Corriger une donnée là, jamais dans la construction.
+- Coque (`cheveux_coque.py`) : bord bas par angle (`BORD`), carrure (`N_AV`, `N_AR`), épaisseur devant (`EP_AV`).
+- **Suite, une étape à la fois, avec une planche à chaque fois :** frange, puis mèches des côtés et de la nuque, puis queue de cheval, puis pointes. Chaque pièce part d'une ligne relevée sur le dessin et se contrôle avec `cheveux_controle.py`. La couleur jaune y marque la frange à venir.
 - Oreille gauche visible ; masse arrière en V sur la nuque ; queue et barrette à la **gauche de Mira**.
-- `sources/tripo/mira-25000.glb` : carré et queue sont des pièces séparées. Étudier la courbe générale de la queue et le vide derrière le crâne ; ne pas copier le maillage.
 - Queue **liquide** : pointes étirées qui se détachent en gouttes, dessinées à part (Astra).
 - Gouttes : une sphère de 80 triangles suffit à essayer. Celles de Tripo mangent un dixième du modèle.
+- Les dessins se contredisent : la face montre le côté droit de Mira plus large que le dos. La coque prend la moyenne ; le dire si Louis le remarque.
 
 ## Corps
 - Garder la face. Reprendre l'avant et l'arrière sur les profils dessinés : buste trop haut et trop avancé, ventre trop creusé, taille et hanches hautes trop épaisses vers l'arrière.
@@ -70,4 +83,5 @@ python3 outils/mesurer_glb.py modele/mira.glb   # depuis la racine
 | La tête est trop large | c'était le contour noir ajouté |
 | Creuser les côtés du visage | ne convient pas à Mira |
 | « Le Tripo HD est la meilleure référence » | 25 000 pour démonter et mesurer, HD pour les transitions de volume, 10 000 pour la silhouette de loin |
+| « Cheveux : calotte puis mèches » (ancien guide, ch. 11) | relevé puis coque mesurée ; les mèches viennent après |
 | Numéros de pièces du Tripo 25 000 | ils diffèrent entre Claude et Astra : désigner une pièce par son nom, pas par son numéro |

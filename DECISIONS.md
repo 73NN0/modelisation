@@ -14,6 +14,7 @@ Une ligne par décision. « Louis » a tranché ; « usage » est une règle de 
 | Tripo devient une référence de travail | Louis | son corps est très bien fait | `sources/astra/2-sculpture/` |
 | Un outil personnel plutôt que dépendre de Tripo | Louis | indépendance, coût | conversation |
 | Tout centraliser dans un dépôt Git, synthèses d'un côté, sources de l'autre | Louis | les fichiers se perdaient entre les IA | conversation |
+| Opus garde la main sur ce que fait Claude Code : consignes écrites par Opus, branche, arrêt, relecture avant fusion | Louis | éviter les dérives | conversation du 24 décembre |
 
 ## Règles d'usage
 | Règle | Née de |
@@ -23,6 +24,8 @@ Une ligne par décision. « Louis » a tranché ; « usage » est une règle de 
 | Mesurer la géométrie sans son contour noir | tête crue trop large en V20 |
 | Ne geler une partie que si Louis le demande | yeux gelés à tort en V20 |
 | Un modèle généré est un brouillon : jamais fusionné avec Mira | défauts mesurés dans les fichiers Tripo |
+| Mesurer avant de construire, ne jamais inventer une valeur, regarder chaque étape en image | deux essais de cheveux ratés, 24 décembre |
+| Opus mesure et contrôle ; l'agent local construit sur des mesures fournies | même cause : l'agent local démarrait sans le savoir-faire |
 
 ## À trancher par Louis
 | Question | Ce qu'on en sait |
@@ -30,5 +33,6 @@ Une ligne par décision. « Louis » a tranché ; « usage » est une règle de 
 | Visage plus sculpté, ou garder le trait anime ? | Astra aime les deux directions ; la V21 suit le dessin |
 | Corriger le corps de profil juste après les cheveux ? | recommandé par Claude, preuves dans le carnet, partie 5 |
 | Relief du corps : jusqu'où ? | le dessin montre nombril, côtes et pli du coude, discrets ; la sculpture est plus musclée. Essai réussi sur deux zones, `sources/essais/relief/` |
+| Coque des cheveux (étape 1) : acceptée ? | planche `planches/cheveux-coque-etape1.png` |
 | Atelier natif : Odin, Go ou C ? | Claude recommande Odin, comme le moteur |
 | TripoSG sur la machine de Louis ? | dépend de sa carte graphique (Nvidia, 8 Go au moins) |

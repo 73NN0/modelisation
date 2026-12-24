@@ -8,6 +8,10 @@ Python avec bpy, numpy, scipy, opencv-python-headless. Lancer depuis ce dossier,
 4. `python3 verif21.py` : controle des fichiers et des pilotes
 5. `python3 planche21.py 14 1000` : planche
 
+## Cheveux (en cours, pas encore dans build.py)
+
+`python3 cheveux_lance.py` : relevé, coque, contrôle, planche `cheveux-controle.png`. La coque n'est pas encore assemblée avec Mira : elle sort en `cheveux_coque.obj`. Voir le guide, 4.7 et 11.
+
 yeux.py contient les traces de l'oeil dans chaque vue (TR_, CILS). Modifier un trace suffit : la cle suit.
 
 ## Poids pour le moteur (poids.py)

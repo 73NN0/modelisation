@@ -186,6 +186,27 @@ Astra regrette que le 25 000 perde le nombril, le sillon du ventre et le pli du 
 
 **Reste ouvert :** refaire l'essai avec de vrais anneaux raccordés, puis plier le coude. L'objectif d'Astra, tout le corps entre 30 000 et 50 000 triangles, n'est pas encore prouvé.
 
+## 6 quater. Les cheveux : deux échecs, puis une méthode
+
+24 décembre. Claude Code, lancé dans le dépôt, fait deux essais de cheveux. Le premier donne un **casque** : des tubes posés sans mesure, à 5 cm du crâne, et un front en escalier. Le second donne un **champignon** : l'outil ne sait pas séparer la queue de cheval, alors les valeurs sont inventées « à l'œil », et le contour de contrôle tombe hors de l'image.
+
+**Pourquoi.** L'agent démarrait à froid. Le guide lui disait « placez des mèches », sans jamais dire « mesurez d'abord le contour des cheveux sur les quatre vues ». Le savoir-faire de la tête V21 n'était écrit que dans les scripts. **C'est un trou dans nos consignes**, pas une faiblesse de l'agent.
+
+**Ce qui a marché (Opus, essai 3) :**
+- masques par couleur, regardés en image, avec la peau dans l'ombre comptée comme peau ;
+- queue de cheval retirée avec un polygone tracé à la main, yeux retirés avec des ellipses ;
+- recalage entre la rangée coiffée et la rangée nue sur quatre repères par vue, erreur affichée (2 à 13 px) ;
+- coque en colonnes qui descendent chacune jusqu'à leur bord : plus d'escalier ;
+- contrôle de ce qui se voit, en rouge, bleu et jaune.
+
+![La coque, étape 1 : dessin, rendu gris, contrôle.](images/13-cheveux-coque.jpg)
+
+**Résultat :** un carré reconnaissable, l'oreille gauche dégagée, le V de la nuque. Coque en trop : 0 à 2 % de face, de trois quarts et de profil, 6 % de dos. Ce qui manque est surtout la frange, réservée à l'étape suivante.
+
+**Les dessins se contredisent :** la face montre le côté droit de Mira plus large que le dos, et le trois quarts demande un arrière plus carré que les autres vues. La coque prend une moyenne.
+
+**Ce qui est écrit maintenant :** la procédure de mesure (guide 4.7), les cheveux pièce par pièce (guide 11), les règles absolues de mesure (`AGENTS.md`), et les erreurs dans le tableau du guide (15).
+
 ## 7. Questions ouvertes
 
 | Question | Comment y répondre |

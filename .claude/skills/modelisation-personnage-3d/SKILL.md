@@ -17,7 +17,7 @@ Méthode : **relever sur le dessin, construire en anneaux, superposer, faire val
 | Étape | Chapitres |
 |---|---|
 | Raisonner, demander des planches | 2, 3 |
-| Relevé, grille, recalage | 4, 5 |
+| Relevé, grille, recalage (4.7 : procédure obligatoire) | 4, 5 |
 | Tête, cou, oreille | 6, 7 |
 | Yeux, sourcils, bouche | 8 |
 | Corps, reliefs, mains | 6, 9 |
@@ -38,7 +38,7 @@ Regarder les images de `images/` citées dans ces chapitres : elles montrent ce 
 3. **Tête nue** : `python3 scripts/tete.py releve.json tete.obj`, puis `python3 scripts/superposer.py releve.json planche.png controle.jpg`.
 4. **Corps** en anneaux, bassin partagé en deux, trou d'épaule pour le bras.
 5. **Vêtement moulant** : peau découpée par une fonction de bord (`vetement` dans `scripts/formes.py`), jamais une bande séparée.
-6. **Cheveux** après validation du visage : calotte, grandes masses, petites mèches.
+6. **Cheveux** après validation du visage, et **après relevé** (guide 4.7 et 11) : coque mesurée, puis frange, mèches, queue. Jamais des mèches posées sans mesure.
 7. **Contrôler** en gris, puis au rendu.
 
 `formes.py` demande le module `bpy` de Blender. Les autres scripts n'ont besoin que de numpy, scipy et opencv.
@@ -46,6 +46,9 @@ Regarder les images de `images/` citées dans ces chapitres : elles montrent ce 
 ## Règles
 
 - Le dessin passe avant les règles générales et les tutoriels.
+- **Ne jamais inventer une mesure.** Si l'outil échoue, séparer à la main ou s'arrêter et le dire.
+- Regarder chaque masque, chaque polygone et chaque superposition **en image** avant de s'en servir.
+- Vérifier le contrôle lui-même : le contour du dessin doit tomber sur le dessin.
 - Le trois quarts est obligatoire dans chaque contrôle.
 - Vues contradictoires : garder un volume cohérent, priorité à la face et au profil. Forme fausse : la corriger.
 - Au moins trois anneaux par relief, dont un sur la crête.

@@ -19,6 +19,8 @@
 | V20 | Claude 2 | cou refait, tête branchée au corps | œil pas ça, tête à affiner | planche et note | `V20-controle.png` | `Mira-V20-tete-branchee.md`, `Mira-V20-revue.md` |
 | Étude V20 | Astra | tout l'œil change avec l'angle | yeux de travers en vue libre | dans `sources/astra/1-regard-V20/` | | `LIRE.md` dans le zip |
 | **V21** | Claude 2 | le regard d'Astra refait dans les scripts | **« le jour et la nuit »** | **V21** | `V21-regard.png` | `Mira-V21-regard.md` |
+| Cheveux, essais 1 et 2 | Claude Code | mèches en tubes, puis coque à valeurs inventées | casque, puis champignon : abandonnés | branche `claude/cheveux` | | |
+| Cheveux, étape 1 | Opus | coque mesurée sur les quatre vues | en attente | branche `opus/cheveux-mesure` | `cheveux-coque-etape1.png` | guide 4.7 et 11 |
 
 « Claude 2 » est l'autre conversation, celle qui a refait la tête.
 
