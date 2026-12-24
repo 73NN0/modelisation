@@ -57,6 +57,22 @@ Quand elles se contredisent, **le dessin gagne**.
 - la rangée coiffée de la planche de tête est dessinée environ 8 à 11 % plus petite que la rangée nue (fiche P27) ;
 - ces planches sont générées par IA : **elles se contredisent par endroits**, de quelques pixels à plus d'un centimètre.
 
+### Ce qu'on avait sous les yeux, et quand
+
+**On ne juge une décision qu'en sachant de quoi elle partait.** Une bonne partie du travail a été faite sans les références arrivées ensuite.
+
+| Moment | Références disponibles | Travail fait avec |
+|---|---|---|
+| jusqu'au 21 décembre, matin | planche en armure (face, dos, pose), planche en combinaison, images d'inspiration | V3 à V12 (Astra), puis corps et tenue V13 à V16 (Opus) : **toute la profondeur du corps est inventée** |
+| 21 décembre, 10 h | **planche de tête** en quatre vues, avec et sans cheveux | tête V17 à V21 : construite sur de vrais profils |
+| 21 décembre, vers 15 h 45 | sculpture Tripo HD | premières comparaisons de volume |
+| 21 décembre, 16 h 55 | **quatre planches du corps**, dont deux profils | lecture du corps : profondeurs fausses (P20). **Le corps n'a pas encore été refait** avec elles |
+| 21 décembre, 17 h 30 | Tripo Smart Mesh, 10 000 et 25 000 quads | démontage, coupes, avis d'Astra (P21 à P24) |
+| 22 et 23 décembre | topologie en boucles, mise à jour de la religieuse, skill `character-3d` | pistes (P28) |
+| 24 décembre | même planche de tête, rangée coiffée | coque des cheveux (P27) |
+
+Conséquence : **tout ce qui concerne la profondeur du corps dans les notes V13 à V16 et dans le guide (chapitre 5) date d'avant les profils.** Les largeurs restent bonnes ; les profondeurs sont à refaire.
+
 ## 3. Le parcours en un tableau
 
 ![De la V12 à la V19. La V21 est plus bas.](images/03-evolution.jpg)
@@ -152,7 +168,7 @@ Chaque fiche suit le même plan. Les fiches sont dans l'ordre où les problèmes
 
 **Solution.** Arrêter la tête et demander des dessins. Louis fournit une planche de tête en quatre vues, avec et sans cheveux (21 décembre, 10 h), puis quatre planches du corps (16 h 55).
 
-**Conséquence découverte plus tard.** Les profondeurs du corps choisies en V15 étaient fausses (fiche P20).
+**Conséquence découverte plus tard.** Les profondeurs du corps choisies en V15 étaient fausses (fiche P20). La tête a été refaite dès l'arrivée de sa planche ; le corps, lui, attend toujours d'être refait avec ses profils.
 
 **Leçon.** Une vue absente est une vue inventée. La demander, ou dire qu'on invente. → guide 3.
 

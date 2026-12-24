@@ -301,6 +301,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `Guide-modelisation.pdf` | Le comment : la méthode complète, à lire |
 | `Mira-reference.md` | Le cas de référence : chaque problème, son raisonnement, sa solution, sa preuve (remplace le carnet) |
+| `Mira-reference.pdf` | Le cas de référence, à lire |
 
 ## syntheses/images
 

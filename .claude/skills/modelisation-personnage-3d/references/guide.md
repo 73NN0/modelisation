@@ -63,6 +63,8 @@ Cette partie décrit ma façon de travailler, telle que je peux l'observer. [Inf
 
 ## 3. Ce qu'il faut demander à l'artiste
 
+**Ce que coûte une vue manquante, vécu sur Mira.** Le corps a été construit de la V13 à la V16 avec la seule planche de face, de dos et de pose. Il a fallu attendre la fin du projet de tête pour recevoir les profils du corps : les profondeurs inventées étaient fausses de plusieurs centimètres. La tête, elle, a été refaite dès que sa planche en quatre vues est arrivée, et c'est elle qui a réussi. Demander les vues **avant** de commencer coûte une question ; les inventer coûte des versions entières.
+
 ![Exemple de bonne planche de tête : quatre vues avec cheveux, quatre sans.](../images/01-planche-tete.jpg)
 
 | Planche | Vues | Pourquoi |
@@ -169,7 +171,9 @@ Compter en **hauteurs de tête** (sommet du crâne au menton) avant tout le rest
 
 Ce tableau est un usage courant de dessin, pas une mesure de ce projet. **Relever sur le dessin.** Mira : environ 7,3 têtes, cheveux et talons compris. Sa version V12 n'en faisait que 5,3, hors cheveux : c'était son défaut principal. [Mesuré]
 
-### Mesures du corps de Mira (V16) [Mesuré]
+### Mesures du corps de Mira (V16) [Mesuré, profondeurs fausses]
+
+**Attention : ce tableau a été fait sans aucun dessin de profil du corps.** Seules la face, le dos et la pose existaient. Quand les quatre planches du corps sont arrivées, les profondeurs se sont révélées fausses : buste trop avancé (5,2 cm au lieu de 1,4), taille trop épaisse (13,1 cm au lieu d'environ 9,5). Voir `syntheses/Mira-reference.md`, fiche P20. Garder les largeurs ; ne pas réutiliser les profondeurs.
 
 Hauteur totale 1,77 m, queue de cheval et talons compris. Menton à 1,50 m.
 
@@ -185,7 +189,7 @@ Hauteur totale 1,77 m, queue de cheval et talons compris. Menton à 1,50 m.
 | 0,930 | haut de cuisse, une jambe | 13,7 | 17,1 | 0,078 |
 | 0,850 | cuisse, une jambe | 11,8 | 14,2 | 0,067 |
 
-Les largeurs viennent du dessin. **Les profondeurs sont des choix**, faute de profil du corps dessiné.
+Les largeurs viennent du dessin. **Les profondeurs sont des choix**, faute de profil du corps dessiné, et ces choix étaient faux. C'est exactement ce que le chapitre 3 demande d'éviter : sans profil, on invente.
 
 ![Contour du modèle posé sur le dessin. À droite, le profil a été inventé.](../images/17-corps-superpose.jpg)
 
