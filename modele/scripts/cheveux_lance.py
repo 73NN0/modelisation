@@ -9,6 +9,7 @@
 5. assemble une seule planche : cheveux-controle.png.
 Environ une minute. Demande numpy, scipy, opencv et bpy.
 """
+import importlib.util
 import subprocess
 import sys
 
@@ -40,8 +41,18 @@ for v, (trop, manque, tot, fr) in res.items():
           f'   frange à venir {100 * fr / tot:3.0f} %')
 
 # rendu gris : Blender tourne dans un processus à part (bpy remet sa scène à zéro)
-subprocess.run([sys.executable, 'cheveux_rendu.py', GLB, 'cheveux_coque.obj', '/tmp/cheveux_gris'],
-               check=True, capture_output=True)
+# Sur ce poste (nix develop), le bpy pip n'est pas installé : on ne fournit que Python, numpy,
+# scipy et opencv dans le flake, pas Blender (voir flake.nix). Si bpy est importable (cas où
+# quelqu'un l'a installé à côté), on le garde par le même Python ; sinon on lance le Blender du
+# système en arrière-plan, qui lit cheveux_rendu.py comme un script, avec les mêmes arguments
+# après "--".
+if importlib.util.find_spec('bpy') is not None:
+    subprocess.run([sys.executable, 'cheveux_rendu.py', GLB, 'cheveux_coque.obj', '/tmp/cheveux_gris'],
+                   check=True, capture_output=True)
+else:
+    subprocess.run(['blender', '-b', '--python', 'cheveux_rendu.py', '--',
+                     GLB, 'cheveux_coque.obj', '/tmp/cheveux_gris'],
+                   check=True, capture_output=True)
 
 d = cv2.imread(PL)[:445]
 ctl = cv2.imread('/tmp/cheveux_ctl.png')
