@@ -89,7 +89,7 @@ Vient de : `entree`
 
 Vient de : `vues`
 
-> Attend : Réponse de Louis à Astra sur la nature de Mira (humaine qui se liquéfie, liquide devenu humain, humanoïde en matière de slime, noyau ou non).
+> Attend : Louis a répondu le 25 décembre : Mira était humaine, un slime l'a dévorée ; sa conscience a survécu et a pris le dessus, mais le slime tente de reprendre le contrôle. Reste à trancher quelle représentation sert ce récit, et à quel coût.
 
 - ✔ **Un maillage seul**
   - Note : Ce qui existe aujourd'hui (V21). Reste valable pour le rendu dans tous les cas.
@@ -131,7 +131,7 @@ Vient de : `tete`
 
 Vient de : `corps`
 
-> Attend : Discussion Louis et Astra sur la nature de Mira. Rien n'est tranché. Départage prévu : test de la mèche B soulevée et test de décomposition.
+> Attend : La nature de Mira est tranchée (voir le noeud matiere et DECISIONS.md, 25 décembre) : elle ne bloque plus ce noeud. La méthode des cheveux, elle, reste ouverte. Départage prévu : test de la mèche B soulevée et test de décomposition.
 
 - ✘ **Coque mesurée sur les quatre vues** — opérateurs : releve_masques, recalage_similitude — contrôles : silhouette_visible
   - Pourquoi échouée : Colle aux silhouettes (0 défaut) mais ne contient aucune mèche : impossible à animer ou à soulever. Construite par réflexe sur la méthode de la tête, sans étudier les références. Le relevé, le recalage et le contrôle sont gardés comme instruments. Depuis le 25 décembre, sa construction sert d'opérateur volume_cible (invisible).

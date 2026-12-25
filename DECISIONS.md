@@ -21,6 +21,7 @@ Une ligne par décision. « Louis » a tranché ; « usage » est une règle de 
 | Méthode en arbre de décision avec retour arrière, chaque essai noté | Louis | garder la trace de ce qui marche et de ce qui rate | `atelier/arbre.json` |
 | Hunyuan3D : lecture seulement, pas d'usage | Claude, à confirmer par Louis | la licence exclut l'UE | `atelier/ETUDE-IA.md` |
 | Opus garde la main sur ce que fait Claude Code : consignes écrites par Opus, branche, arrêt, relecture avant fusion | Louis | éviter les dérives | conversation du 24 décembre |
+| Nature de Mira : elle était humaine, un slime l'a dévorée ; sa conscience a survécu et a pris le dessus, mais le slime tente de reprendre le contrôle | Louis, 25 décembre | réponse à la question d'Astra ; débloque les noeuds `matiere` et `cheveux` | `sources/astra/7-etudes/Mira-contexte-etudes-v2.md:26` (branche `astra/frange-flux`) |
 
 ## Règles d'usage
 | Règle | Née de |
@@ -39,7 +40,6 @@ Une ligne par décision. « Louis » a tranché ; « usage » est une règle de 
 | Visage plus sculpté, ou garder le trait anime ? | Astra aime les deux directions ; la V21 suit le dessin |
 | Corriger le corps de profil juste après les cheveux ? | recommandé par Claude, preuves dans `syntheses/Mira-reference.md`, fiche P20 |
 | Relief du corps : jusqu'où ? | le dessin montre nombril, côtes et pli du coude, discrets ; la sculpture est plus musclée. Essai réussi sur deux zones, `sources/essais/relief/` |
-| Nature de Mira (humaine qui se liquéfie, liquide devenu humain, humanoïde en slime, noyau ?) | question d'Astra ; décide les noeuds `matiere` et `cheveux` |
 | Méthode des cheveux | branches candidates dans `atelier/ARBRE.md` ; Louis en discute avec Astra |
 | Atelier natif : Odin, Go ou C ? | Claude recommande Odin, comme le moteur |
 | TripoSG sur la machine de Louis ? | Radeon RX 7800 XT (16 Go) : prise en charge par ROCm ; code de TripoSG compatible sur le papier, à tester sur l'hôte Arch (`atelier/ETUDE-IA.md`) |

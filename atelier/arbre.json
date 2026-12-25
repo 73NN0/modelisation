@@ -141,7 +141,7 @@
       "question": "De quoi est faite la forme (sa représentation) ?",
       "etat": "ouvert",
       "parent": "vues",
-      "attend": "Réponse de Louis à Astra sur la nature de Mira (humaine qui se liquéfie, liquide devenu humain, humanoïde en matière de slime, noyau ou non).",
+      "attend": "Louis a répondu le 25 décembre : Mira était humaine, un slime l'a dévorée ; sa conscience a survécu et a pris le dessus, mais le slime tente de reprendre le contrôle. Reste à trancher quelle représentation sert ce récit, et à quel coût.",
       "branches": [
         {
           "id": "maillage",
@@ -313,7 +313,7 @@
       "question": "Comment construire les cheveux ?",
       "etat": "ouvert",
       "parent": "corps",
-      "attend": "Discussion Louis et Astra sur la nature de Mira. Rien n'est tranché. Départage prévu : test de la mèche B soulevée et test de décomposition.",
+      "attend": "La nature de Mira est tranchée (voir le noeud matiere et DECISIONS.md, 25 décembre) : elle ne bloque plus ce noeud. La méthode des cheveux, elle, reste ouverte. Départage prévu : test de la mèche B soulevée et test de décomposition.",
       "branches": [
         {
           "id": "coque",
