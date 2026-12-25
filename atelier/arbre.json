@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "date": "2026-12-25",
+  "lecture": "Chaque noeud pose une question. Chaque branche est une réponse possible, avec ses opérateurs, ses contrôles et ses essais. statut : choisie, candidate, a_essayer, echouee, interdite. Une branche échouée n'est jamais effacée : elle garde sa raison, c'est une donnée. Le retour arrière suit la règle retour de la branche puis la règle generale_retour.",
+  "regles": {
+    "generale_retour": "Une branche est déclarée échouée quand le même contrôle échoue après trois corrections de nature différente, ou quand Louis la refuse. On remonte alors au noeud parent, on note la raison dans essais.jsonl et on prend la branche candidate suivante. Si toutes les branches d'un noeud ont échoué, on remonte d'un noeud de plus.",
+    "qui_tranche": "Louis tranche les noeuds ouverts et les arbitrages artistiques. Un agent propose, mesure et corrige ; il ne modifie ni les contrôles ni leurs seuils (voir controles.verrouillage).",
+    "silhouette_ne_suffit_pas": "Une forme qui colle aux dessins peut être construite de travers (leçon de la coque et de Conxel). Chaque branche doit passer un contrôle de structure, pas seulement de silhouette.",
+    "references_generees": "Une vue générée par IA est une supposition. Elle aide à deviner un volume, elle ne fait jamais foi contre le dessin choisi. Une seule vue générée à la fois, la face d'abord."
+  },
+  "noeuds": {
+    "objet": {
+      "question": "Que modélise-t-on ?",
+      "etat": "tranche",
+      "parent": null,
+      "branches": [
+        {"id": "personnage", "nom": "Un personnage", "statut": "choisie", "suite": "entree", "sources": ["mira-dessins"]},
+        {"id": "decor", "nom": "Un bâtiment, une ville, un objet", "statut": "a_essayer", "note": "Voulu par Louis pour plus tard. Branche à ouvrir quand Mira sera finie."}
+      ]
+    },
+    "entree": {
+      "question": "Que fournit l'artiste ?",
+      "etat": "tranche",
+      "parent": "objet",
+      "branches": [
+        {"id": "dessins", "nom": "Des dessins 2D (une ou plusieurs vues)", "statut": "choisie", "suite": "vues", "sources": ["mira-dessins", "saruda-ken"], "note": "Cas de Mira."},
+        {"id": "sculpture", "nom": "Une sculpture 3D (ZBrush, Blender…)", "statut": "candidate", "suite": "retopologie", "sources": ["astra-architecture"], "note": "Le cas « rotoscopie » de Louis : l'artiste sculpte, l'outil refait un maillage propre."},
+        {"id": "dessins_et_genere", "nom": "Des dessins et un modèle généré (Tripo)", "statut": "choisie", "suite": "vues", "sources": ["tripo"], "note": "Le modèle généré sert de référence de volume, jamais de pièce de Mira (DECISIONS.md)."},
+        {"id": "texte", "nom": "Une description écrite seulement", "statut": "a_essayer", "suite": "vues", "operateurs": ["generer_vues"], "note": "Il faut d'abord produire des dessins, que l'artiste valide."}
+      ]
+    },
+    "vues": {
+      "question": "Les vues suffisent-elles pour connaître le volume ?",
+      "etat": "tranche",
+      "parent": "entree",
+      "branches": [
+        {"id": "vues_dessinees", "nom": "Face, profil, dos et trois quarts dessinés", "statut": "choisie", "suite": "matiere", "operateurs": ["releve_masques", "recalage_similitude"], "controles": ["trois_quarts"], "sources": ["mira-dessins"]},
+        {"id": "demander_vue", "nom": "L'agent demande la vue qui lui manque", "statut": "candidate", "suite": "matiere", "sources": ["saruda-ken", "astra-architecture"], "note": "saruda_ken : Claude a demandé une vue 30° vers le bas et la bouche ouverte de face et de profil. Une demande précise vaut mieux que dix vues générées."},
+        {"id": "cartes_normales", "nom": "Carte de normales et de profondeur de la face", "statut": "a_essayer", "suite": "matiere", "operateurs": ["integration_normales"], "sources": ["saruda-ken"], "note": "Donne le relief sans profil. Générées par IA chez saruda_ken : à traiter comme une supposition."},
+        {"id": "vues_generees", "nom": "Toutes les vues générées d'un coup", "statut": "echouee", "sources": ["saruda-ken", "character-3d", "astra-relief"], "raison": "Les vues générées se contredisent entre elles (oreilles, mèches qui changent de couche). saruda_ken et character-3d le constatent aussi."}
+      ]
+    },
+    "matiere": {
+      "question": "De quoi est faite la forme (sa représentation) ?",
+      "etat": "ouvert",
+      "parent": "vues",
+      "attend": "Réponse de Louis à Astra sur la nature de Mira (humaine qui se liquéfie, liquide devenu humain, humanoïde en matière de slime, noyau ou non).",
+      "branches": [
+        {"id": "maillage", "nom": "Un maillage seul", "statut": "choisie", "suite": "parties", "note": "Ce qui existe aujourd'hui (V21). Reste valable pour le rendu dans tous les cas."},
+        {"id": "maillage_et_implicite", "nom": "Un maillage, plus des volumes implicites (SDF, métaballes) pour les effets liquides", "statut": "candidate", "suite": "parties", "operateurs": ["sdf_union_douce", "metaballes", "extraction_surface"], "sources": ["astra-matiere", "astra-goutte"]},
+        {"id": "implicite_et_particules", "nom": "Des volumes et des particules qui reviennent vers une forme désirée", "statut": "candidate", "suite": "parties", "operateurs": ["metaballes", "rappel_forme"], "sources": ["astra-matiere"], "note": "Plus coûteux. Dépend directement de la réponse de Louis."}
+      ]
+    },
+    "parties": {
+      "question": "Dans quel ordre construire les parties ?",
+      "etat": "tranche",
+      "parent": "matiere",
+      "branches": [
+        {"id": "ordre_mira", "nom": "Tête nue, corps, cheveux, tenue, accessoires", "statut": "choisie", "suite": "tete", "sources": ["decisions"], "note": "Tête nue avant les cheveux (DECISIONS.md). saruda_ken fait pareil : tête chauve d'abord, face puis profil."}
+      ]
+    },
+    "tete": {
+      "question": "Comment construire la tête nue ?",
+      "etat": "tranche",
+      "parent": "parties",
+      "branches": [
+        {"id": "anneaux", "nom": "Anneaux mesurés sur les vues, oreille et œil à part", "statut": "choisie", "suite": "corps", "operateurs": ["anneaux", "releve_masques", "recalage_similitude"], "controles": ["trois_quarts", "regard_applique"], "essais": ["tete-V17", "tete-V18", "tete-V19", "tete-V20", "tete-V21"], "sources": ["topologie-boucles", "sorin", "manaimovie"]},
+        {"id": "face_puis_profil", "nom": "Face seule d'abord, profil ensuite, références demandées par l'agent", "statut": "candidate", "operateurs": ["anneaux", "integration_normales"], "sources": ["saruda-ken"], "note": "Méthode saruda_ken. Proche de la nôtre ; ce qui manque chez nous : cartes de normales et demande de vues."},
+        {"id": "genere_puis_retopo", "nom": "Générer une tête par IA puis refaire le maillage", "statut": "candidate", "operateurs": ["triposg", "retopologie"], "sources": ["triposg", "tripo"], "note": "Tête générée trop molle dans les fichiers Tripo (mesures). À réessayer seulement comme référence de volume."}
+      ]
+    },
+    "corps": {
+      "question": "Comment construire le corps ?",
+      "etat": "tranche",
+      "parent": "tete",
+      "branches": [
+        {"id": "anneaux_corps", "nom": "Anneaux depuis les planches du corps", "statut": "choisie", "suite": "cheveux", "operateurs": ["anneaux"], "essais": ["corps-V13", "corps-V15", "corps-V16"], "controles": ["trois_quarts"], "note": "Profil à refaire (DECISIONS.md, à trancher)."},
+        {"id": "base_adaptee", "nom": "Partir d'un corps de base libre et l'ajuster", "statut": "a_essayer", "operateurs": ["recalage_similitude"], "sources": ["asuka-body", "character-3d"], "note": "asuka-create : corps procédural CC0 en quadrilatères, 16 réglages, sans tête ni squelette. character-3d choisit aussi une base avant de sculpter."},
+        {"id": "retopo_tripo", "nom": "Refaire le maillage du corps Tripo", "statut": "candidate", "operateurs": ["retopologie"], "sources": ["tripo"], "note": "Le corps Tripo est jugé très bien fait par Louis."}
+      ]
+    },
+    "cheveux": {
+      "question": "Comment construire les cheveux ?",
+      "etat": "ouvert",
+      "parent": "corps",
+      "attend": "Discussion Louis et Astra sur la nature de Mira. Rien n'est tranché. Départage prévu : test de la mèche B soulevée et test de décomposition.",
+      "branches": [
+        {"id": "coque", "nom": "Coque mesurée sur les quatre vues", "statut": "echouee", "operateurs": ["releve_masques", "recalage_similitude"], "controles": ["silhouette_visible"], "essais": ["cheveux-casque", "cheveux-champignon", "cheveux-coque-1", "cheveux-coque-2"], "raison": "Colle aux silhouettes (0 défaut) mais ne contient aucune mèche : impossible à animer ou à soulever. Construite par réflexe sur la méthode de la tête, sans étudier les références. Le relevé, le recalage et le contrôle sont gardés comme instruments."},
+        {"id": "sous_couche_et_rubans", "nom": "Sous-couche plaquée faite de mèches, puis rubans extérieurs", "statut": "candidate", "operateurs": ["rubans_bezier"], "controles": ["decomposition", "meche_soulevee", "silhouette_visible"], "sources": ["sorin"], "note": "Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus. Réconcilie l'idée d'Astra (coque courte) et celle de Louis (groupes de mèches)."},
+        {"id": "guides_et_sections", "nom": "Courbes guides avec largeur, épaisseur et torsion par point", "statut": "candidate", "operateurs": ["rubans_bezier"], "controles": ["decomposition", "meche_soulevee", "bords_partages"], "sources": ["manaimovie", "character-3d", "astra-frange"], "note": "Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange."},
+        {"id": "implicite", "nom": "Métaballes ou SDF pour une chevelure liquide", "statut": "candidate", "operateurs": ["metaballes", "extraction_surface"], "controles": ["meche_soulevee"], "sources": ["astra-matiere", "astra-goutte"], "note": "Dépend de la nature de Mira. Peut se combiner avec les guides (les métaballes suivent les courbes)."},
+        {"id": "genere", "nom": "Générer puis refaire le maillage", "statut": "candidate", "operateurs": ["triposg", "retopologie"], "sources": ["triposg"], "note": "Les générateurs sortent une surface fermée sans mèches séparées : même défaut que la coque. Utile pour le volume d'ensemble seulement."}
+      ]
+    },
+    "retopologie": {
+      "question": "Comment refaire un maillage propre à partir d'une sculpture ou d'un modèle généré ?",
+      "etat": "ouvert",
+      "parent": "entree",
+      "branches": [
+        {"id": "anneaux_projetes", "nom": "Poser nos anneaux et les projeter sur la sculpture", "statut": "a_essayer", "operateurs": ["anneaux", "projection_surface"], "note": "Réutilise ce qui marche pour la tête. Les anneaux suivent les articulations (Sorin, topologie en boucles)."},
+        {"id": "outil_auto", "nom": "Un outil de retopologie automatique en quadrilatères", "statut": "a_essayer", "operateurs": ["retopologie"], "note": "Outils libres à étudier, licences à vérifier avant tout usage."}
+      ]
+    }
+  },
+  "operateurs": {
+    "releve_masques": {"nature": "classique", "fait": "Sépare peau, cheveux, fond par couleur sur chaque dessin.", "fichier": "modele/scripts/cheveux_releve.py", "etat": "existe"},
+    "recalage_similitude": {"nature": "classique", "fait": "Aligne deux images ou un modèle et un dessin par moindres carrés sur des repères.", "fichier": "modele/scripts/cheveux_releve.py", "etat": "existe"},
+    "anneaux": {"nature": "classique", "fait": "Construit une forme par anneaux de sections mesurées, reliés en quadrilatères.", "fichier": "modele/scripts/tete.py", "etat": "existe"},
+    "rubans_bezier": {"nature": "classique", "fait": "Une mèche = une courbe de Bézier ; par point : largeur, épaisseur, torsion ; section bombée 4u(1-u).", "sources": ["character-3d", "manaimovie"], "etat": "a_ecrire"},
+    "integration_normales": {"nature": "classique", "fait": "Retrouve une profondeur à partir d'une carte de normales (intégration de gradient, par exemple Frankot-Chellappa par transformée de Fourier).", "sources": ["saruda-ken"], "etat": "a_ecrire"},
+    "metaballes": {"nature": "classique", "fait": "Champ F(p) = somme des contributions de boules ; la surface est F = seuil.", "sources": ["astra-matiere", "astra-goutte"], "etat": "essai Astra"},
+    "sdf_union_douce": {"nature": "classique", "fait": "Distance signée à chaque forme ; union douce pour les fusions liquides.", "sources": ["astra-matiere"], "etat": "a_ecrire"},
+    "extraction_surface": {"nature": "classique", "fait": "Transforme un champ (SDF, métaballes) en maillage : marching cubes, grille grossière puis affinée seulement près de la surface.", "fichier": "atelier/operateurs/extraction.py", "sources": ["triposg"], "etat": "existe"},
+    "simplification": {"nature": "classique", "fait": "Réduit le nombre de faces en fusionnant des arêtes au moindre coût (quadriques de Garland et Heckbert).", "sources": ["triposg"], "etat": "a_ecrire"},
+    "projection_surface": {"nature": "classique", "fait": "Projette des sommets sur la surface la plus proche.", "etat": "a_ecrire"},
+    "rappel_forme": {"nature": "classique", "fait": "Ressort amorti F = k(x_cible - x) - c v vers la forme désirée ; volume conservé.", "sources": ["astra-matiere"], "etat": "a_ecrire"},
+    "retopologie": {"nature": "classique", "fait": "Refait un maillage en quadrilatères qui suit les formes.", "etat": "a_etudier"},
+    "generer_vues": {"nature": "ia", "fait": "Produit des dessins de référence à partir d'un texte ou d'une vue.", "sources": ["saruda-ken"], "etat": "hors outil, à valider par l'artiste"},
+    "triposg": {"nature": "ia", "fait": "Image vers forme 3D (SDF puis marching cubes).", "licence": "MIT (code et poids) ; enlever le détourage RMBG-1.4 (non commercial) et le décodeur FlashVDM (licence Hunyuan, exclut l'UE).", "materiel": "Carte graphique 8 Go ; Nvidia annoncé, AMD via ROCm à tester.", "sources": ["triposg"], "etat": "a_tester"},
+    "hunyuan3d": {"nature": "ia", "fait": "Image vers forme 3D et texture.", "licence": "Interdit en France : le territoire de la licence exclut l'UE, le Royaume-Uni et la Corée du Sud.", "etat": "interdit"}
+  },
+  "controles": {
+    "verrouillage": {"fait": "Les contrôles, leurs seuils et les zones excusées vivent dans des fichiers que l'agent ne modifie pas. Toute exception passe par atelier/ARBITRAGES.md, rempli par Louis.", "etat": "a_faire"},
+    "silhouette_visible": {"fait": "Compare ce qui se voit du modèle aux dessins, vue par vue : en trop, non couvert.", "fichier": "modele/scripts/cheveux_controle.py", "etat": "existe, à réparer : tri par profondeur moyenne au lieu d'un tampon par pixel"},
+    "tampon_profondeur": {"fait": "Visibilité exacte pixel par pixel (rayon par pixel ou tampon de profondeur).", "sources": ["astra-frange", "character-3d"], "etat": "a_faire"},
+    "regard_applique": {"fait": "Applique poids(angle) du regard avant tout rendu de contrôle.", "sources": ["astra-frange"], "etat": "a_faire"},
+    "trois_quarts": {"fait": "Toujours juger au trois quarts, pas seulement face et profil.", "etat": "regle"},
+    "decomposition": {"fait": "Cacher une couche : ce qui doit être dessous doit encore être là, ce qui doit disparaître doit disparaître.", "sources": ["conxel", "character-3d"], "etat": "a_faire"},
+    "meche_soulevee": {"fait": "Soulever la mèche B : on ne doit voir ni trou, ni intérieur vide, ni crâne nu inattendu.", "sources": ["astra-frange"], "etat": "a_faire"},
+    "bords_partages": {"fait": "Chaque paire de bords voisins est classée contact, recouvrement ou fente, et vérifiée en 3D.", "sources": ["character-3d"], "etat": "a_faire"},
+    "vues_sans_dessin": {"fait": "Rendre les angles sans dessin et chercher racines décollées, pénétrations, intérieurs visibles.", "fichier": "modele/scripts/cheveux_lance.py", "etat": "existe"},
+    "modeles_fautifs": {"fait": "Collection de modèles volontairement fautifs : chaque contrôle doit trouver son défaut, et rien sur le témoin sain.", "sources": ["astra-frange"], "etat": "a_faire"}
+  },
+  "references": {
+    "mira-dessins": "sources/dessins/",
+    "decisions": "DECISIONS.md",
+    "tripo": "sources/tripo/",
+    "astra-relief": "sources/astra/4-relief/",
+    "astra-frange": "sources/astra/5-frange/",
+    "astra-architecture": "sources/astra/5-frange/reponse-frange-coque-architecture.md",
+    "astra-matiere": "sources/astra/6-matiere/",
+    "astra-goutte": "sources/astra/6-matiere/Mira-goutte.blend",
+    "saruda-ken": "sources/references-externes/saruda-ken-visage/",
+    "sorin": "sources/references-externes/sorin/",
+    "character-3d": "sources/references-externes/character-3d/LIENS.md",
+    "conxel": "sources/references-externes/conxel/LIENS.md",
+    "topologie-boucles": "sources/references-externes/topologie-boucles/",
+    "manaimovie": "sources/lourds/LISEZ-MOI.md",
+    "asuka-body": "sources/references-externes/A-TRIER.md",
+    "triposg": "atelier/ETUDE-IA.md"
+  }
+}

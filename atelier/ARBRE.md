@@ -1,0 +1,207 @@
+# Arbre de décision de l'atelier
+
+Fichier fabriqué par `python3 outils/arbre.py` à partir de `atelier/arbre.json`. Ne pas le modifier à la main.
+
+Légende : ✔ choisie · ? candidate · … à essayer · ✘ échouée · ⛔ interdite
+
+## Règles
+
+- **generale retour** : Une branche est déclarée échouée quand le même contrôle échoue après trois corrections de nature différente, ou quand Louis la refuse. On remonte alors au noeud parent, on note la raison dans essais.jsonl et on prend la branche candidate suivante. Si toutes les branches d'un noeud ont échoué, on remonte d'un noeud de plus.
+- **qui tranche** : Louis tranche les noeuds ouverts et les arbitrages artistiques. Un agent propose, mesure et corrige ; il ne modifie ni les contrôles ni leurs seuils (voir controles.verrouillage).
+- **silhouette ne suffit pas** : Une forme qui colle aux dessins peut être construite de travers (leçon de la coque et de Conxel). Chaque branche doit passer un contrôle de structure, pas seulement de silhouette.
+- **references generees** : Une vue générée par IA est une supposition. Elle aide à deviner un volume, elle ne fait jamais foi contre le dessin choisi. Une seule vue générée à la fois, la face d'abord.
+
+## Vue d'ensemble
+
+```
+objet
+  ✔ personnage -> entree
+  … decor
+    entree
+      ✔ dessins -> vues
+      ? sculpture -> retopologie
+      ✔ dessins_et_genere -> vues
+      … texte -> vues
+        vues
+          ✔ vues_dessinees -> matiere
+          ? demander_vue -> matiere
+          … cartes_normales -> matiere
+          ✘ vues_generees
+            matiere  [OUVERT]
+              ✔ maillage -> parties
+              ? maillage_et_implicite -> parties
+              ? implicite_et_particules -> parties
+                parties
+                  ✔ ordre_mira -> tete
+                    tete
+                      ✔ anneaux -> corps
+                      ? face_puis_profil
+                      ? genere_puis_retopo
+                        corps
+                          ✔ anneaux_corps -> cheveux
+                          … base_adaptee
+                          ? retopo_tripo
+                            cheveux  [OUVERT]
+                              ✘ coque
+                              ? sous_couche_et_rubans
+                              ? guides_et_sections
+                              ? implicite
+                              ? genere
+        retopologie  [OUVERT]
+          … anneaux_projetes
+          … outil_auto
+```
+
+## Noeuds
+
+### objet : Que modélise-t-on ? (tranché)
+
+- ✔ **Un personnage**
+- … **Un bâtiment, une ville, un objet**
+  - Note : Voulu par Louis pour plus tard. Branche à ouvrir quand Mira sera finie.
+
+### entree : Que fournit l'artiste ? (tranché)
+
+Vient de : `objet`
+
+- ✔ **Des dessins 2D (une ou plusieurs vues)**
+  - Note : Cas de Mira.
+- ? **Une sculpture 3D (ZBrush, Blender…)**
+  - Note : Le cas « rotoscopie » de Louis : l'artiste sculpte, l'outil refait un maillage propre.
+- ✔ **Des dessins et un modèle généré (Tripo)**
+  - Note : Le modèle généré sert de référence de volume, jamais de pièce de Mira (DECISIONS.md).
+- … **Une description écrite seulement** — opérateurs : generer_vues
+  - Note : Il faut d'abord produire des dessins, que l'artiste valide.
+
+### vues : Les vues suffisent-elles pour connaître le volume ? (tranché)
+
+Vient de : `entree`
+
+- ✔ **Face, profil, dos et trois quarts dessinés** — opérateurs : releve_masques, recalage_similitude — contrôles : trois_quarts
+- ? **L'agent demande la vue qui lui manque**
+  - Note : saruda_ken : Claude a demandé une vue 30° vers le bas et la bouche ouverte de face et de profil. Une demande précise vaut mieux que dix vues générées.
+- … **Carte de normales et de profondeur de la face** — opérateurs : integration_normales
+  - Note : Donne le relief sans profil. Générées par IA chez saruda_ken : à traiter comme une supposition.
+- ✘ **Toutes les vues générées d'un coup**
+  - Pourquoi échouée : Les vues générées se contredisent entre elles (oreilles, mèches qui changent de couche). saruda_ken et character-3d le constatent aussi.
+
+### matiere : De quoi est faite la forme (sa représentation) ? (**OUVERT**)
+
+Vient de : `vues`
+
+> Attend : Réponse de Louis à Astra sur la nature de Mira (humaine qui se liquéfie, liquide devenu humain, humanoïde en matière de slime, noyau ou non).
+
+- ✔ **Un maillage seul**
+  - Note : Ce qui existe aujourd'hui (V21). Reste valable pour le rendu dans tous les cas.
+- ? **Un maillage, plus des volumes implicites (SDF, métaballes) pour les effets liquides** — opérateurs : sdf_union_douce, metaballes, extraction_surface
+- ? **Des volumes et des particules qui reviennent vers une forme désirée** — opérateurs : metaballes, rappel_forme
+  - Note : Plus coûteux. Dépend directement de la réponse de Louis.
+
+### parties : Dans quel ordre construire les parties ? (tranché)
+
+Vient de : `matiere`
+
+- ✔ **Tête nue, corps, cheveux, tenue, accessoires**
+  - Note : Tête nue avant les cheveux (DECISIONS.md). saruda_ken fait pareil : tête chauve d'abord, face puis profil.
+
+### tete : Comment construire la tête nue ? (tranché)
+
+Vient de : `parties`
+
+- ✔ **Anneaux mesurés sur les vues, oreille et œil à part** — opérateurs : anneaux, releve_masques, recalage_similitude — contrôles : trois_quarts, regard_applique
+  - Essais : tete-V17 (echec), tete-V18 (garde), tete-V19 (partiel), tete-V20 (partiel), tete-V21 (garde)
+- ? **Face seule d'abord, profil ensuite, références demandées par l'agent** — opérateurs : anneaux, integration_normales
+  - Note : Méthode saruda_ken. Proche de la nôtre ; ce qui manque chez nous : cartes de normales et demande de vues.
+- ? **Générer une tête par IA puis refaire le maillage** — opérateurs : triposg, retopologie
+  - Note : Tête générée trop molle dans les fichiers Tripo (mesures). À réessayer seulement comme référence de volume.
+
+### corps : Comment construire le corps ? (tranché)
+
+Vient de : `tete`
+
+- ✔ **Anneaux depuis les planches du corps** — opérateurs : anneaux — contrôles : trois_quarts
+  - Note : Profil à refaire (DECISIONS.md, à trancher).
+  - Essais : corps-V13 (partiel), corps-V15 (partiel), corps-V16 (garde)
+- … **Partir d'un corps de base libre et l'ajuster** — opérateurs : recalage_similitude
+  - Note : asuka-create : corps procédural CC0 en quadrilatères, 16 réglages, sans tête ni squelette. character-3d choisit aussi une base avant de sculpter.
+- ? **Refaire le maillage du corps Tripo** — opérateurs : retopologie
+  - Note : Le corps Tripo est jugé très bien fait par Louis.
+
+### cheveux : Comment construire les cheveux ? (**OUVERT**)
+
+Vient de : `corps`
+
+> Attend : Discussion Louis et Astra sur la nature de Mira. Rien n'est tranché. Départage prévu : test de la mèche B soulevée et test de décomposition.
+
+- ✘ **Coque mesurée sur les quatre vues** — opérateurs : releve_masques, recalage_similitude — contrôles : silhouette_visible
+  - Pourquoi échouée : Colle aux silhouettes (0 défaut) mais ne contient aucune mèche : impossible à animer ou à soulever. Construite par réflexe sur la méthode de la tête, sans étudier les références. Le relevé, le recalage et le contrôle sont gardés comme instruments.
+  - Essais : cheveux-casque (echec), cheveux-champignon (echec), cheveux-coque-1 (partiel), cheveux-coque-2 (echec)
+- ? **Sous-couche plaquée faite de mèches, puis rubans extérieurs** — opérateurs : rubans_bezier — contrôles : decomposition, meche_soulevee, silhouette_visible
+  - Note : Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus. Réconcilie l'idée d'Astra (coque courte) et celle de Louis (groupes de mèches).
+- ? **Courbes guides avec largeur, épaisseur et torsion par point** — opérateurs : rubans_bezier — contrôles : decomposition, meche_soulevee, bords_partages
+  - Note : Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange.
+- ? **Métaballes ou SDF pour une chevelure liquide** — opérateurs : metaballes, extraction_surface — contrôles : meche_soulevee
+  - Note : Dépend de la nature de Mira. Peut se combiner avec les guides (les métaballes suivent les courbes).
+- ? **Générer puis refaire le maillage** — opérateurs : triposg, retopologie
+  - Note : Les générateurs sortent une surface fermée sans mèches séparées : même défaut que la coque. Utile pour le volume d'ensemble seulement.
+
+### retopologie : Comment refaire un maillage propre à partir d'une sculpture ou d'un modèle généré ? (**OUVERT**)
+
+Vient de : `entree`
+
+- … **Poser nos anneaux et les projeter sur la sculpture** — opérateurs : anneaux, projection_surface
+  - Note : Réutilise ce qui marche pour la tête. Les anneaux suivent les articulations (Sorin, topologie en boucles).
+- … **Un outil de retopologie automatique en quadrilatères** — opérateurs : retopologie
+  - Note : Outils libres à étudier, licences à vérifier avant tout usage.
+
+## Opérateurs
+
+| Nom | Ce qu'il fait | État |
+|---|---|---|
+| releve_masques | Sépare peau, cheveux, fond par couleur sur chaque dessin. | existe |
+| recalage_similitude | Aligne deux images ou un modèle et un dessin par moindres carrés sur des repères. | existe |
+| anneaux | Construit une forme par anneaux de sections mesurées, reliés en quadrilatères. | existe |
+| rubans_bezier | Une mèche = une courbe de Bézier ; par point : largeur, épaisseur, torsion ; section bombée 4u(1-u). | a_ecrire |
+| integration_normales | Retrouve une profondeur à partir d'une carte de normales (intégration de gradient, par exemple Frankot-Chellappa par transformée de Fourier). | a_ecrire |
+| metaballes | Champ F(p) = somme des contributions de boules ; la surface est F = seuil. | essai Astra |
+| sdf_union_douce | Distance signée à chaque forme ; union douce pour les fusions liquides. | a_ecrire |
+| extraction_surface | Transforme un champ (SDF, métaballes) en maillage : marching cubes, grille grossière puis affinée seulement près de la surface. | existe |
+| simplification | Réduit le nombre de faces en fusionnant des arêtes au moindre coût (quadriques de Garland et Heckbert). | a_ecrire |
+| projection_surface | Projette des sommets sur la surface la plus proche. | a_ecrire |
+| rappel_forme | Ressort amorti F = k(x_cible - x) - c v vers la forme désirée ; volume conservé. | a_ecrire |
+| retopologie | Refait un maillage en quadrilatères qui suit les formes. | a_etudier |
+| generer_vues | Produit des dessins de référence à partir d'un texte ou d'une vue. | hors outil, à valider par l'artiste |
+| triposg | Image vers forme 3D (SDF puis marching cubes). MIT (code et poids) ; enlever le détourage RMBG-1.4 (non commercial) et le décodeur FlashVDM (licence Hunyuan, exclut l'UE). | a_tester |
+| hunyuan3d | Image vers forme 3D et texture. Interdit en France : le territoire de la licence exclut l'UE, le Royaume-Uni et la Corée du Sud. | interdit |
+
+## Contrôles
+
+| Nom | Ce qu'il fait | État |
+|---|---|---|
+| verrouillage | Les contrôles, leurs seuils et les zones excusées vivent dans des fichiers que l'agent ne modifie pas. Toute exception passe par atelier/ARBITRAGES.md, rempli par Louis. | a_faire |
+| silhouette_visible | Compare ce qui se voit du modèle aux dessins, vue par vue : en trop, non couvert. | existe, à réparer : tri par profondeur moyenne au lieu d'un tampon par pixel |
+| tampon_profondeur | Visibilité exacte pixel par pixel (rayon par pixel ou tampon de profondeur). | a_faire |
+| regard_applique | Applique poids(angle) du regard avant tout rendu de contrôle. | a_faire |
+| trois_quarts | Toujours juger au trois quarts, pas seulement face et profil. | regle |
+| decomposition | Cacher une couche : ce qui doit être dessous doit encore être là, ce qui doit disparaître doit disparaître. | a_faire |
+| meche_soulevee | Soulever la mèche B : on ne doit voir ni trou, ni intérieur vide, ni crâne nu inattendu. | a_faire |
+| bords_partages | Chaque paire de bords voisins est classée contact, recouvrement ou fente, et vérifiée en 3D. | a_faire |
+| vues_sans_dessin | Rendre les angles sans dessin et chercher racines décollées, pénétrations, intérieurs visibles. | existe |
+| modeles_fautifs | Collection de modèles volontairement fautifs : chaque contrôle doit trouver son défaut, et rien sur le témoin sain. | a_faire |
+
+## Journal des essais
+
+| Essai | Branche | Résultat | Avis de Louis | Leçon |
+|---|---|---|---|---|
+| corps-V13 | corps/anneaux_corps | partiel | yeux trop ronds, tête triangulaire, mains à revoir | Partir des proportions du dessin, pas d'un modèle existant. |
+| corps-V15 | corps/anneaux_corps | partiel | face sympa, profil à refaire | La face tracée au pixel ne garantit pas le profil. |
+| corps-V16 | corps/anneaux_corps | garde | corps gardé | Coudes, genoux, pli fessier : anneaux resserrés aux articulations. |
+| tete-V17 | tete/anneaux | echec | pas terrible | Déclarée réussie sur des chiffres : toujours regarder le trois quarts. |
+| tete-V18 | tete/anneaux | garde | volume validé | Anneaux inclinés qui suivent le visage. |
+| tete-V19 | tete/anneaux | partiel | nettement mieux, cou tordu | Oreille et œil construits à part, puis fondus. |
+| tete-V20 | tete/anneaux | partiel | œil pas ça, tête à affiner | Mesurer sans le contour noir ; tout l'œil change avec l'angle (étude d'Astra). |
+| tete-V21 | tete/anneaux | garde | le jour et la nuit | Regard piloté par l'angle de vue (poids.py). |
+| cheveux-casque | cheveux/coque | echec | casque | Démarré sans mesure ni savoir-faire écrit. |
+| cheveux-champignon | cheveux/coque | echec | champignon | Valeurs inventées au lieu de mesurées. |
+| cheveux-coque-1 | cheveux/coque | partiel | dos trop large, arrière en mur, encoche d'oreille, bord droit au-dessus de la barrette | Fiche P29 de Mira-reference. |
+| cheveux-coque-2 | cheveux/coque | echec | la coque est une connerie, travailler par groupes de mèches | 0 défaut de silhouette, structure fausse : la silhouette ne prouve pas la construction. Étudier les références avant de choisir une méthode. |
