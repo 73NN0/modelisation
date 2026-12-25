@@ -30,6 +30,7 @@ modele/scripts/planche21.py	Fabrique la planche de contrôle
 modele/scripts/cheveux_lance.py	Cheveux : refait relevé, coque, contrôle et planche en une commande
 modele/scripts/cheveux_releve.py	Cheveux : relevé sur la planche (masques, queue, yeux, recalage)
 modele/scripts/cheveux_coque.py	Cheveux : construction de la coque, bord bas par angle
+modele/scripts/cheveux_meches.py	Cheveux, essai de mèches : coque en sous-couche, frange en rubans, mèche B soulevée
 modele/scripts/cheveux_crane.py	Cheveux : coupes du crâne V21, pour ne jamais rentrer dans la tête
 modele/scripts/cheveux_controle.py	Cheveux : contrôle de ce qui se voit, rouge, bleu, jaune
 modele/scripts/cheveux_rendu.py	Cheveux : rendu gris avec Blender, dont deux vues sans dessin
@@ -56,6 +57,7 @@ atelier/REFERENCES-DIFF.md	Chaque référence comparée à la méthode, comme un
 atelier/ETUDE-IA.md	Étude du code de TripoSG, entraînement d'une IA, ROCm, plan du cours
 atelier/ARBITRAGES.md	Exceptions aux contrôles : seul Louis y écrit
 atelier/operateurs/extraction.py	Opérateur : d'un champ (métaballes, SDF) à un maillage, grossier puis fin
+atelier/operateurs/rubans.py	Opérateur : une mèche en ruban (guide, largeur, épaisseur, bombé)
 outils/atelier/atelier.html	Premier prototype de dessin : points sur un dessin, volume en anneaux. Double-clic
 outils/mesurer_glb.py	Mesure un modèle : triangles, pièces, défauts
 outils/indexer.py	Fabrique cet index
@@ -82,6 +84,7 @@ planches/V20-controle.png	V20 : tête branchée au corps
 flake.nix	Environnement de travail Nix : Python, numpy, scipy, opencv, pandoc, chromium
 flake.lock	Versions exactes des paquets du flake
 planches/cheveux-coque-etape1.png	Cheveux, étape 1 : dessin, rendu gris, contrôle de la coque
+planches/cheveux-meches-essai1.png	Cheveux, essai de mèches : contrôle, repos, mèche B soulevée, vues sans dessin
 planches/V21-regard.png	V21 : le regard sous tous les angles
 sources/dessins/planche-tete.png	RÉFÉRENCE de la tête : quatre vues, avec et sans cheveux
 sources/dessins/planche-armure.png	RÉFÉRENCE de la tenue et de la pose

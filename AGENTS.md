@@ -85,6 +85,7 @@ Ces règles viennent d'erreurs réelles (guide 4.7 et 15). Ne pas les discuter.
 
 ## Cheveux
 - **Méthode non tranchée** : voir État. Branches candidates et sources : `atelier/ARBRE.md`, noeud `cheveux`.
+- **Essai en cours (25 décembre)** : `python3 cheveux_meches.py` (coque en sous-couche, frange en 7 rubans relevés de face, mèche B soulevée) → `cheveux-meches.png`. La profondeur de la frange est réglée par une seule valeur sur le trois quarts (`AVANCE`) ; le profil la met 50 px plus en avant : contradiction à faire arbitrer par Louis.
 - Le dessin gagne : rangée du haut de `planche-tete.png`.
 - **Instruments gardés** dans `modele/scripts`, depuis ce dossier : `python3 cheveux_lance.py` refait le relevé, la coque, le contrôle et la planche. Lire l'en-tête de chaque `cheveux_*.py` avant de modifier.
 - Relevé (`cheveux_releve.py`) : couleurs, polygones de la queue, ellipses des yeux, repères de recalage. Corriger une donnée là, jamais dans la construction.

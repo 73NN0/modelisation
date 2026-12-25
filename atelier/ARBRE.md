@@ -138,6 +138,7 @@ Vient de : `corps`
   - Essais : cheveux-casque (echec), cheveux-champignon (echec), cheveux-coque-1 (partiel), cheveux-coque-2 (echec)
 - ? **Sous-couche plaquée faite de mèches, puis rubans extérieurs** — opérateurs : rubans_bezier — contrôles : decomposition, meche_soulevee, silhouette_visible
   - Note : Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus. Réconcilie l'idée d'Astra (coque courte) et celle de Louis (groupes de mèches).
+  - Essais : cheveux-meches-1 (partiel)
 - ? **Courbes guides avec largeur, épaisseur et torsion par point** — opérateurs : rubans_bezier — contrôles : decomposition, meche_soulevee, bords_partages
   - Note : Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange.
 - ? **Métaballes ou SDF pour une chevelure liquide** — opérateurs : metaballes, extraction_surface — contrôles : meche_soulevee
@@ -161,7 +162,7 @@ Vient de : `entree`
 | releve_masques | Sépare peau, cheveux, fond par couleur sur chaque dessin. | existe |
 | recalage_similitude | Aligne deux images ou un modèle et un dessin par moindres carrés sur des repères. | existe |
 | anneaux | Construit une forme par anneaux de sections mesurées, reliés en quadrilatères. | existe |
-| rubans_bezier | Une mèche = une courbe de Bézier ; par point : largeur, épaisseur, torsion ; section bombée 4u(1-u). | a_ecrire |
+| rubans_bezier | Une mèche = une courbe de Bézier ; par point : largeur, épaisseur, torsion ; section bombée 4u(1-u). | existe (premier essai) |
 | integration_normales | Retrouve une profondeur à partir d'une carte de normales (intégration de gradient, par exemple Frankot-Chellappa par transformée de Fourier). | a_ecrire |
 | metaballes | Champ F(p) = somme des contributions de boules ; la surface est F = seuil. | essai Astra |
 | sdf_union_douce | Distance signée à chaque forme ; union douce pour les fusions liquides. | a_ecrire |
@@ -184,7 +185,7 @@ Vient de : `entree`
 | regard_applique | Applique poids(angle) du regard avant tout rendu de contrôle. | a_faire |
 | trois_quarts | Toujours juger au trois quarts, pas seulement face et profil. | regle |
 | decomposition | Cacher une couche : ce qui doit être dessous doit encore être là, ce qui doit disparaître doit disparaître. | a_faire |
-| meche_soulevee | Soulever la mèche B : on ne doit voir ni trou, ni intérieur vide, ni crâne nu inattendu. | a_faire |
+| meche_soulevee | Soulever la mèche B : on ne doit voir ni trou, ni intérieur vide, ni crâne nu inattendu. | premier essai (cheveux_meches.py, pose B_souleve), jugé à l'œil |
 | bords_partages | Chaque paire de bords voisins est classée contact, recouvrement ou fente, et vérifiée en 3D. | a_faire |
 | vues_sans_dessin | Rendre les angles sans dessin et chercher racines décollées, pénétrations, intérieurs visibles. | existe |
 | modeles_fautifs | Collection de modèles volontairement fautifs : chaque contrôle doit trouver son défaut, et rien sur le témoin sain. | a_faire |
@@ -205,3 +206,4 @@ Vient de : `entree`
 | cheveux-champignon | cheveux/coque | echec | champignon | Valeurs inventées au lieu de mesurées. |
 | cheveux-coque-1 | cheveux/coque | partiel | dos trop large, arrière en mur, encoche d'oreille, bord droit au-dessus de la barrette | Fiche P29 de Mira-reference. |
 | cheveux-coque-2 | cheveux/coque | echec | la coque est une connerie, travailler par groupes de mèches | 0 défaut de silhouette, structure fausse : la silhouette ne prouve pas la construction. Étudier les références avant de choisir une méthode. |
+| cheveux-meches-1 | cheveux/sous_couche_et_rubans | partiel | en attente | Coque gardée comme sous-couche, frange en 7 rubans relevés de face. Mèche B soulevée : rien de troué dessous. Frange couverte : 48 % de face, 25 % de profil, 33 % au trois quarts (contrôle). Le profil met la frange 50 px devant le visage, le trois quarts la veut plaquée : contradiction du dessin, à arbitrer par Louis. |

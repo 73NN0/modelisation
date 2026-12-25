@@ -24,6 +24,11 @@ sc.render.film_transparent = True
 for o in bpy.data.objects:
     if o.type == 'MESH':
         o.color = (.82, .82, .80, 1) if o.name.startswith(('Tete', 'Sour', 'Aile')) else (.30, .42, .40, 1)
+        # essai de mèches (cheveux_meches.py) : la mèche B en rose, comme sur la planche d'Astra, les autres en vert clair
+        if o.name.startswith('Meche_B'):
+            o.color = (.85, .45, .55, 1)
+        elif o.name.startswith('Meche'):
+            o.color = (.40, .70, .62, 1)
         for p in o.data.polygons:
             p.use_smooth = True
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))

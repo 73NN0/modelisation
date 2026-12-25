@@ -1,0 +1,259 @@
+"""Cheveux, ESSAI de la branche « mèches » (arbre de l'atelier, noeud cheveux). Rien n'est tranché.
+
+    python3 cheveux_meches.py          depuis modele/scripts ; planche : cheveux-meches.png
+
+Ce que fait l'essai :
+1. garde la coque comme sous-couche (idée de la vidéo Sorin : une couche plaquée, des mèches dessus) ;
+2. pose la frange en six mèches-rubans, relevées sur le dessin de FACE (x, hauteur, largeur) ;
+3. prend leur profondeur sur le dessin de PROFIL (le bord avant de la frange), sans jamais entrer
+   dans la tête ni dans la coque ;
+4. garde le TROIS QUARTS hors de la construction : il sert de vue de contrôle indépendante ;
+5. soulève la mèche B (la longue, côté droit de Mira) : on regarde ce qu'elle découvre (test d'Astra).
+
+Unités : pixels de la tête (x depuis l'axe, d profondeur, plus petit = plus en avant, Y de face).
+Les relevés sont faits à la loupe sur la rangée du haut de la planche (grille de 10 px).
+"""
+import os
+import subprocess
+import importlib.util
+import sys
+
+import cv2
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../atelier/operateurs'))
+from rubans import ruban, reechantillonner, lisser  # noqa: E402
+from cheveux_coque import construire, maillage, metres  # noqa: E402
+from cheveux_crane import lire_glb, vers_px  # noqa: E402
+from cheveux_releve import recale, similitude, REP, PL, masques, cheveux_seuls  # noqa: E402
+from cheveux_controle import rendu_visible  # noqa: E402
+
+GLB = '../mira.glb'
+
+# ---- relevé de face, rangée du haut : (x, y, demi-largeur), de la racine à la pointe.
+# Côté droit de Mira = à gauche de l'image. Noms des guides d'Astra (sources/astra/5-frange/) : A, B, C.
+MECHES = {
+    'B': [(190, 100, 14), (160, 135, 16), (138, 185, 16), (124, 240, 14), (120, 300, 9), (125, 340, 5), (131, 369, .6)],
+    'F2': [(215, 105, 16), (190, 145, 19), (168, 195, 19), (155, 245, 15), (147, 300, 8), (143, 340, .6)],
+    'F1': [(240, 108, 16), (222, 150, 19), (205, 195, 19), (192, 235, 14), (183, 275, 8), (176, 305, .6)],
+    'A': [(262, 110, 13), (255, 150, 15), (243, 195, 13), (233, 235, 8), (222, 272, .6)],
+    # D : le haut du front côté gauche de Mira, balayé vers la barrette (ajouté après le premier contrôle :
+    # zone bleue au-dessus du sourcil gauche, que ni la coque ni les autres mèches ne couvraient)
+    'D': [(262, 105, 14), (280, 140, 18), (298, 170, 16), (312, 195, 10), (320, 212, .6)],
+    'C': [(318, 150, 9), (321, 190, 10), (322, 230, 9), (316, 265, 6), (300, 293, .6)],
+    'C2': [(338, 150, 9), (342, 200, 10), (343, 250, 9), (338, 290, 6), (332, 315, .6)],
+}
+# côté droit de Mira : la frange part en avant (profil) ; côté gauche (C, C2) : plaqué sur la coque
+EN_AVANT = {'B', 'F2', 'F1', 'A'}  # D, C, C2 : plaqués
+
+# ---- relevé de profil, rangée du haut : bord AVANT de la frange (le plus à gauche du dessin), de haut en bas
+PROFIL_AVANT = [(980, 120), (950, 147), (930, 173), (920, 200), (917, 230), (923, 250), (933, 277), (943, 307), (950, 333)]
+
+# Les trois vues se contredisent pour B (Astra : 54 px au trois quarts). Règle de Louis : un volume cohérent.
+# Une SEULE valeur est réglée sur le trois quarts : la part du bord avant du profil que prend la frange (AVANCE).
+# Elle est calculée pour que la pointe de B tombe où le trois quarts la dessine (528, 358). Tout le reste du
+# trois quarts reste un contrôle.
+POINTE_B_Q = (528, 358)
+JEU = 2.0        # pixels entre une mèche et la surface qu'elle recouvre
+EPAIS = .22      # épaisseur / largeur : 0,34 (guide, 11.3) donnait des tubes ; la frange du dessin est une nappe
+LARGE = 1.45     # les mèches relevées au centre se touchent sur le dessin : leurs bords se recouvrent un peu
+N_ST = 22        # stations par mèche
+
+
+def tri(F):
+    return np.array([t for f in F for t in ([f[0], f[k], f[k + 1]] for k in range(1, len(f) - 1))])
+
+
+def profondeur_avant(V, T):
+    """d de la surface la plus en avant, le long d'un rayon de face, pour des points (x, Y) ;
+    exact : les rayons suivent l'axe d, il suffit d'un test dans le plan (x, Y)"""
+    A, B, Cc = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]
+    lo = np.minimum(np.minimum(A, B), Cc)
+    hi = np.maximum(np.maximum(A, B), Cc)
+
+    def f(x, Y):
+        k = np.where((lo[:, 0] <= x) & (hi[:, 0] >= x) & (lo[:, 2] <= Y) & (hi[:, 2] >= Y))[0]
+        if len(k) == 0:
+            return None
+        a, b, c = A[k][:, [0, 2]], B[k][:, [0, 2]], Cc[k][:, [0, 2]]
+        v0, v1, v2 = b - a, c - a, np.array([x, Y]) - a
+        den = v0[:, 0] * v1[:, 1] - v1[:, 0] * v0[:, 1]
+        ok = np.abs(den) > 1e-12
+        s = np.where(ok, (v2[:, 0] * v1[:, 1] - v1[:, 0] * v2[:, 1]) / np.where(ok, den, 1), -1)
+        t = np.where(ok, (v0[:, 0] * v2[:, 1] - v2[:, 0] * v0[:, 1]) / np.where(ok, den, 1), -1)
+        dedans = ok & (s >= -1e-9) & (t >= -1e-9) & (s + t <= 1 + 1e-9)
+        if not dedans.any():
+            return None
+        d = A[k][:, 1] + s * (B[k][:, 1] - A[k][:, 1]) + t * (Cc[k][:, 1] - A[k][:, 1])
+        return d[dedans].min()
+    return f
+
+
+def construire_meches(Vt, Tt, Vc, Fc, avance=None):
+    s_face = similitude(REP['face'])[0]
+    surf = profondeur_avant(np.vstack([Vt, Vc]), np.vstack([Tt, tri(Fc) + len(Vt)]))
+    pa = np.array([recale('profil', x, y) for x, y in PROFIL_AVANT])     # (d, Y)
+    d_avant = lambda Y: np.interp(Y, pa[:, 1], pa[:, 0])
+    centre_tete = np.array([0, Vt[:, 1].mean(), 0])
+    if avance is None:
+        # pointe de B : x de face, u du trois quarts -> la profondeur qu'il faudrait ; on en tire AVANCE
+        from cheveux_controle import COS, SIN
+        xb, Yb = recale('face', *MECHES['B'][-1][:2])
+        uq, _ = recale('q', *POINTE_B_Q)
+        d_q = (uq - xb * COS) / SIN
+        C, hw, _, _ = construire_meches(Vt, Tt, Vc, Fc, 0.)[1]['B']
+        plaque = C[-1, 1]
+        avance = float(np.clip((d_q - plaque) / (d_avant(Yb) - plaque), 0, 1))
+        print(f'AVANCE réglée sur le trois quarts : {avance:.2f} (1 = bord avant du profil, 0 = plaqué)')
+    out = {}
+    for nom, pts in MECHES.items():
+        P = np.array([(*recale('face', x, y), w * s_face * LARGE) for x, y, w in pts])   # (x, Y, demi-largeur)
+        P = reechantillonner(np.c_[P[:, 0], np.zeros(len(P)), P[:, 1], P[:, 2]], N_ST)
+        x, Y, hw = P[:, 0], P[:, 2], P[:, 3]
+        d = np.empty(N_ST)
+        dern = None
+        for i in range(N_ST):
+            ds = surf(x[i], Y[i])
+            if ds is None:                     # hors de la tête et de la coque : la mèche pend
+                ds = dern if dern is not None else d_avant(Y[i])
+            dern = ds
+            plaque = ds - JEU - EPAIS * hw[i]  # posé sur la surface, côté avant
+            if nom in EN_AVANT:
+                r = np.clip(i / (.35 * N_ST), 0, 1)
+                r = r * r * (3 - 2 * r)        # de la racine (plaquée) au bord avant du profil
+                d[i] = min(plaque + (d_avant(Y[i]) - plaque) * r * avance, plaque)
+            else:
+                d[i] = plaque
+        C = lisser(np.c_[x, d, Y], 1.5)
+        # côté lumière : en s'éloignant de l'axe de la tête, et vers l'avant
+        dehors = C - centre_tete
+        dehors[:, 2] = 0
+        dehors[:, 1] -= 40
+        out[nom] = (C, hw, np.maximum(EPAIS * hw, .5), dehors)
+    return avance, out
+
+
+def soulever(C, angle=40, cote=-1):
+    """pose de test : la mèche tourne autour de sa racine, d'autant plus vers la pointe (raideur de la racine).
+    Axe : la profondeur d. cote=-1 rejette la pointe vers l'extérieur droit de Mira (gauche de l'image)."""
+    C = C.copy()
+    r0 = C[0]
+    n = len(C)
+    for i in range(1, n):
+        a = np.radians(angle) * (i / (n - 1)) ** 1.5 * -cote
+        x, Y = C[i, 0] - r0[0], C[i, 2] - r0[2]
+        C[i, 0] = r0[0] + x * np.cos(a) - Y * np.sin(a)
+        C[i, 2] = r0[2] + x * np.sin(a) + Y * np.cos(a)
+        C[i, 1] -= 6 * (i / (n - 1))           # et un peu vers l'avant, comme une mèche qui se soulève
+    return C
+
+
+def ecrire_obj(chemin, objets):
+    with open(chemin, 'w') as f:
+        f.write('# essai de mèches, mètres, Z vers le haut\n')
+        o = 1
+        for nom, (V, F) in objets.items():
+            f.write(f'o {nom}\n')
+            for v in metres(V):
+                f.write('v %.6f %.6f %.6f\n' % tuple(v))
+            for q in F:
+                f.write('f ' + ' '.join(str(i + o) for i in q) + '\n')
+            o += len(V)
+
+
+DIAG = {}
+
+
+def mesure_frange(objets_lab, vues=('face', 'profil', 'q')):
+    """dans la zone devant le visage : cheveux dessinés couverts par les mèches, et mèches sur la peau ou le fond.
+    Le trois quarts n'a servi à rien dans la construction : c'est le contrôle indépendant."""
+    d = cv2.imread(PL)[:445]
+    res = {}
+    for v in vues:
+        a, b = {'face': (60, 470), 'q': (470, 890), 'profil': (900, 1320)}[v]
+        lab = rendu_visible(v, objets_lab, d.shape[:2])
+        # là où, avec la tête et la coque seules, on verrait la peau : c'est le travail de la frange
+        peau_visible = rendu_visible(v, objets_lab[:2], d.shape[:2]) == 1
+        zone = np.zeros(lab.shape, bool)
+        zone[150:345, a:b] = True
+        devant = zone & peau_visible
+        ref = cheveux_seuls(v, d) > 0
+        m = lab == 3
+        o = d[:, a:b].copy()
+        for masque, coul in ((ref & devant, (255, 160, 0)), (m, (0, 0, 230))):
+            cs, _ = cv2.findContours(masque[:, a:b].astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            cv2.drawContours(o, cs, -1, coul, 2)
+        DIAG[v] = o
+        res[v] = (100 * (ref & m & devant).sum() / max((ref & devant).sum(), 1),
+                  100 * (m & ~ref & zone).sum() / max((m & zone).sum(), 1))
+    return res
+
+
+def main():
+    Vt, Tt = lire_glb(GLB, 'Tete')
+    Vt = vers_px(Vt)
+    Vc, Fc = maillage(construire(GLB))
+    avance, M = construire_meches(Vt, Tt, Vc, Fc)
+    poses = {}
+    for pose in ('repos', 'B_souleve'):
+        objets = {'Cheveux_coque': (Vc, Fc)}
+        for nom, (C, hw, ht, de) in M.items():
+            if pose == 'B_souleve' and nom == 'B':
+                C = soulever(C)
+            objets['Meche_' + nom] = ruban(C, hw, ht, de, dos=.25)
+        ecrire_obj(f'/tmp/meches_{pose}.obj', objets)
+        poses[pose] = objets
+    # mesures, sur la pose de repos
+    O = poses['repos']
+    lab = [(Vt, Tt, 1), (Vc, Fc, 2)] + [(O[k][0], O[k][1], 3) for k in O if k.startswith('Meche')]
+    r = mesure_frange(lab)
+    for v, (cou, trop) in r.items():
+        print(f'{v:7} frange dessinée couverte {cou:3.0f} %   mèches hors du dessin {trop:3.0f} %'
+              + ('   (vue de contrôle, non utilisée pour construire)' if v == 'q' else ''))
+    nb = sum(len(F) for k, (V, F) in O.items() if k.startswith('Meche'))
+    print('mèches :', len([k for k in O if k.startswith('Meche')]), 'rubans,', nb, 'faces')
+    # rendus gris (Blender), une rangée par pose
+    for pose in poses:
+        args = [GLB, f'/tmp/meches_{pose}.obj', f'/tmp/meches_{pose}']
+        if importlib.util.find_spec('bpy') is not None:
+            subprocess.run([sys.executable, 'cheveux_rendu.py'] + args, check=True, capture_output=True)
+        else:
+            subprocess.run(['blender', '-b', '--python', 'cheveux_rendu.py', '--'] + args, check=True, capture_output=True)
+    planche(r)
+
+
+def planche(r):
+    d = cv2.imread(PL)[:445]
+    VU = {'face': (60, 470), 'q': (470, 890), 'profil': (900, 1320)}
+    rangs = [[d[:, a:b] for a, b in VU.values()]]
+    for pose in ('repos', 'B_souleve'):
+        rang = []
+        for v, (a, b) in VU.items():
+            g = cv2.imread(f'/tmp/meches_{pose}_{v}.png', cv2.IMREAD_UNCHANGED)
+            al = g[..., 3:] / 255.
+            g = (g[..., :3] * al + 236 * (1 - al)).astype(np.uint8)
+            w = b - a
+            g = cv2.resize(g, (445, 445))[:, (445 - w) // 2:(445 - w) // 2 + w] if w < 445 else cv2.resize(g, (w, w))[(w - 445) // 2:(w - 445) // 2 + 445]
+            rang.append(g)
+        rangs.append(rang)
+    # vues sans dessin : profil droit au repos et mèche soulevée (côté de B)
+    extra = []
+    for pose in ('repos', 'B_souleve'):
+        g = cv2.imread(f'/tmp/meches_{pose}_profil_d.png', cv2.IMREAD_UNCHANGED)
+        al = g[..., 3:] / 255.
+        extra.append(cv2.resize((g[..., :3] * al + 236 * (1 - al)).astype(np.uint8), (445, 445)))
+    W = sum(b - a for a, b in VU.values())
+    bas = np.full((445, W, 3), 236, np.uint8)
+    bas[:, :445], bas[:, 450:895] = extra
+    lignes = [np.hstack(x) for x in rangs[:1]] + [np.hstack([DIAG[v] for v in VU])] + [np.hstack(x) for x in rangs[1:]] + [bas]
+    texte = ['dessin', 'controle : bleu = cheveux dessines devant la peau (travail de la frange), rouge = meches visibles', 'meches au repos', 'meche B soulevee', 'sans dessin : profil droit, repos puis B soulevee']
+    for l, t in zip(lignes, texte):
+        cv2.putText(l, t.encode('ascii', 'ignore').decode(), (8, 20), 0, .6, (40, 40, 40), 2)
+    cv2.putText(lignes[2], f"face {r['face'][0]:.0f}%  profil {r['profil'][0]:.0f}%  3/4 (controle) {r['q'][0]:.0f}% de la frange couverte",
+                (8, 438), 0, .55, (40, 40, 40), 2)
+    cv2.imwrite('cheveux-meches.png', np.vstack(lignes))
+    print('planche : cheveux-meches.png')
+
+
+if __name__ == '__main__':
+    main()
