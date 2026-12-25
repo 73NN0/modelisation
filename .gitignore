@@ -16,6 +16,9 @@ modele/scripts/*.png
 *.key
 .claude/settings.local.json
 
+# Transferts entre dépôts (bundles d'Opus, Astra...) : jamais dans l'historique
+*.bundle
+
 # Fabriqués par cheveux_lance.py
 modele/scripts/cheveux_coque.obj
 modele/scripts/cheveux-controle.png
