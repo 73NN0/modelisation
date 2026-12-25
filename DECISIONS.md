@@ -1,6 +1,6 @@
 # Décisions
 
-Une ligne par décision. « Louis » a tranché ; « usage » est une règle de travail née d'une erreur ; « à trancher » attend Louis. Date : 21 décembre 2026, sauf mention contraire.
+Une ligne par décision. « Louis » a tranché ; « usage » est une règle de travail née d'une erreur ; « à trancher » attend Louis. Date : 21 décembre 2026, sauf mention contraire. Mise à jour le 25 décembre.
 
 ## Tranché
 | Décision | Par | Pourquoi | Source |
@@ -14,6 +14,11 @@ Une ligne par décision. « Louis » a tranché ; « usage » est une règle de 
 | Tripo devient une référence de travail | Louis | son corps est très bien fait | `sources/astra/2-sculpture/` |
 | Un outil personnel plutôt que dépendre de Tripo | Louis | indépendance, coût | conversation |
 | Tout centraliser dans un dépôt Git, synthèses d'un côté, sources de l'autre | Louis | les fichiers se perdaient entre les IA | conversation |
+| Le but est un jeu vidéo et un outil de modélisation gratuit, aux droits de Louis, ouvert à d'autres ; l'outil sert l'artiste sans le remplacer | Louis | Mira n'est que le premier cas | conversation du 24 décembre, `atelier/LISEZ-MOI.md` |
+| Deux projets : Mira et l'atelier | Louis, sur proposition d'Astra | ne pas mélanger le personnage et l'outil | `sources/astra/5-frange/` |
+| Coque des cheveux refusée : travailler par groupes de mèches | Louis | aucune mèche dans le volume | conversation du 24 décembre |
+| Méthode en arbre de décision avec retour arrière, chaque essai noté | Louis | garder la trace de ce qui marche et de ce qui rate | `atelier/arbre.json` |
+| Hunyuan3D : lecture seulement, pas d'usage | Claude, à confirmer par Louis | la licence exclut l'UE | `atelier/ETUDE-IA.md` |
 | Opus garde la main sur ce que fait Claude Code : consignes écrites par Opus, branche, arrêt, relecture avant fusion | Louis | éviter les dérives | conversation du 24 décembre |
 
 ## Règles d'usage
@@ -33,6 +38,7 @@ Une ligne par décision. « Louis » a tranché ; « usage » est une règle de 
 | Visage plus sculpté, ou garder le trait anime ? | Astra aime les deux directions ; la V21 suit le dessin |
 | Corriger le corps de profil juste après les cheveux ? | recommandé par Claude, preuves dans `syntheses/Mira-reference.md`, fiche P20 |
 | Relief du corps : jusqu'où ? | le dessin montre nombril, côtes et pli du coude, discrets ; la sculpture est plus musclée. Essai réussi sur deux zones, `sources/essais/relief/` |
-| Coque des cheveux (étape 1) : acceptée ? | planche `planches/cheveux-coque-etape1.png` |
+| Nature de Mira (humaine qui se liquéfie, liquide devenu humain, humanoïde en slime, noyau ?) | question d'Astra ; décide les noeuds `matiere` et `cheveux` |
+| Méthode des cheveux | branches candidates dans `atelier/ARBRE.md` ; Louis en discute avec Astra |
 | Atelier natif : Odin, Go ou C ? | Claude recommande Odin, comme le moteur |
-| TripoSG sur la machine de Louis ? | dépend de sa carte graphique (Nvidia, 8 Go au moins) |
+| TripoSG sur la machine de Louis ? | Radeon RX 7800 XT (16 Go) : prise en charge par ROCm ; code de TripoSG compatible sur le papier, à tester sur l'hôte Arch (`atelier/ETUDE-IA.md`) |

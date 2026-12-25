@@ -498,9 +498,19 @@ Une sacoche se **pose contre** ce qui la porte, avec des pattes autour de la cei
 
 ![Coque de Mira, étape 1 : le dessin, le rendu gris, le contrôle (rouge en trop, bleu non couvert, jaune réservé à la frange).](../images/14-cheveux-coque.jpg)
 
-**On mesure avant de placer quoi que ce soit.** Les cheveux se construisent comme la tête : relevé, sections, contrôle. Ce ne sont pas d'abord des mèches. Lire 4.7 avant de commencer.
+**On mesure avant de placer quoi que ce soit** : le relevé de 4.7 reste obligatoire. **Mais la méthode de construction n'est pas tranchée** (25 décembre 2026). La coque, essayée sur Mira, colle aux dessins et ne contient aucune mèche : impossible à animer ou à soulever. Elle est classée échouée dans l'arbre de l'atelier (`atelier/ARBRE.md`, noeud `cheveux`).
 
-### 11.1 Les pièces, dans l'ordre
+**Leçon générale.** Une forme qui colle à toutes les silhouettes peut être construite de travers. Un contrôle de silhouette ne suffit pas : il faut aussi un contrôle de structure (cacher une couche et vérifier ce qui reste dessous, soulever une mèche).
+
+**Branches candidates, à départager par Louis** (détail et sources dans `atelier/REFERENCES-DIFF.md`) :
+- une sous-couche plaquée faite de mèches, puis des rubans par-dessus (vidéo Sorin) ;
+- des courbes guides avec largeur, épaisseur et torsion par point (Manaimovie, `character-3d`, guides A, B, C d'Astra) ;
+- des métaballes ou des SDF, si la matière de Mira l'exige (Astra) ;
+- une forme générée puis refaite, pour le volume d'ensemble seulement.
+
+Les sections 11.1 et 11.2 décrivent la branche coque, gardée comme trace de ce qui a été essayé.
+
+### 11.1 Les pièces, dans l'ordre (branche coque, échouée)
 
 1. **La coque** : une seule surface, du sommet au bord bas des grandes masses. Pas de queue, de frange ni de mèches.
 2. **La frange** : une pièce à part, posée devant la coque. Sur le dessin, c'est elle qui couvre le front et parfois un œil.
@@ -510,7 +520,7 @@ Une sacoche se **pose contre** ce qui la porte, avec des pattes autour de la cei
 
 On montre la coque seule, puis on attend l'accord avant la frange.
 
-### 11.2 La coque
+### 11.2 La coque (branche échouée, instruments gardés)
 
 - **Relevé :** masse des cheveux sur chaque vue, queue retirée, mèches fines effacées (4.7).
 - **Cotes à chaque hauteur :** côtés pris sur la face **et** le dos, avant et arrière pris sur le profil.
@@ -535,6 +545,7 @@ On montre la coque seule, puis on attend l'accord avant la frange.
 | 1 | casque, tentacule, front en escalier | aucune mesure ; tubes à 5 cm du crâne ; calotte découpée dans les triangles de la tête |
 | 2 | champignon, écart de 130 à 190 px | queue non séparée, valeurs inventées « à l'œil » ; contour de contrôle hors de l'image ; bord découpé ligne par ligne |
 | 3 | carré reconnaissable | procédure 4.7 suivie : masques regardés, queue retirée à la main, recalage sur quatre repères, contrôle de ce qui se voit |
+| 4 | 0 défaut de silhouette ; refusée par Louis : « travailler par groupes de mèches » | méthode de la tête appliquée par réflexe, sans étudier les références ; aucune mèche dans le volume |
 
 **Résultat de l'essai 3** [Mesuré] : coque en trop 0 à 2 % de face, de trois quarts et de profil, 6 % de dos. Cheveux dessinés non couverts, hors frange : 8 % de face, 9 % de trois quarts, 19 % de profil (frange avancée devant le front, mèches derrière l'oreille), 5 % de dos.
 

@@ -29,7 +29,7 @@ Mira est une voleuse slime adulte : peau menthe, armure-bikini noir et or, foula
 | Partie | État au 24 décembre |
 |---|---|
 | Tête, oreilles, regard | V21, jugés très réussis par Louis : **ne pas y toucher** |
-| Cheveux | étape 1, la coque : acceptée comme brouillon, corrigée le 24 décembre (P29) ; frange ensuite |
+| Cheveux | coque refusée le 24 décembre (P30) ; méthode non tranchée, branches candidates dans `atelier/ARBRE.md` |
 | Tenue | faite, à réajuster quand le corps changera |
 | Corps | bon de face, **faux de profil** (fiche P20) |
 | Mains | doigts encore groupés |
@@ -70,6 +70,7 @@ Quand elles se contredisent, **le dessin gagne**.
 | 21 décembre, 17 h 30 | Tripo Smart Mesh, 10 000 et 25 000 quads | démontage, coupes, avis d'Astra (P21 à P24) |
 | 22 et 23 décembre | topologie en boucles, mise à jour de la religieuse, skill `character-3d` | pistes (P28) |
 | 24 décembre | même planche de tête, rangée coiffée | coque des cheveux (P27) |
+| 24 et 25 décembre | Sorin, saruda_ken, Conxel, TripoSG, Hunyuan3D, réponses d'Astra | méthode en arbre, coque refusée (P30) |
 
 Conséquence : **tout ce qui concerne la profondeur du corps dans les notes V13 à V16 et dans le guide (chapitre 5) date d'avant les profils.** Les largeurs restent bonnes ; les profondeurs sont à refaire.
 
@@ -635,6 +636,18 @@ Les pourcentages étaient bons (0 à 6 % en trop). Aucun de ces défauts n'y app
 - **Validation de face seulement** (capture d'Anastasia, Codex) : le même piège que la V17.
 
 **Sources.** `sources/references-externes/`.
+
+### P30. La coque refusée : une silhouette juste ne prouve rien
+
+**Objectif.** Les cheveux de Mira, étape 1.
+
+**Erreur.** La coque v2 passait tous les contrôles (0 défaut à corriger) et Louis l'a refusée : « travailler par groupes de mèches ». Le volume ne contenait aucune mèche, donc rien à animer ni à soulever.
+
+**Cause.** La méthode de la tête (relevé, sections, contrôle de silhouette) a été appliquée par réflexe. Les références qui montraient des mèches guidées (Manaimovie, déjà notée ; Sorin ; `character-3d`) n'ont pas été étudiées avant de choisir. Le contrôle ne mesurait que la silhouette.
+
+**Solution.** Méthode en arbre de décision (`atelier/arbre.json`) : chaque partie a des branches, chaque essai est noté, une branche échouée garde sa raison. Nouvelle règle : un contrôle de structure en plus de la silhouette (cacher une couche, soulever une mèche). Le dépôt Conxel en fait son principe central : un rendu identique ne prouve pas que le découpage est juste. Avant chaque nouvelle partie : lire l'arbre et `atelier/REFERENCES-DIFF.md`.
+
+**Sources.** `atelier/`, `sources/references-externes/sorin/`, `conxel/`, `character-3d/`.
 
 ## 5. Pièges de code
 

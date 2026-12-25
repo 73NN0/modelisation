@@ -40,7 +40,7 @@ Dans le dépôt de Mira, `syntheses/Mira-reference.md` raconte chaque erreur dé
 3. **Tête nue** : `python3 scripts/tete.py releve.json tete.obj`, puis `python3 scripts/superposer.py releve.json planche.png controle.jpg`.
 4. **Corps** en anneaux, bassin partagé en deux, trou d'épaule pour le bras.
 5. **Vêtement moulant** : peau découpée par une fonction de bord (`vetement` dans `scripts/formes.py`), jamais une bande séparée.
-6. **Cheveux** après validation du visage, et **après relevé** (guide 4.7 et 11) : coque mesurée, puis frange, mèches, queue. Jamais des mèches posées sans mesure.
+6. **Cheveux** après validation du visage, et **après relevé** (guide 4.7 et 11). La méthode de construction n'est pas tranchée : la coque a échoué, les branches candidates sont dans `atelier/ARBRE.md`. Jamais des mèches posées sans mesure, et jamais une silhouette juste prise pour une construction juste.
 7. **Contrôler** en gris, puis au rendu.
 
 `formes.py` demande le module `bpy` de Blender. Les autres scripts n'ont besoin que de numpy, scipy et opencv.

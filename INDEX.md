@@ -47,6 +47,24 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `*` | Scripts réutilisables pour un autre personnage |
 
+## atelier
+
+| Fichier | Contenu |
+|---|---|
+| `ARBITRAGES.md` | Exceptions aux contrôles : seul Louis y écrit |
+| `ARBRE.md` | L'arbre en version lisible (fabriqué) |
+| `ETUDE-IA.md` | Étude du code de TripoSG, entraînement d'une IA, ROCm, plan du cours |
+| `LISEZ-MOI.md` | L'atelier, second projet : ce qu'il vise, ses fichiers |
+| `REFERENCES-DIFF.md` | Chaque référence comparée à la méthode, comme un diff |
+| `arbre.json` | L'arbre de décision : noeuds, branches, opérateurs, contrôles |
+| `essais.jsonl` | Le journal des essais, un par ligne, jamais effacé |
+
+## atelier/operateurs
+
+| Fichier | Contenu |
+|---|---|
+| `extraction.py` | Opérateur : d'un champ (métaballes, SDF) à un maillage, grossier puis fin |
+
 ## modele
 
 | Fichier | Contenu |
@@ -98,6 +116,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
+| `arbre.py` | Vérifie l'arbre de décision et fabrique atelier/ARBRE.md |
 | `descriptions.tsv` | Les descriptions de cet index |
 | `indexer.py` | Fabrique cet index |
 | `mesurer_glb.py` | Mesure un modèle : triangles, pièces, défauts |
@@ -108,7 +127,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
-| `atelier.html` | L'atelier : points sur un dessin, volume en anneaux. Double-clic |
+| `atelier.html` | Premier prototype de dessin : points sur un dessin, volume en anneaux. Double-clic |
 
 ## planches
 
@@ -169,6 +188,24 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `*` | Astra : planche du relief perdu |
 | `avis.md` | Astra : ce que le 25 000 perd au ventre et au coude, et son idée de projection |
+
+## sources/astra/5-frange
+
+| Fichier | Contenu |
+|---|---|
+| `LISEZ-MOI.md` | Astra : ce que contient le dossier de la frange |
+| `Mira-frange-Opus.md` | Astra : guides A, B, C de la frange, trois contrôles à réparer |
+| `*` | Astra : planche des guides de la frange |
+| `reponse-*` | Astra : réponse complète sur la frange, la coque et l'architecture de l'atelier |
+
+## sources/astra/6-matiere
+
+| Fichier | Contenu |
+|---|---|
+| `LISEZ-MOI.md` | Astra : ce que contient le dossier de la matière |
+| `Mira-goutte.blend` | Astra : essai de mèche en métaballes, animée |
+| `reponse-metaballes-*` | Astra : métaballes et nature de Mira (question à Louis) |
+| `reponse-sdf-*` | Astra : SDF, fluides, bras extensible, états de Mira |
 
 ## sources/dessins
 
@@ -282,12 +319,44 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `LIENS.md` | Dépôt CheshireMew/character-3d, licence MPL-2.0, scripts à lire avant installation |
 
+## sources/references-externes/conxel
+
+| Fichier | Contenu |
+|---|---|
+| `LIENS.md` | Dépôt Conxel : un pixel porte sa pièce et sa couche ; licence et leçon |
+
 ## sources/references-externes/religieuse-maj
 
 | Fichier | Contenu |
 |---|---|
 | `LIENS.md` | Religieuse refaite avec Opus 5.6 et nano banana 3, chiffres de l'auteur non vérifiés |
 | `*` | Vidéo liée à religieuse-maj/LIENS.md |
+
+## sources/references-externes/saruda-ken-visage
+
+| Fichier | Contenu |
+|---|---|
+| `LIENS.md` | Fil de saruda_ken : tête anime avec Claude et des cartes de normales |
+| `*.mp4` | Rendu final de la tête de saruda_ken, 14,5 s |
+
+## sources/references-externes/saruda-ken-visage/fil
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Capture du fil de saruda_ken, traduite |
+
+## sources/references-externes/saruda-ken-visage/images
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Image jointe au fil de saruda_ken (vues, normales, profondeur, maillage) |
+
+## sources/references-externes/sorin
+
+| Fichier | Contenu |
+|---|---|
+| `LIENS.md` | Vidéo « Cube to Sorin » : d'où elle vient |
+| `*.mp4` | Vidéo « Cube to Sorin », 30 s : anneaux, cheveux en deux étages |
 
 ## sources/references-externes/topologie-boucles
 

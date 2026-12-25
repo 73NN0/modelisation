@@ -48,12 +48,21 @@ syntheses/images/*	Images du cas de référence
 .claude/skills/modelisation-personnage-3d/images/*	Images du guide
 .claude/skills/modelisation-personnage-3d/scripts/*	Scripts réutilisables pour un autre personnage
 .claude/skills/modelisation-personnage-3d/exemple/*	Exemple complet : planche, relevé et tête obtenue
-outils/atelier/atelier.html	L'atelier : points sur un dessin, volume en anneaux. Double-clic
+atelier/LISEZ-MOI.md	L'atelier, second projet : ce qu'il vise, ses fichiers
+atelier/arbre.json	L'arbre de décision : noeuds, branches, opérateurs, contrôles
+atelier/essais.jsonl	Le journal des essais, un par ligne, jamais effacé
+atelier/ARBRE.md	L'arbre en version lisible (fabriqué)
+atelier/REFERENCES-DIFF.md	Chaque référence comparée à la méthode, comme un diff
+atelier/ETUDE-IA.md	Étude du code de TripoSG, entraînement d'une IA, ROCm, plan du cours
+atelier/ARBITRAGES.md	Exceptions aux contrôles : seul Louis y écrit
+atelier/operateurs/extraction.py	Opérateur : d'un champ (métaballes, SDF) à un maillage, grossier puis fin
+outils/atelier/atelier.html	Premier prototype de dessin : points sur un dessin, volume en anneaux. Double-clic
 outils/mesurer_glb.py	Mesure un modèle : triangles, pièces, défauts
 outils/indexer.py	Fabrique cet index
 outils/descriptions.tsv	Les descriptions de cet index
 outils/pdf.sh	Refait les deux PDF
 outils/pdf.css	Apparence des PDF
+outils/arbre.py	Vérifie l'arbre de décision et fabrique atelier/ARBRE.md
 planches/V03.jpg	V3, premiers essais d'Astra
 planches/V04-V05.jpg	V4 et V5, études de tête
 planches/V05-V06-coiffure.jpg	V5 et V6, coiffure
@@ -110,6 +119,14 @@ sources/astra/3-smart-mesh/Mira-Smart-Mesh.blend	Astra : les deux Smart Mesh dé
 sources/astra/3-smart-mesh/*	Astra : planches visages, orbites, corps, maillage
 sources/astra/4-relief/avis.md	Astra : ce que le 25 000 perd au ventre et au coude, et son idée de projection
 sources/astra/4-relief/*	Astra : planche du relief perdu
+sources/astra/5-frange/LISEZ-MOI.md	Astra : ce que contient le dossier de la frange
+sources/astra/5-frange/Mira-frange-Opus.md	Astra : guides A, B, C de la frange, trois contrôles à réparer
+sources/astra/5-frange/reponse-*	Astra : réponse complète sur la frange, la coque et l'architecture de l'atelier
+sources/astra/5-frange/*	Astra : planche des guides de la frange
+sources/astra/6-matiere/LISEZ-MOI.md	Astra : ce que contient le dossier de la matière
+sources/astra/6-matiere/reponse-sdf-*	Astra : SDF, fluides, bras extensible, états de Mira
+sources/astra/6-matiere/reponse-metaballes-*	Astra : métaballes et nature de Mira (question à Louis)
+sources/astra/6-matiere/Mira-goutte.blend	Astra : essai de mèche en métaballes, animée
 sources/essais/relief/LISEZ-MOI.md	Essai de projection sur la sculpture : résultat et limites
 sources/essais/relief/essai-relief.png	Essai de projection : la planche
 sources/essais/relief/essai_relief.py	Essai de projection : le script
@@ -123,6 +140,13 @@ sources/references-externes/ref3.webp	Femme-chat de Manaimovie, niveau 2, d'un a
 sources/references-externes/ref4.webp	Religieuse, niveau 1, d'un autre auteur
 sources/references-externes/A-TRIER.md	Liens non triés vus sur X, à évaluer avant usage
 sources/references-externes/A-TRIER/*	Images collées en vrac depuis A-TRIER.md
+sources/references-externes/conxel/LIENS.md	Dépôt Conxel : un pixel porte sa pièce et sa couche ; licence et leçon
+sources/references-externes/saruda-ken-visage/LIENS.md	Fil de saruda_ken : tête anime avec Claude et des cartes de normales
+sources/references-externes/saruda-ken-visage/fil/*	Capture du fil de saruda_ken, traduite
+sources/references-externes/saruda-ken-visage/images/*	Image jointe au fil de saruda_ken (vues, normales, profondeur, maillage)
+sources/references-externes/saruda-ken-visage/*.mp4	Rendu final de la tête de saruda_ken, 14,5 s
+sources/references-externes/sorin/LIENS.md	Vidéo « Cube to Sorin » : d'où elle vient
+sources/references-externes/sorin/*.mp4	Vidéo « Cube to Sorin », 30 s : anneaux, cheveux en deux étages
 sources/references-externes/anastasia-codex/LIENS.md	Modèle 3D de tête fait avec Codex dans Blender, validé de face seulement
 sources/references-externes/anastasia-codex/*	Capture liée à anastasia-codex/LIENS.md
 sources/references-externes/character-3d/LIENS.md	Dépôt CheshireMew/character-3d, licence MPL-2.0, scripts à lire avant installation

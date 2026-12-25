@@ -1,10 +1,11 @@
 # Consignes pour tout agent (Claude, Codex, Astra)
 
-État au 21 décembre 2026. Remplace l'ancienne note « COMMENCER-ICI ». Si une note de `sources/` contredit cette page ou `DECISIONS.md`, **cette page gagne** : les sources sont des photos d'époque.
+État au 25 décembre 2026. Remplace l'ancienne note « COMMENCER-ICI ». Si une note de `sources/` contredit cette page ou `DECISIONS.md`, **cette page gagne** : les sources sont des photos d'époque.
 
 ## État
 - **Version actuelle : V21**, dans `modele/`. Tête, oreilles et regard jugés très réussis par Louis : **ne pas y toucher**.
-- **Cheveux, en cours.** Étape 1, la coque : faite par Opus le 24 décembre (branche `opus/cheveux-mesure`). Elle attend l'accord de Louis. Les deux essais de la branche `claude/cheveux` sont **abandonnés** : n'en reprendre ni le code ni les valeurs.
+- **Cheveux : méthode non tranchée.** La coque (branche `opus/cheveux-mesure`, puis main) a été refusée par Louis le 24 décembre : « travailler par groupes de mèches ». Elle est classée échouée dans `atelier/arbre.json`. Le relevé, le recalage et les contrôles restent valables. **Ne rien construire pour les cheveux** tant que Louis n'a pas tranché avec Astra (noeud `cheveux`, et noeud `matiere` sur la nature de Mira).
+- **Deux projets dans ce dépôt :** Mira, et l'**atelier** (`atelier/`), l'outil qui doit servir à modéliser Mira puis d'autres personnages, des bâtiments, des villes.
 - Ensuite : corps de profil, tenue qui suit, mains, squelette, moteur Odin.
 
 ## Que lire
@@ -17,6 +18,8 @@ Ne pas tout lire. Commencer par cette page. **Avant toute étape, lire dans `syn
 | Regard, moteur | `modele/scripts/LISEZMOI.md` ; `sources/notes/Mira-V21-regard.md` ; guide 8.3 |
 | Tripo | `syntheses/Mira-reference.md` fiches P21 à P24 ; `sources/astra/3-smart-mesh/` et `4-relief/` |
 | Autre personnage | le guide entier |
+| Choisir une méthode, ouvrir une nouvelle partie | `atelier/ARBRE.md`, puis `atelier/REFERENCES-DIFF.md` |
+| Comprendre les IA 3D (TripoSG) | `atelier/ETUDE-IA.md` |
 | Chercher un fichier | `INDEX.md` |
 
 Le guide est `.claude/skills/modelisation-personnage-3d/references/guide.md`. Dans les notes d'époque, `claude/X.md` désigne `sources/notes/X.md`.
@@ -37,10 +40,16 @@ Louis ne doit pas avoir à repérer les défauts à votre place. Tout ce qu'il f
 **La boucle, à chaque modification :**
 1. `python3 cheveux_lance.py` (ou l'équivalent de l'étape) : planche, pourcentages et `cheveux-defauts.txt`.
 2. Lire la section **À CORRIGER** de `cheveux-defauts.txt`. Chaque ligne est une tache d'erreur, avec sa place sur la planche.
-3. Pour chaque défaut : le corriger dans les **données** (relevé, bord, cotes), jamais en déplaçant des sommets à la main. Ou bien, s'il vient d'une vraie contradiction entre deux vues du dessin, le classer dans `CONTRADICTIONS` de `cheveux_controle.py`, avec sa raison, après l'avoir vérifié sur les deux vues.
+3. Pour chaque défaut : le corriger dans les **données** (relevé, bord, cotes), jamais en déplaçant des sommets à la main. S'il vient d'une vraie contradiction entre deux vues du dessin, le **proposer** à Louis avec les deux vues à l'appui. Seul Louis l'écrit dans `atelier/ARBITRAGES.md`. **Un agent ne modifie jamais un contrôle, ses seuils ni ses zones excusées** (la liste `CONTRADICTIONS` de `cheveux_controle.py` sera déplacée hors du code).
 4. Relancer. S'arrêter quand la liste À CORRIGER est vide, ou après trois tours. Au-delà, montrer à Louis ce qui résiste, sans s'acharner.
 5. **Regarder la planche, pas seulement les chiffres.** En particulier la dernière rangée : les vues **sans dessin** (profil droit, trois quarts arrière). Aucun contrôle ne les mesure. Y chercher les murs droits, les angles vifs, les bandes et les plis, et les comparer au modèle Tripo, qui y sert de référence.
 6. Seulement alors, une planche et un compte rendu pour Louis.
+
+**Une silhouette juste ne prouve pas une construction juste** (la coque : 0 défaut, refusée). Chaque partie passe aussi un contrôle de structure : cacher une couche et vérifier ce qui reste dessous, soulever une mèche (contrôles `decomposition` et `meche_soulevee` de l'arbre).
+
+**Chaque essai se note** dans `atelier/essais.jsonl`, réussi ou raté, avec l'avis de Louis et la leçon. Puis `python3 outils/arbre.py`.
+
+**Avant de choisir une méthode** pour une partie nouvelle : lire l'arbre et les références qui la concernent. La coque est née d'une méthode appliquée par réflexe.
 
 **Classer chaque écart** (idée reprise du skill `character-3d`) : écart du modèle, à corriger ; contradiction du dessin, à écrire ; zone cachée, à remplir avec Tripo et à étiqueter [Inference]. Jamais un écart « gommé » sans être classé.
 
@@ -75,15 +84,14 @@ Ces règles viennent d'erreurs réelles (guide 4.7 et 15). Ne pas les discuter.
 7. **Dire honnêtement ce qui reste faux**, en commençant par le plus visible.
 
 ## Cheveux
+- **Méthode non tranchée** : voir État. Branches candidates et sources : `atelier/ARBRE.md`, noeud `cheveux`.
 - Le dessin gagne : rangée du haut de `planche-tete.png`.
-- **Outils prêts** dans `modele/scripts`, depuis ce dossier : `python3 cheveux_lance.py` refait le relevé, la coque, le contrôle et la planche en une minute environ. Lire l'en-tête de chaque `cheveux_*.py` avant de modifier.
+- **Instruments gardés** dans `modele/scripts`, depuis ce dossier : `python3 cheveux_lance.py` refait le relevé, la coque, le contrôle et la planche. Lire l'en-tête de chaque `cheveux_*.py` avant de modifier.
 - Relevé (`cheveux_releve.py`) : couleurs, polygones de la queue, ellipses des yeux, repères de recalage. Corriger une donnée là, jamais dans la construction.
-- Coque (`cheveux_coque.py`) : bord bas par angle (`BORD`), carrure (`N_AV`, `N_AR`), épaisseur devant (`EP_AV`).
-- **Suite, une étape à la fois, avec une planche à chaque fois :** frange, puis mèches des côtés et de la nuque, puis queue de cheval, puis pointes. Chaque pièce part d'une ligne relevée sur le dessin et se contrôle avec `cheveux_controle.py`. La couleur jaune y marque la frange à venir.
+- Contrôles à réparer avant de servir à une nouvelle branche (Astra) : appliquer `poids(angle)` du regard au rendu, visibilité pixel par pixel au lieu du tri par profondeur moyenne, ouverture de 15 px qui efface les pointes, collection de modèles fautifs.
 - Oreille gauche visible ; masse arrière en V sur la nuque ; queue et barrette à la **gauche de Mira**.
-- Queue **liquide** : pointes étirées qui se détachent en gouttes, dessinées à part (Astra).
-- Gouttes : une sphère de 80 triangles suffit à essayer. Celles de Tripo mangent un dixième du modèle.
-- Les dessins se contredisent : la face montre le côté droit de Mira plus large que le dos. La coque prend la moyenne ; le dire si Louis le remarque.
+- Queue **liquide** : pointes étirées qui se détachent en gouttes (Astra). Essai de métaballes : `sources/astra/6-matiere/Mira-goutte.blend`.
+- Les dessins se contredisent : la face montre le côté droit de Mira plus large que le dos. On suit le dos (retour de Louis, P29).
 
 ## Corps
 - Garder la face. Reprendre l'avant et l'arrière sur les profils dessinés : buste trop haut et trop avancé, ventre trop creusé, taille et hanches hautes trop épaisses vers l'arrière.
