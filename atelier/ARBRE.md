@@ -141,8 +141,9 @@ Vient de : `corps`
   - Essais : cheveux-meches-1 (partiel), cheveux-meches-2 (partiel), cheveux-meches-3 (partiel)
 - ? **Courbes guides avec largeur, épaisseur et torsion par point** — opérateurs : rubans_bezier — contrôles : decomposition, meche_soulevee, bords_partages
   - Note : Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange.
-- ? **Métaballes ou SDF pour une chevelure liquide** — opérateurs : metaballes, extraction_surface — contrôles : meche_soulevee
+- ? **Métaballes ou SDF pour une chevelure liquide** — opérateurs : rubans_bezier, sdf_union_douce, extraction_surface — contrôles : meche_soulevee
   - Note : Dépend de la nature de Mira. Peut se combiner avec les guides (les métaballes suivent les courbes).
+  - Essais : cheveux-fondus-4 (partiel)
 - ? **Générer puis refaire le maillage** — opérateurs : triposg, retopologie
   - Note : Les générateurs sortent une surface fermée sans mèches séparées : même défaut que la coque. Utile pour le volume d'ensemble seulement.
 
@@ -165,7 +166,7 @@ Vient de : `entree`
 | rubans_bezier | Une mèche = une courbe de Bézier ; par point : largeur, épaisseur, torsion ; section bombée 4u(1-u). | existe (premier essai) |
 | integration_normales | Retrouve une profondeur à partir d'une carte de normales (intégration de gradient, par exemple Frankot-Chellappa par transformée de Fourier). | a_ecrire |
 | metaballes | Champ F(p) = somme des contributions de boules ; la surface est F = seuil. | essai Astra |
-| sdf_union_douce | Distance signée à chaque forme ; union douce pour les fusions liquides. | a_ecrire |
+| sdf_union_douce | Distance signée à chaque forme ; union douce pour les fusions liquides. | premier essai (modele/scripts/cheveux_fondus.py) |
 | extraction_surface | Transforme un champ (SDF, métaballes) en maillage : marching cubes, grille grossière puis affinée seulement près de la surface. | existe |
 | simplification | Réduit le nombre de faces en fusionnant des arêtes au moindre coût (quadriques de Garland et Heckbert). | a_ecrire |
 | projection_surface | Projette des sommets sur la surface la plus proche. | a_ecrire |
@@ -210,3 +211,4 @@ Vient de : `entree`
 | cheveux-meches-1 | cheveux/sous_couche_et_rubans | partiel | en attente | Coque gardée comme sous-couche, frange en 7 rubans relevés de face. Mèche B soulevée : rien de troué dessous. Frange couverte : 48 % de face, 25 % de profil, 33 % au trois quarts (contrôle). Le profil met la frange 50 px devant le visage, le trois quarts la veut plaquée : contradiction du dessin, à arbitrer par Louis. |
 | cheveux-meches-2 | cheveux/sous_couche_et_rubans | partiel | en attente | Idée de Louis : plus de coque visible ; elle ne donne que le volume à remplir. Couche fine sur le crâne, 26 mèches plaquées, 28 mèches dont le dessus touche le volume, frange par-dessus : 61 rubans. Silhouette proche de la coque (en trop 3 à 8 %, non couvert 10 à 16 %) mais faite de mèches. Trois corrections dans l'essai : anneau coupé à la couronne (mèches parties du sommet), boudins (épaisseur limitée), fente devant (mèches courtes sur la couronne). |
 | cheveux-meches-3 | cheveux/sous_couche_et_rubans | partiel | trois quarts fait foi ; « c'est une question de volume » | Volume du profil essayé sur les rubans de la frange (milieu gonflé, pointes ramenées). Au trois quarts : plaquées 33 % couvert et 7 % en trop ; toutes gonflées 27 % et 21 % (ailes) ; centre seul 27 % et 8 % (auvent qui flotte). Le volume du profil n'est pas celui de quelques rubans : c'est une épaisseur à remplir de plusieurs couches de mèches. Contrôle réparé : tampon de profondeur par pixel (la peau perçait en pointillés avec le peintre). |
+| cheveux-fondus-4 | cheveux/implicite | partiel | en attente ; question de Louis : les métaballes rendraient-elles la modélisation plus facile ? | Les 61 guides de l'essai 3 fondus en un volume (distance à un ruban aplati, union douce k = 1,2 px, extraction grossier puis fin). La frange ne paraît plus posée par-dessus. Silhouette voisine des rubans. Coût : 5 min 30 et un million de triangles, à retopologiser. Ne corrige pas la coupe au trois quarts : ce sont les chemins des guides qui sont faux (méridiens réguliers), pas la façon de faire la matière. Défaut corrigé en route : perles empilées (une distance par mèche, bouts arrondis). |

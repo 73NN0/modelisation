@@ -83,6 +83,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `cheveux_controle.py` | Cheveux : contrôle de ce qui se voit, rouge, bleu, jaune |
 | `cheveux_coque.py` | Cheveux : construction de la coque, bord bas par angle |
 | `cheveux_crane.py` | Cheveux : coupes du crâne V21, pour ne jamais rentrer dans la tête |
+| `cheveux_fondus.py` | Cheveux, essai implicite : guides de mèches fondus par union douce, surface extraite |
 | `cheveux_lance.py` | Cheveux : refait relevé, coque, contrôle et planche en une commande |
 | `cheveux_meches.py` | Cheveux, essai de mèches : coque en sous-couche, frange en rubans, mèche B soulevée |
 | `cheveux_releve.py` | Cheveux : relevé sur la planche (masques, queue, yeux, recalage) |
@@ -153,6 +154,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `V20-controle.png` | V20 : tête branchée au corps |
 | `V21-regard.png` | V21 : le regard sous tous les angles |
 | `cheveux-coque-etape1.png` | Cheveux, étape 1 : dessin, rendu gris, contrôle de la coque |
+| `cheveux-fondus-essai4.png` | Cheveux, essai 4 : les mêmes guides fondus en un volume (union douce) |
 | `cheveux-meches-essai1.png` | Cheveux, essai de mèches : contrôle, repos, mèche B soulevée, vues sans dessin |
 | `cheveux-meches-essai2.png` | Cheveux, essai 2 : sans coque visible, couche fine et 61 mèches |
 | `cheveux-meches-essai3.png` | Cheveux, essai 3 : frange plaquée (le trois quarts fait foi), contrôle pixel par pixel |

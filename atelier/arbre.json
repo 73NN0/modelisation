@@ -381,7 +381,8 @@
           "nom": "Métaballes ou SDF pour une chevelure liquide",
           "statut": "candidate",
           "operateurs": [
-            "metaballes",
+            "rubans_bezier",
+            "sdf_union_douce",
             "extraction_surface"
           ],
           "controles": [
@@ -391,7 +392,10 @@
             "astra-matiere",
             "astra-goutte"
           ],
-          "note": "Dépend de la nature de Mira. Peut se combiner avec les guides (les métaballes suivent les courbes)."
+          "note": "Dépend de la nature de Mira. Peut se combiner avec les guides (les métaballes suivent les courbes).",
+          "essais": [
+            "cheveux-fondus-4"
+          ]
         },
         {
           "id": "genere",
@@ -487,7 +491,8 @@
       "sources": [
         "astra-matiere"
       ],
-      "etat": "a_ecrire"
+      "etat": "premier essai (modele/scripts/cheveux_fondus.py)",
+      "fichier": "modele/scripts/cheveux_fondus.py"
     },
     "extraction_surface": {
       "nature": "classique",
