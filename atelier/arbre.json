@@ -332,13 +332,14 @@
             "cheveux-coque-1",
             "cheveux-coque-2"
           ],
-          "raison": "Colle aux silhouettes (0 défaut) mais ne contient aucune mèche : impossible à animer ou à soulever. Construite par réflexe sur la méthode de la tête, sans étudier les références. Le relevé, le recalage et le contrôle sont gardés comme instruments."
+          "raison": "Colle aux silhouettes (0 défaut) mais ne contient aucune mèche : impossible à animer ou à soulever. Construite par réflexe sur la méthode de la tête, sans étudier les références. Le relevé, le recalage et le contrôle sont gardés comme instruments. Depuis le 25 décembre, sa construction sert d'opérateur volume_cible (invisible)."
         },
         {
           "id": "sous_couche_et_rubans",
-          "nom": "Sous-couche plaquée faite de mèches, puis rubans extérieurs",
+          "nom": "Couche fine sur le crâne, mèches plaquées dessous, mèches qui remplissent le volume dessus",
           "statut": "candidate",
           "operateurs": [
+            "volume_cible",
             "rubans_bezier"
           ],
           "controles": [
@@ -349,9 +350,10 @@
           "sources": [
             "sorin"
           ],
-          "note": "Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus. Réconcilie l'idée d'Astra (coque courte) et celle de Louis (groupes de mèches).",
+          "note": "Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus, aucune coque. Louis (25 décembre) : la coque ne doit plus exister comme pièce ; elle donne seulement le volume à couvrir, rempli par les mèches, sur une couche fine.",
           "essais": [
-            "cheveux-meches-1"
+            "cheveux-meches-1",
+            "cheveux-meches-2"
           ]
         },
         {
@@ -544,6 +546,12 @@
       "fait": "Image vers forme 3D et texture.",
       "licence": "Interdit en France : le territoire de la licence exclut l'UE, le Royaume-Uni et la Corée du Sud.",
       "etat": "interdit"
+    },
+    "volume_cible": {
+      "nature": "classique",
+      "fait": "Volume que les cheveux doivent remplir, mesuré sur les quatre vues (l'ancienne coque). Jamais montré : il guide les mèches.",
+      "fichier": "modele/scripts/cheveux_coque.py",
+      "etat": "existe"
     }
   },
   "controles": {

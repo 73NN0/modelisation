@@ -17,6 +17,7 @@ Une ligne par décision. « Louis » a tranché ; « usage » est une règle de 
 | Le but est un jeu vidéo et un outil de modélisation gratuit, aux droits de Louis, ouvert à d'autres ; l'outil sert l'artiste sans le remplacer | Louis | Mira n'est que le premier cas | conversation du 24 décembre, `atelier/LISEZ-MOI.md` |
 | Deux projets : Mira et l'atelier | Louis, sur proposition d'Astra | ne pas mélanger le personnage et l'outil | `sources/astra/5-frange/` |
 | Coque des cheveux refusée : travailler par groupes de mèches | Louis | aucune mèche dans le volume | conversation du 24 décembre |
+| La coque n'est plus une pièce : elle donne le volume à remplir ; une couche fine sur le crâne et des mèches le remplissent | Louis, 25 décembre | dans la vidéo Sorin, il n'y a pas de coque | `planches/cheveux-meches-essai2.png` |
 | Méthode en arbre de décision avec retour arrière, chaque essai noté | Louis | garder la trace de ce qui marche et de ce qui rate | `atelier/arbre.json` |
 | Hunyuan3D : lecture seulement, pas d'usage | Claude, à confirmer par Louis | la licence exclut l'UE | `atelier/ETUDE-IA.md` |
 | Opus garde la main sur ce que fait Claude Code : consignes écrites par Opus, branche, arrêt, relecture avant fusion | Louis | éviter les dérives | conversation du 24 décembre |

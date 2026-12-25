@@ -27,8 +27,12 @@ for o in bpy.data.objects:
         # essai de mèches (cheveux_meches.py) : la mèche B en rose, comme sur la planche d'Astra, les autres en vert clair
         if o.name.startswith('Meche_B'):
             o.color = (.85, .45, .55, 1)
+        elif o.name.startswith('Meche_int'):
+            o.color = (.26, .48, .44, 1)
         elif o.name.startswith('Meche'):
             o.color = (.40, .70, .62, 1)
+        elif o.name.startswith('Couche'):
+            o.color = (.16, .24, .23, 1)
         for p in o.data.polygons:
             p.use_smooth = True
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))

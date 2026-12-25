@@ -134,11 +134,11 @@ Vient de : `corps`
 > Attend : Discussion Louis et Astra sur la nature de Mira. Rien n'est tranché. Départage prévu : test de la mèche B soulevée et test de décomposition.
 
 - ✘ **Coque mesurée sur les quatre vues** — opérateurs : releve_masques, recalage_similitude — contrôles : silhouette_visible
-  - Pourquoi échouée : Colle aux silhouettes (0 défaut) mais ne contient aucune mèche : impossible à animer ou à soulever. Construite par réflexe sur la méthode de la tête, sans étudier les références. Le relevé, le recalage et le contrôle sont gardés comme instruments.
+  - Pourquoi échouée : Colle aux silhouettes (0 défaut) mais ne contient aucune mèche : impossible à animer ou à soulever. Construite par réflexe sur la méthode de la tête, sans étudier les références. Le relevé, le recalage et le contrôle sont gardés comme instruments. Depuis le 25 décembre, sa construction sert d'opérateur volume_cible (invisible).
   - Essais : cheveux-casque (echec), cheveux-champignon (echec), cheveux-coque-1 (partiel), cheveux-coque-2 (echec)
-- ? **Sous-couche plaquée faite de mèches, puis rubans extérieurs** — opérateurs : rubans_bezier — contrôles : decomposition, meche_soulevee, silhouette_visible
-  - Note : Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus. Réconcilie l'idée d'Astra (coque courte) et celle de Louis (groupes de mèches).
-  - Essais : cheveux-meches-1 (partiel)
+- ? **Couche fine sur le crâne, mèches plaquées dessous, mèches qui remplissent le volume dessus** — opérateurs : volume_cible, rubans_bezier — contrôles : decomposition, meche_soulevee, silhouette_visible
+  - Note : Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus, aucune coque. Louis (25 décembre) : la coque ne doit plus exister comme pièce ; elle donne seulement le volume à couvrir, rempli par les mèches, sur une couche fine.
+  - Essais : cheveux-meches-1 (partiel), cheveux-meches-2 (partiel)
 - ? **Courbes guides avec largeur, épaisseur et torsion par point** — opérateurs : rubans_bezier — contrôles : decomposition, meche_soulevee, bords_partages
   - Note : Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange.
 - ? **Métaballes ou SDF pour une chevelure liquide** — opérateurs : metaballes, extraction_surface — contrôles : meche_soulevee
@@ -174,6 +174,7 @@ Vient de : `entree`
 | generer_vues | Produit des dessins de référence à partir d'un texte ou d'une vue. | hors outil, à valider par l'artiste |
 | triposg | Image vers forme 3D (SDF puis marching cubes). MIT (code et poids) ; enlever le détourage RMBG-1.4 (non commercial) et le décodeur FlashVDM (licence Hunyuan, exclut l'UE). | a_tester |
 | hunyuan3d | Image vers forme 3D et texture. Interdit en France : le territoire de la licence exclut l'UE, le Royaume-Uni et la Corée du Sud. | interdit |
+| volume_cible | Volume que les cheveux doivent remplir, mesuré sur les quatre vues (l'ancienne coque). Jamais montré : il guide les mèches. | existe |
 
 ## Contrôles
 
@@ -207,3 +208,4 @@ Vient de : `entree`
 | cheveux-coque-1 | cheveux/coque | partiel | dos trop large, arrière en mur, encoche d'oreille, bord droit au-dessus de la barrette | Fiche P29 de Mira-reference. |
 | cheveux-coque-2 | cheveux/coque | echec | la coque est une connerie, travailler par groupes de mèches | 0 défaut de silhouette, structure fausse : la silhouette ne prouve pas la construction. Étudier les références avant de choisir une méthode. |
 | cheveux-meches-1 | cheveux/sous_couche_et_rubans | partiel | en attente | Coque gardée comme sous-couche, frange en 7 rubans relevés de face. Mèche B soulevée : rien de troué dessous. Frange couverte : 48 % de face, 25 % de profil, 33 % au trois quarts (contrôle). Le profil met la frange 50 px devant le visage, le trois quarts la veut plaquée : contradiction du dessin, à arbitrer par Louis. |
+| cheveux-meches-2 | cheveux/sous_couche_et_rubans | partiel | en attente | Idée de Louis : plus de coque visible ; elle ne donne que le volume à remplir. Couche fine sur le crâne, 26 mèches plaquées, 28 mèches dont le dessus touche le volume, frange par-dessus : 61 rubans. Silhouette proche de la coque (en trop 3 à 8 %, non couvert 10 à 16 %) mais faite de mèches. Trois corrections dans l'essai : anneau coupé à la couronne (mèches parties du sommet), boudins (épaisseur limitée), fente devant (mèches courtes sur la couronne). |

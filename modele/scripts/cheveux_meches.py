@@ -1,5 +1,12 @@
 """Cheveux, ESSAI de la branche « mèches » (arbre de l'atelier, noeud cheveux). Rien n'est tranché.
 
+Essai 2 (25 décembre, demande de Louis) : PLUS DE COQUE VISIBLE. La coque ne sert plus que de VOLUME
+CIBLE, invisible, que les mèches doivent remplir (comme la vidéo Sorin : pas de coque, des mèches).
+- une couche fine posée sur le crâne donne la surface à couvrir (on ne voit jamais la peau entre deux mèches) ;
+- 26 mèches intérieures plaquées sur cette couche ;
+- 28 mèches extérieures dont le dessus touche la surface de la coque : elles remplissent le volume ;
+- la frange par-dessus, comme dans l'essai 1.
+
     python3 cheveux_meches.py          depuis modele/scripts ; planche : cheveux-meches.png
 
 Ce que fait l'essai :
@@ -24,9 +31,9 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../atelier/operateurs'))
 from rubans import ruban, reechantillonner, lisser  # noqa: E402
 from cheveux_coque import construire, maillage, metres  # noqa: E402
-from cheveux_crane import lire_glb, vers_px  # noqa: E402
+from cheveux_crane import lire_glb, vers_px, coupe, rayon  # noqa: E402
 from cheveux_releve import recale, similitude, REP, PL, masques, cheveux_seuls  # noqa: E402
-from cheveux_controle import rendu_visible  # noqa: E402
+from cheveux_controle import rendu_visible, planche_visible  # noqa: E402
 
 GLB = '../mira.glb'
 
@@ -115,7 +122,7 @@ def construire_meches(Vt, Tt, Vc, Fc, avance=None):
         for i in range(N_ST):
             ds = surf(x[i], Y[i])
             if ds is None:                     # hors de la tête et de la coque : la mèche pend
-                ds = dern if dern is not None else d_avant(Y[i])
+                ds = dern if dern is not None else 0.   # au sommet : l'axe ; d_avant faisait des cornes (essai 2a)
             dern = ds
             plaque = ds - JEU - EPAIS * hw[i]  # posé sur la surface, côté avant
             if nom in EN_AVANT:
@@ -131,6 +138,88 @@ def construire_meches(Vt, Tt, Vc, Fc, avance=None):
         dehors[:, 1] -= 40
         out[nom] = (C, hw, np.maximum(EPAIS * hw, .5), dehors)
     return avance, out
+
+
+N_INT, N_EXT = 26, 28   # comme Sorin : 26 mèches plaquées dessous, 28 dessus
+SECTEUR_FRANGE = 50     # devant, à moins de 50 degrés de l'axe, le dessus est fait par la frange
+
+
+def volume_et_crane(pts, Vg, Tg):
+    """pour chaque point de la grille de la coque : rayon de la coque (le volume visé) et rayon du crâne"""
+    n, m, _ = pts.shape
+    th = np.arange(m) * 360 / m
+    Rc = np.hypot(pts[..., 0], pts[..., 1])
+    Rk = np.full((n, m), np.nan)
+    cache = {}
+    for i in range(1, n):
+        for j in range(m):
+            Yk = round(pts[i, j, 2])
+            if Yk not in cache:
+                cache[Yk] = coupe(Vg, Tg, Yk)
+            if len(cache[Yk]):
+                Rk[i, j] = rayon(cache[Yk], th[j])
+    # sous le crâne (nuque, oreilles), pas de coupe : on garde le dernier rayon connu de la colonne
+    for j in range(m):
+        for i in range(2, n):
+            if np.isnan(Rk[i, j]):
+                Rk[i, j] = Rk[i - 1, j]
+    Rk[0] = np.nanmin(Rk[1])
+    return th, Rc, np.fmin(Rk, Rc - 1)
+
+
+def meridien(pts, R, th, t, r_de):
+    """la ligne de la grille à l'angle t (degrés), au rayon donné par r_de(Rc, Rk) ; de la couronne au bord bas"""
+    m = len(th)
+    f = (t % 360) / (360 / m)
+    j0 = int(f) % m
+    j1, w = (j0 + 1) % m, f - int(f)
+    Y = pts[1:, j0, 2] * (1 - w) + pts[1:, j1, 2] * w
+    rr = r_de(*(a[1:, j0] * (1 - w) + a[1:, j1] * w for a in R))
+    a = np.radians(t)
+    P = np.c_[rr * np.sin(a), -rr * np.cos(a), Y]
+    # toutes les mèches partent du sommet : sans ce point, un anneau coupé se voyait sur la couronne (essai 2a)
+    return np.vstack([[0, 0, pts[0, 0, 2] + 1], P])
+
+
+def meches_volume(pts, Vg, Tg):
+    """la couche fine, les mèches intérieures et extérieures ; rien n'est visible de la coque elle-même"""
+    th, Rc, Rk = volume_et_crane(pts, Vg, Tg)
+    couche = pts.copy()
+    r1 = Rk + 1.0
+    couche[1:, :, 0] = r1[1:] * np.sin(np.radians(th))
+    couche[1:, :, 1] = -r1[1:] * np.cos(np.radians(th))
+    out = {}
+    for couche_nom, n, decal in (('int', N_INT, .5), ('ext', N_EXT, 0.)):
+        for k in range(n):
+            t = (k + decal) * 360 / n
+            devant = couche_nom == 'ext' and min(t % 360, 360 - t % 360) < SECTEUR_FRANGE
+            if couche_nom == 'int':
+                C = meridien(pts, (Rc, Rk), th, t, lambda rc, rk: rk + 1 + 1.6)
+                ht = np.full(len(C), 1.6)
+                dos = .35
+            else:
+                rc_ = meridien(pts, (Rc, Rk), th, t, lambda rc, rk: rc)
+                rk_ = meridien(pts, (Rc, Rk), th, t, lambda rc, rk: rk)
+                g = np.hypot(rc_[:, 0], rc_[:, 1]) - np.hypot(rk_[:, 0], rk_[:, 1]) - 3
+                ht = np.clip(.6 * g, 1.6, 7)        # 12 donnait des boudins (essai 2a)
+                C = meridien(pts, (Rc, Rk), th, t, lambda rc, rk: rc)
+                rad = np.hypot(C[:, 0], C[:, 1])
+                C[:, :2] *= ((rad - ht) / np.maximum(rad, 1e-6))[:, None]   # le dessus de la mèche touche la coque
+                dos = .9                                                     # le dos descend vers le crâne
+            if devant:
+                # devant, la mèche extérieure ne couvre que la couronne : sans elle, une fente sombre
+                # restait entre la frange et le reste (essai 2b). La frange fait le reste.
+                garde = C[:, 2] <= 530
+                C, ht = C[garde], (ht[garde] if np.ndim(ht) else ht)
+            r = np.hypot(C[:, 0], C[:, 1])
+            s = np.linspace(0, 1, len(C))
+            hw = 1.3 * np.pi * r / n * np.clip(1 - (s - .7) / .3 * .7, .3, 1)   # bords voisins qui se recouvrent, pointe
+            hw = np.maximum(hw, 1.)
+            C = lisser(reechantillonner(np.c_[C, hw, ht], N_ST), 1.2)
+            dehors = C[:, :3].copy()
+            dehors[:, 2] = 0
+            out[f'{couche_nom}_{k:02d}'] = (C[:, :3], C[:, 3], C[:, 4], dehors, dos, t)
+    return couche, out
 
 
 def soulever(C, angle=40, cote=-1):
@@ -173,7 +262,7 @@ def mesure_frange(objets_lab, vues=('face', 'profil', 'q')):
         a, b = {'face': (60, 470), 'q': (470, 890), 'profil': (900, 1320)}[v]
         lab = rendu_visible(v, objets_lab, d.shape[:2])
         # là où, avec la tête et la coque seules, on verrait la peau : c'est le travail de la frange
-        peau_visible = rendu_visible(v, objets_lab[:2], d.shape[:2]) == 1
+        peau_visible = rendu_visible(v, [o for o in objets_lab if o[2] < 3], d.shape[:2]) == 1
         zone = np.zeros(lab.shape, bool)
         zone[150:345, a:b] = True
         devant = zone & peau_visible
@@ -190,39 +279,50 @@ def mesure_frange(objets_lab, vues=('face', 'profil', 'q')):
 
 
 def main():
-    Vt, Tt = lire_glb(GLB, 'Tete')
-    Vt = vers_px(Vt)
-    Vc, Fc = maillage(construire(GLB))
-    avance, M = construire_meches(Vt, Tt, Vc, Fc)
+    Vg, Tg = lire_glb(GLB, 'Tete')
+    Vt = vers_px(Vg)
+    pts = construire(GLB)
+    Vc, Fc = maillage(pts)           # la coque : volume cible, jamais montrée
+    avance, M = construire_meches(Vt, Tg, Vc, Fc)
+    couche, VOL = meches_volume(pts, Vg, Tg)
+    # pour l'essai de soulèvement : la frange B et la mèche extérieure la plus proche du côté droit de Mira
+    cote_d = min((k for k in VOL if k.startswith('ext')), key=lambda k: abs(VOL[k][5] - 270))
     poses = {}
     for pose in ('repos', 'B_souleve'):
-        objets = {'Cheveux_coque': (Vc, Fc)}
+        objets = {'Couche': maillage(couche)}
+        for nom, (C, hw, ht, de, dos, t) in VOL.items():
+            if pose == 'B_souleve' and nom == cote_d:
+                C = soulever(C, 35)
+            objets['Meche_' + nom] = ruban(C, hw, ht, de, dos=dos)
         for nom, (C, hw, ht, de) in M.items():
             if pose == 'B_souleve' and nom == 'B':
                 C = soulever(C)
             objets['Meche_' + nom] = ruban(C, hw, ht, de, dos=.25)
         ecrire_obj(f'/tmp/meches_{pose}.obj', objets)
         poses[pose] = objets
-    # mesures, sur la pose de repos
     O = poses['repos']
-    lab = [(Vt, Tt, 1), (Vc, Fc, 2)] + [(O[k][0], O[k][1], 3) for k in O if k.startswith('Meche')]
+    frange = {'Meche_' + k for k in M}
+    lab = [(Vt, Tg, 1)] + [(V, F, 3 if k in frange else 2) for k, (V, F) in O.items()]
     r = mesure_frange(lab)
     for v, (cou, trop) in r.items():
         print(f'{v:7} frange dessinée couverte {cou:3.0f} %   mèches hors du dessin {trop:3.0f} %'
               + ('   (vue de contrôle, non utilisée pour construire)' if v == 'q' else ''))
-    nb = sum(len(F) for k, (V, F) in O.items() if k.startswith('Meche'))
-    print('mèches :', len([k for k in O if k.startswith('Meche')]), 'rubans,', nb, 'faces')
-    # rendus gris (Blender), une rangée par pose
+    # silhouette de toute la chevelure, comme pour la coque (mêmes règles, contrôle inchangé)
+    sil = planche_visible([(Vt, Tg, 1)] + [(V, F, 2) for V, F in O.values()], '/tmp/meches_sil.png')
+    for v, (trop, manque, tot, fr) in sil.items():
+        print(f'{v:7} silhouette : en trop {100 * trop / tot:3.0f} %   dessin non couvert {100 * manque / tot:3.0f} %')
+    n_m = len([k for k in O if k.startswith('Meche')])
+    print('mèches :', n_m, 'rubans,', sum(len(F) for k, (V, F) in O.items() if k.startswith('Meche')), 'faces')
     for pose in poses:
         args = [GLB, f'/tmp/meches_{pose}.obj', f'/tmp/meches_{pose}']
         if importlib.util.find_spec('bpy') is not None:
             subprocess.run([sys.executable, 'cheveux_rendu.py'] + args, check=True, capture_output=True)
         else:
             subprocess.run(['blender', '-b', '--python', 'cheveux_rendu.py', '--'] + args, check=True, capture_output=True)
-    planche(r)
+    planche(r, sil)
 
 
-def planche(r):
+def planche(r, sil):
     d = cv2.imread(PL)[:445]
     VU = {'face': (60, 470), 'q': (470, 890), 'profil': (900, 1320)}
     rangs = [[d[:, a:b] for a, b in VU.values()]]
@@ -246,9 +346,11 @@ def planche(r):
     bas = np.full((445, W, 3), 236, np.uint8)
     bas[:, :445], bas[:, 450:895] = extra
     lignes = [np.hstack(x) for x in rangs[:1]] + [np.hstack([DIAG[v] for v in VU])] + [np.hstack(x) for x in rangs[1:]] + [bas]
-    texte = ['dessin', 'controle : bleu = cheveux dessines devant la peau (travail de la frange), rouge = meches visibles', 'meches au repos', 'meche B soulevee', 'sans dessin : profil droit, repos puis B soulevee']
+    texte = ['dessin', 'controle : bleu = cheveux dessines devant la peau (travail de la frange), rouge = meches visibles', 'sans coque : couche fine + 26 meches dessous + 28 dessus + frange', 'frange B et une meche du cote droit soulevees', 'sans dessin : profil droit, repos puis soulevees']
     for l, t in zip(lignes, texte):
         cv2.putText(l, t.encode('ascii', 'ignore').decode(), (8, 20), 0, .6, (40, 40, 40), 2)
+    sl = '  '.join(f"{v} trop {100*a/t:.0f}% manque {100*b/t:.0f}%" for v, (a, b, t, _) in sil.items())
+    cv2.putText(lignes[2], 'silhouette : ' + sl, (8, 415), 0, .5, (40, 40, 40), 1)
     cv2.putText(lignes[2], f"face {r['face'][0]:.0f}%  profil {r['profil'][0]:.0f}%  3/4 (controle) {r['q'][0]:.0f}% de la frange couverte",
                 (8, 438), 0, .55, (40, 40, 40), 2)
     cv2.imwrite('cheveux-meches.png', np.vstack(lignes))

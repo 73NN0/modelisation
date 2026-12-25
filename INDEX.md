@@ -154,6 +154,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `V21-regard.png` | V21 : le regard sous tous les angles |
 | `cheveux-coque-etape1.png` | Cheveux, étape 1 : dessin, rendu gris, contrôle de la coque |
 | `cheveux-meches-essai1.png` | Cheveux, essai de mèches : contrôle, repos, mèche B soulevée, vues sans dessin |
+| `cheveux-meches-essai2.png` | Cheveux, essai 2 : sans coque visible, couche fine et 61 mèches |
 
 ## sources/astra/0-dossier-V12
 
