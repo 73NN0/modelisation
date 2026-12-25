@@ -353,7 +353,8 @@
           "note": "Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus, aucune coque. Louis (25 décembre) : la coque ne doit plus exister comme pièce ; elle donne seulement le volume à couvrir, rempli par les mèches, sur une couche fine.",
           "essais": [
             "cheveux-meches-1",
-            "cheveux-meches-2"
+            "cheveux-meches-2",
+            "cheveux-meches-3"
           ]
         },
         {
@@ -562,7 +563,7 @@
     "silhouette_visible": {
       "fait": "Compare ce qui se voit du modèle aux dessins, vue par vue : en trop, non couvert.",
       "fichier": "modele/scripts/cheveux_controle.py",
-      "etat": "existe, à réparer : tri par profondeur moyenne au lieu d'un tampon par pixel"
+      "etat": "existe ; visibilité pixel par pixel depuis le 25 décembre"
     },
     "tampon_profondeur": {
       "fait": "Visibilité exacte pixel par pixel (rayon par pixel ou tampon de profondeur).",
@@ -570,7 +571,8 @@
         "astra-frange",
         "character-3d"
       ],
-      "etat": "a_faire"
+      "etat": "existe (cheveux_controle.py, rendu_visible, 25 décembre)",
+      "fichier": "modele/scripts/cheveux_controle.py"
     },
     "regard_applique": {
       "fait": "Applique poids(angle) du regard avant tout rendu de contrôle.",

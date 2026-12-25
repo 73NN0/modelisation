@@ -51,15 +51,22 @@ MECHES = {
     'C2': [(338, 150, 9), (342, 200, 10), (343, 250, 9), (338, 290, 6), (332, 315, .6)],
 }
 # côté droit de Mira : la frange part en avant (profil) ; côté gauche (C, C2) : plaqué sur la coque
-EN_AVANT = {'B', 'F2', 'F1', 'A'}  # D, C, C2 : plaqués
+# Mèches qui prennent le volume du profil. Essai 3 (25 décembre), mesuré au trois quarts, qui fait foi :
+#   plaquées                    : frange couverte 33 %, mèches hors du dessin 7 %
+#   B, F2, F1, A gonflées       : 27 % et 21 % (B et F2 s'écartent en ailes)
+#   F1, A gonflées seulement    : 27 % et 8 %, et un auvent qui flotte devant le front
+# Le volume du profil n'est pas celui de quelques rubans : c'est une épaisseur à remplir de plusieurs couches
+# de mèches (prochain essai). En attendant, la frange reste plaquée.
+EN_AVANT = set()
 
 # ---- relevé de profil, rangée du haut : bord AVANT de la frange (le plus à gauche du dessin), de haut en bas
 PROFIL_AVANT = [(980, 120), (950, 147), (930, 173), (920, 200), (917, 230), (923, 250), (933, 277), (943, 307), (950, 333)]
 
 # Les trois vues se contredisent pour B (Astra : 54 px au trois quarts). Règle de Louis : un volume cohérent.
-# Une SEULE valeur est réglée sur le trois quarts : la part du bord avant du profil que prend la frange (AVANCE).
-# Elle est calculée pour que la pointe de B tombe où le trois quarts la dessine (528, 358). Tout le reste du
-# trois quarts reste un contrôle.
+# Le milieu de la frange prend le volume du profil ; les POINTES reviennent vers le visage. Une seule valeur
+# est réglée sur le trois quarts : où arrive la pointe (AVANCE, 0 = plaquée, 1 = bord avant du profil), pour
+# que la pointe de B tombe où le trois quarts la dessine (528, 358). Le reste du trois quarts est un contrôle.
+# Arbitrage de Louis : le trois quarts fait foi (atelier/ARBITRAGES.md).
 POINTE_B_Q = (528, 358)
 JEU = 2.0        # pixels entre une mèche et la surface qu'elle recouvre
 EPAIS = .22      # épaisseur / largeur : 0,34 (guide, 11.3) donnait des tubes ; la frange du dessin est une nappe
@@ -126,9 +133,15 @@ def construire_meches(Vt, Tt, Vc, Fc, avance=None):
             dern = ds
             plaque = ds - JEU - EPAIS * hw[i]  # posé sur la surface, côté avant
             if nom in EN_AVANT:
-                r = np.clip(i / (.35 * N_ST), 0, 1)
-                r = r * r * (3 - 2 * r)        # de la racine (plaquée) au bord avant du profil
-                d[i] = min(plaque + (d_avant(Y[i]) - plaque) * r * avance, plaque)
+                # VOLUME (remarque de Louis, 25 décembre) : la frange gonfle vers l'avant au milieu, comme le
+                # profil, puis ses pointes reviennent vers le visage, comme le trois quarts. Les deux vues ne
+                # se contredisent pas. Avant : une seule valeur pour toute la mèche, qui l'aplatissait partout.
+                sv = i / (N_ST - 1)
+                monte = np.clip(sv / .35, 0, 1)
+                descend = np.clip((sv - .55) / .45, 0, 1)
+                g = monte * monte * (3 - 2 * monte)
+                g = g * (1 - descend * descend * (3 - 2 * descend) * (1 - avance))
+                d[i] = min(plaque + (d_avant(Y[i]) - plaque) * g, plaque)
             else:
                 d[i] = plaque
         C = lisser(np.c_[x, d, Y], 1.5)

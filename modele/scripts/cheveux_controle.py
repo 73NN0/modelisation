@@ -34,20 +34,43 @@ def profondeur(vue, P):
 
 
 def rendu_visible(vue, objets, shape):
-    """peintre : triangles du plus loin au plus près. objets = [(V, F, étiquette)]. Rend une carte d'étiquettes."""
-    tri = []
+    """tampon de profondeur, pixel par pixel. objets = [(V, F, étiquette)]. Rend une carte d'étiquettes.
+
+    Avant le 25 décembre : algorithme du peintre, triangles triés par profondeur MOYENNE. Deux surfaces
+    proches (une couche fine sur la peau, des mèches qui se croisent) s'intercalaient au hasard : la peau
+    perçait en pointillés (signalé par Astra, vu sur l'essai de mèches 2). Ici, chaque pixel garde la
+    surface la plus proche, interpolée à l'intérieur du triangle."""
+    H, W = shape
+    zbuf = np.full(shape, -np.inf)
+    m = np.zeros(shape, np.uint8)
     for V, F, lab in objets:
         q = vers_planche(vue, V)
         z = profondeur(vue, V)
-        for f in F:
-            f = list(f)
-            for k in range(1, len(f) - 1):
-                t = [f[0], f[k], f[k + 1]]
-                tri.append((z[t].mean(), q[t], lab))
-    tri.sort(key=lambda a: a[0])
-    m = np.zeros(shape, np.uint8)
-    for _, q, lab in tri:
-        cv2.fillPoly(m, [np.round(q * 8).astype(np.int32)], int(lab), shift=3)
+        T = np.array([[f[0], f[k], f[k + 1]] for f in F for k in range(1, len(f) - 1)])
+        if len(T) == 0:
+            continue
+        P, Z = q[T], z[T]
+        lo = np.floor(P.min(1)).astype(int)
+        hi = np.ceil(P.max(1)).astype(int)
+        for (a, b, c), (za, zb, zc), (x0, y0), (x1, y1) in zip(P, Z, lo, hi):
+            x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, W - 1), min(y1, H - 1)
+            if x0 > x1 or y0 > y1:
+                continue
+            den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+            if abs(den) < 1e-9:
+                continue
+            X, Y = np.meshgrid(np.arange(x0, x1 + 1) + .5, np.arange(y0, y1 + 1) + .5)
+            l1 = ((b[1] - c[1]) * (X - c[0]) + (c[0] - b[0]) * (Y - c[1])) / den
+            l2 = ((c[1] - a[1]) * (X - c[0]) + (a[0] - c[0]) * (Y - c[1])) / den
+            l3 = 1 - l1 - l2
+            ok = (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+            if not ok.any():
+                continue
+            zz = l1 * za + l2 * zb + l3 * zc
+            sub = zbuf[y0:y1 + 1, x0:x1 + 1]
+            mieux = ok & (zz > sub)
+            sub[mieux] = zz[mieux]
+            m[y0:y1 + 1, x0:x1 + 1][mieux] = lab
     return m
 
 

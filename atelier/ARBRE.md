@@ -138,7 +138,7 @@ Vient de : `corps`
   - Essais : cheveux-casque (echec), cheveux-champignon (echec), cheveux-coque-1 (partiel), cheveux-coque-2 (echec)
 - ? **Couche fine sur le crâne, mèches plaquées dessous, mèches qui remplissent le volume dessus** — opérateurs : volume_cible, rubans_bezier — contrôles : decomposition, meche_soulevee, silhouette_visible
   - Note : Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus, aucune coque. Louis (25 décembre) : la coque ne doit plus exister comme pièce ; elle donne seulement le volume à couvrir, rempli par les mèches, sur une couche fine.
-  - Essais : cheveux-meches-1 (partiel), cheveux-meches-2 (partiel)
+  - Essais : cheveux-meches-1 (partiel), cheveux-meches-2 (partiel), cheveux-meches-3 (partiel)
 - ? **Courbes guides avec largeur, épaisseur et torsion par point** — opérateurs : rubans_bezier — contrôles : decomposition, meche_soulevee, bords_partages
   - Note : Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange.
 - ? **Métaballes ou SDF pour une chevelure liquide** — opérateurs : metaballes, extraction_surface — contrôles : meche_soulevee
@@ -181,8 +181,8 @@ Vient de : `entree`
 | Nom | Ce qu'il fait | État |
 |---|---|---|
 | verrouillage | Les contrôles, leurs seuils et les zones excusées vivent dans des fichiers que l'agent ne modifie pas. Toute exception passe par atelier/ARBITRAGES.md, rempli par Louis. | a_faire |
-| silhouette_visible | Compare ce qui se voit du modèle aux dessins, vue par vue : en trop, non couvert. | existe, à réparer : tri par profondeur moyenne au lieu d'un tampon par pixel |
-| tampon_profondeur | Visibilité exacte pixel par pixel (rayon par pixel ou tampon de profondeur). | a_faire |
+| silhouette_visible | Compare ce qui se voit du modèle aux dessins, vue par vue : en trop, non couvert. | existe ; visibilité pixel par pixel depuis le 25 décembre |
+| tampon_profondeur | Visibilité exacte pixel par pixel (rayon par pixel ou tampon de profondeur). | existe (cheveux_controle.py, rendu_visible, 25 décembre) |
 | regard_applique | Applique poids(angle) du regard avant tout rendu de contrôle. | a_faire |
 | trois_quarts | Toujours juger au trois quarts, pas seulement face et profil. | regle |
 | decomposition | Cacher une couche : ce qui doit être dessous doit encore être là, ce qui doit disparaître doit disparaître. | a_faire |
@@ -209,3 +209,4 @@ Vient de : `entree`
 | cheveux-coque-2 | cheveux/coque | echec | la coque est une connerie, travailler par groupes de mèches | 0 défaut de silhouette, structure fausse : la silhouette ne prouve pas la construction. Étudier les références avant de choisir une méthode. |
 | cheveux-meches-1 | cheveux/sous_couche_et_rubans | partiel | en attente | Coque gardée comme sous-couche, frange en 7 rubans relevés de face. Mèche B soulevée : rien de troué dessous. Frange couverte : 48 % de face, 25 % de profil, 33 % au trois quarts (contrôle). Le profil met la frange 50 px devant le visage, le trois quarts la veut plaquée : contradiction du dessin, à arbitrer par Louis. |
 | cheveux-meches-2 | cheveux/sous_couche_et_rubans | partiel | en attente | Idée de Louis : plus de coque visible ; elle ne donne que le volume à remplir. Couche fine sur le crâne, 26 mèches plaquées, 28 mèches dont le dessus touche le volume, frange par-dessus : 61 rubans. Silhouette proche de la coque (en trop 3 à 8 %, non couvert 10 à 16 %) mais faite de mèches. Trois corrections dans l'essai : anneau coupé à la couronne (mèches parties du sommet), boudins (épaisseur limitée), fente devant (mèches courtes sur la couronne). |
+| cheveux-meches-3 | cheveux/sous_couche_et_rubans | partiel | trois quarts fait foi ; « c'est une question de volume » | Volume du profil essayé sur les rubans de la frange (milieu gonflé, pointes ramenées). Au trois quarts : plaquées 33 % couvert et 7 % en trop ; toutes gonflées 27 % et 21 % (ailes) ; centre seul 27 % et 8 % (auvent qui flotte). Le volume du profil n'est pas celui de quelques rubans : c'est une épaisseur à remplir de plusieurs couches de mèches. Contrôle réparé : tampon de profondeur par pixel (la peau perçait en pointillés avec le peintre). |

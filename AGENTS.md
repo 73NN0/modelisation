@@ -85,11 +85,11 @@ Ces règles viennent d'erreurs réelles (guide 4.7 et 15). Ne pas les discuter.
 
 ## Cheveux
 - **Méthode non tranchée** : voir État. Branches candidates et sources : `atelier/ARBRE.md`, noeud `cheveux`.
-- **Essai en cours (25 décembre)** : `python3 cheveux_meches.py` → `cheveux-meches.png`. **Plus de coque visible** (décision de Louis) : `cheveux_coque.py` ne donne que le volume à remplir. Couche fine sur le crâne, 26 mèches plaquées, 28 mèches qui remplissent le volume, frange en 7 rubans relevés de face. La profondeur de la frange est réglée par une seule valeur sur le trois quarts (`AVANCE`) ; le profil la met 50 px plus en avant : contradiction à faire arbitrer par Louis.
+- **Essai en cours (25 décembre)** : `python3 cheveux_meches.py` → `cheveux-meches.png`. **Plus de coque visible** (décision de Louis) : `cheveux_coque.py` ne donne que le volume à remplir. Couche fine sur le crâne, 26 mèches plaquées, 28 mèches qui remplissent le volume, frange en 7 rubans relevés de face. La profondeur de la frange est réglée par une seule valeur sur le trois quarts (`AVANCE`) ; le profil la met 50 px plus en avant : Louis a tranché : le trois quarts fait foi (`atelier/ARBITRAGES.md`). Le volume du profil, essayé sur les rubans, abîme le trois quarts : il faudra le remplir de plusieurs couches de mèches (essai 3).
 - Le dessin gagne : rangée du haut de `planche-tete.png`.
 - **Instruments gardés** dans `modele/scripts`, depuis ce dossier : `python3 cheveux_lance.py` refait le relevé, la coque, le contrôle et la planche. Lire l'en-tête de chaque `cheveux_*.py` avant de modifier.
 - Relevé (`cheveux_releve.py`) : couleurs, polygones de la queue, ellipses des yeux, repères de recalage. Corriger une donnée là, jamais dans la construction.
-- Contrôles à réparer avant de servir à une nouvelle branche (Astra) : appliquer `poids(angle)` du regard au rendu, visibilité pixel par pixel au lieu du tri par profondeur moyenne, ouverture de 15 px qui efface les pointes, collection de modèles fautifs.
+- Contrôles à réparer avant de servir à une nouvelle branche (Astra) : appliquer `poids(angle)` du regard au rendu, ouverture de 15 px qui efface les pointes, collection de modèles fautifs.
 - Oreille gauche visible ; masse arrière en V sur la nuque ; queue et barrette à la **gauche de Mira**.
 - Queue **liquide** : pointes étirées qui se détachent en gouttes (Astra). Essai de métaballes : `sources/astra/6-matiere/Mira-goutte.blend`.
 - Les dessins se contredisent : la face montre le côté droit de Mira plus large que le dos. On suit le dos (retour de Louis, P29).
