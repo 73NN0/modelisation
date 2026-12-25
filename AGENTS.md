@@ -32,7 +32,15 @@ python3 outils/mesurer_glb.py modele/mira.glb   # depuis la racine
 ```
 `export.py` écrit `Mira-V21.glb` et `.blend` sur place : les copier en `modele/mira.glb` et `modele/mira.blend` une fois la version acceptée.
 
-**Sur la machine de Louis (NixOS) :** `nix develop` à la racine, puis les commandes ci-dessus. Le flake fournit Python, numpy, scipy, opencv, pandoc et chromium ; Blender est celui du système (5.1.1 au 24 décembre). Dans une VM, Blender exige un affichage virtio, les pilotes graphiques et l'accélération graphique activée dans NixOS ; sinon il plante (« Failed loading SDL3 library », puis erreur EGL au rendu). Les messages EGL qui restent ensuite sont sans effet : les images sont écrites.
+**Sur la machine de Louis (NixOS) :** `nix develop` à la racine, puis les commandes ci-dessus. Le flake fournit Python, numpy, scipy, opencv, pandoc, chromium et git-lfs ; Blender est celui du système (5.1.1 au 24 décembre). Dans une VM, Blender exige un affichage virtio, les pilotes graphiques et l'accélération graphique activée dans NixOS ; sinon il plante (« Failed loading SDL3 library », puis erreur EGL au rendu). Les messages EGL qui restent ensuite sont sans effet : les images sont écrites.
+
+## Git LFS (depuis le 25 décembre)
+Le dépôt vit sur GitHub et les gros fichiers passent par **Git LFS** : `.blend`, `.glb`, `.pkl`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.pdf`, `.mp4`, `.zip` (liste dans `.gitattributes`).
+- **Sans `git-lfs` installé, un clone ne donne que des pointeurs texte** (quelques lignes) à la place des vraies images, planches, `.blend` et `.glb` : rien ne s'ouvre, rien ne se regarde. C'est bloquant pour toute étape qui demande de comparer une planche à un dessin.
+- `nix develop` l'installe (paquet `git-lfs` du flake). Sinon : installer `git-lfs`, puis `git lfs install` une fois par machine.
+- Après un `clone` ou un `pull`, vérifier que les gros fichiers sont bien là : `git lfs pull` au besoin, puis `file planches/*.png` doit dire « PNG image data », jamais « ASCII text ».
+- **L'historique complet a été réécrit le 25 décembre** (migration LFS, `git lfs migrate import --everything`) : tous les hash de commit ont changé sur toutes les branches. Un clone fait avant cette date ne correspond plus à rien ; repartir d'un clone frais.
+- Un nouveau gros fichier binaire : vérifier qu'il tombe dans une des extensions ci-dessus avant de le committer. Sinon, ajouter son extension à `.gitattributes` (`*.ext filter=lfs diff=lfs merge=lfs -text`) **avant** le premier commit qui l'ajoute.
 
 ## Se corriger seul
 Louis ne doit pas avoir à repérer les défauts à votre place. Tout ce qu'il fait, c'est comparer le rendu au dessin : faites-le d'abord.
