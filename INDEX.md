@@ -59,6 +59,14 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `arbre.json` | L'arbre de décision : noeuds, branches, opérateurs, contrôles |
 | `essais.jsonl` | Le journal des essais, un par ligne, jamais effacé |
 
+## atelier/cours
+
+| Fichier | Contenu |
+|---|---|
+| `01-representations.md` | Cours : maillage, courbes, champs implicites, particules ; pourquoi l'essai 4 n'a rien corrigé |
+| `02-matiere-et-animation.md` | Cours : rappel vers une forme désirée, quelle technique pour quel comportement, ce que Nine doit fournir |
+| `LISEZ-MOI.md` | À quoi sert le dossier cours, et ce qu'une leçon doit respecter |
+
 ## atelier/operateurs
 
 | Fichier | Contenu |
@@ -213,6 +221,15 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-goutte.blend` | Astra : essai de mèche en métaballes, animée |
 | `reponse-metaballes-*` | Astra : métaballes et nature de Mira (question à Louis) |
 | `reponse-sdf-*` | Astra : SDF, fluides, bras extensible, états de Mira |
+
+## sources/astra/8-raie-dessus
+
+| Fichier | Contenu |
+|---|---|
+| `LISEZ-MOI.md` | Astra : ce que contient le dossier de la raie vue du dessus |
+| `raie-dessus-dessin.png` | Astra : dessin d'intention de la raie vue du dessus, sans et avec la queue |
+| `raie-dessus-planche.png` | Astra : la même vue comparée au modèle de l'essai 12 |
+| `reponse-raie-dessus.md` | Astra : les mèches naissent le long d'une raie décalée, pas d'un point |
 
 ## sources/dessins
 

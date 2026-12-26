@@ -19,6 +19,12 @@ modele/scripts/*.png
 # Transferts entre dépôts (bundles d'Opus, Astra...) : jamais dans l'historique
 *.bundle
 
+# Dossier d'échange avec Louis : on y dépose, on trie, puis on range ailleurs
+tmp/
+
+# Diffs de fusion entre branches : des transferts, comme les bundles
+atelier/diffs/
+
 # Fabriqués par cheveux_lance.py
 modele/scripts/cheveux_coque.obj
 modele/scripts/cheveux-controle.png
