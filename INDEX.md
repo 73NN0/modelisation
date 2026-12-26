@@ -345,6 +345,10 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `32-profil-superposition.webp` | Louis, trajets de la boucle et du pan sur le profil entier |
 | `33-volumes-de-repli.webp` | Louis, planche d’intention retenue comme piste de repli pour les grands volumes de la coupe |
 | `34-retour-tempe-12.webp` | Louis, comparaison des essais 11 et 12 avec préférence pour la tempe de l’essai 12 |
+| `35-profil-meche-qui-passe-dessous.png` | Louis, la mèche de tempe qui passe sous A3, sous B2 et sous C et ressort derrière l'oreille |
+| `36-face-meches-du-haut-et-du-milieu.png` | Louis, de face : les mèches passent par le haut du crâne, et une mèche descend au milieu du front |
+| `37-profil-meche-devant-oreille.png` | Louis, de profil : la mèche fait le tour par le haut avant de tomber droit devant l'oreille ; croix sur l'attache |
+| `38-dos-meches-en-arcs.png` | Louis, de dos : six arcs qui redescendent verticalement, à la place de rayons droits |
 
 ## sources/lourds
 
