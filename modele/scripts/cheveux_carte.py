@@ -14,8 +14,8 @@ recouvrement. Le défaut que Louis signale depuis l'essai 6 (« amas autour de l
 raie », « le milieu est trop fouillis ») est un défaut de hiérarchie, pas de
 matière.
 
-VERSION 2, après les corrections de Louis du 26 décembre
-(sources/louis/35 à 38). Trois choses ont changé :
+VERSION 3, après les corrections de Louis des 26 et 27 décembre
+(sources/louis/35 à 40). Ce qui a changé depuis la version 1 :
 
 1. LES TRAJETS SONT DES ARCS, PAS DES CORDES. La version 1 traçait des lignes
    droites de la naissance à la pointe. Louis a redessiné les mêmes mèches en
@@ -37,7 +37,14 @@ VERSION 2, après les corrections de Louis du 26 décembre
    (tracé magenta de sources/louis/36). Elle manquait.
 
 La croix sur l'attache est de Louis (sources/louis/37 et 38) : le point où
-toutes les mèches se joignent pour entrer dans la queue.
+toutes les mèches se joignent pour entrer dans la queue. Louis a barré la
+mienne de profil et de dos (sources/louis/39) ; la mesure sur le dessin lui
+donne raison. De dos, l'élastique est centré en x 1508, pas 1545 ; de profil,
+la queue sort vers x 1155, pas 1122.
+
+Les flèches donnent le SENS des mèches (précision de Louis). Les petites mèches
+de bord ne sont pas tracées, et Louis signale qu'il en reste d'autres en
+pointillé : la carte est incomplète par le bas, pas par le haut.
 
 Les coordonnées sont RELEVÉES À L'OEIL sur une grille posée sur la planche, à
 une dizaine de pixels près. [Inference] Elles disent « cette pièce naît ici,
@@ -102,11 +109,23 @@ LECTURE = {
             ("A4", 1, C_AVANT, [(672, 128), (666, 158), (656, 186), (646, 212)]),
             ("B1", 3, C_COTE, [(684, 106), (704, 126), (718, 152), (724, 176)]),
             ("B2", 2, C_COTE, [(690, 122), (714, 160), (732, 200), (744, 240)]),
+            # D au trois-quarts : tracé rouge de sources/louis/40. Elle naît sous
+            # le départ des mèches avant et file vers l'arrière en passant sous
+            # tout le reste. Une partie descend devant l'oreille.
+            ("D", 5, C_DESSOUS, [(679, 132), (688, 162), (704, 190), (728, 210), (758, 220), (788, 224)]),
         ],
     },
     "profil": {
-        "attache": (1122, 94),
-        "sillon": [(1098, 100), (1086, 118), (1076, 136)],
+        # attache reculée de 33 px : Louis l'avait barrée (sources/louis/39) et
+        # la mesure sur le dessin lui donne raison, la queue sort vers x 1155
+        "attache": (1155, 98),
+        # le sillon, de profil, part plus en avant que la version 2 ne le
+        # mettait : c'est le haut du tracé rose de sources/louis/39.
+        # [Unverified] Le tracé de Louis descend ensuite jusqu'à la joue. Tracé
+        # ainsi, le sillon double exactement A3, ce qui n'a pas de sens : un
+        # sillon est l'intervalle entre deux mèches, pas une mèche. Je m'arrête
+        # donc à la partie dont je suis sûr et je pose la question à Louis.
+        "sillon": [(1032, 104), (1012, 134), (996, 166)],
         "pieces": [
             # A3 contourne par le haut avant de descendre : c'est l'arc de Louis,
             # pas la corde de la version 1 qui coupait le front en diagonale
@@ -114,24 +133,28 @@ LECTURE = {
             # B2 fait le tour par le haut-avant, puis tombe DROIT devant l'oreille
             # (tracé magenta de sources/louis/37). Elle ne part pas tout droit.
             ("B2", 2, C_COTE, [(1112, 100), (1092, 112), (1082, 142), (1082, 186), (1086, 232), (1090, 266)]),
-            ("C", 4, C_ARRIERE, [(1126, 104), (1150, 130), (1166, 172), (1172, 218), (1170, 256)]),
+            ("C", 4, C_ARRIERE, [(1150, 104), (1162, 136), (1172, 180), (1174, 222), (1170, 258)]),
             # D : naît en haut et en avant, descend SOUS A3, file vers l'arrière
-            # SOUS B2 et SOUS C, ressort derrière l'oreille. Rang de Louis.
-            ("D", 5, C_DESSOUS, [(1066, 116), (1072, 152), (1086, 196), (1112, 232), (1142, 254), (1168, 262)]),
+            # SOUS B2 et SOUS C, ressort derrière l'oreille. Retracée par Louis
+            # (sources/louis/39) : elle part plus en avant et va plus loin en
+            # arrière que la version 2.
+            ("D", 5, C_DESSOUS, [(1048, 126), (1072, 152), (1092, 192), (1118, 228), (1152, 250), (1188, 260)]),
         ],
     },
     "dos": {
-        "attache": (1545, 96),
+        # attache ramenée de 36 px vers la queue : Louis l'avait barrée
+        # (sources/louis/39) et l'élastique est centré en x 1508 sur le dessin
+        "attache": (1509, 110),
         "sillon": [],  # le sillon ne se voit pas de dos
         "pieces": [
             # Six arcs, pas quatre rayons : ils s'écartent puis redescendent
             # VERTICALEMENT. C'est la correction de sources/louis/38.
-            ("C1", 4, C_ARRIERE, [(1538, 112), (1500, 140), (1466, 182), (1447, 232), (1441, 272)]),
-            ("C2", 4, C_ARRIERE, [(1542, 114), (1512, 152), (1491, 202), (1483, 252), (1481, 284)]),
-            ("C3", 4, C_ARRIERE, [(1546, 116), (1531, 162), (1523, 216), (1520, 262), (1519, 292)]),
-            ("C4", 4, C_ARRIERE, [(1550, 116), (1566, 162), (1574, 216), (1577, 262), (1578, 290)]),
-            ("C5", 4, C_ARRIERE, [(1554, 114), (1584, 152), (1602, 202), (1610, 252), (1612, 282)]),
-            ("C6", 4, C_ARRIERE, [(1558, 112), (1598, 144), (1628, 184), (1646, 232), (1652, 268)]),
+            ("C1", 4, C_ARRIERE, [(1504, 124), (1492, 146), (1466, 186), (1447, 234), (1441, 272)]),
+            ("C2", 4, C_ARRIERE, [(1507, 126), (1505, 156), (1491, 204), (1483, 252), (1481, 284)]),
+            ("C3", 4, C_ARRIERE, [(1510, 127), (1522, 164), (1523, 216), (1520, 262), (1519, 292)]),
+            ("C4", 4, C_ARRIERE, [(1513, 127), (1545, 158), (1570, 210), (1577, 260), (1578, 290)]),
+            ("C5", 4, C_ARRIERE, [(1516, 126), (1560, 150), (1596, 200), (1610, 250), (1612, 282)]),
+            ("C6", 4, C_ARRIERE, [(1519, 124), (1572, 140), (1620, 182), (1644, 230), (1652, 268)]),
         ],
     },
 }
@@ -208,13 +231,14 @@ def main():
         cv2.putText(im, vue, (x0 + 10, HAUT - 12), cv2.FONT_HERSHEY_SIMPLEX, .7,
                     (30, 30, 30), 2, cv2.LINE_AA)
 
-    h = 172
+    h = 190
     bas = np.full((h, im.shape[1], 3), 248, np.uint8)
     lignes = [
-        ("Carte de LECTURE, pas un releve. Version 2, apres les corrections de Louis (sources/louis/35 a 38).", (30, 30, 30)),
-        ("Le chiffre apres le point est le RANG de recouvrement : 1 = le plus devant. C'est la seule chose a trancher.", (30, 30, 30)),
-        ("croix violette = l'attache de la queue : toutes les meches s'y joignent", C_ATTACHE),
-        ("rouge = le sillon : la ligne de naissance. Court, oblique, et JAMAIS visible comme meche", C_SILLON),
+        ("Carte de LECTURE, pas un releve. Version 3, apres les corrections de Louis (sources/louis/35 a 40).", (30, 30, 30)),
+        ("La fleche donne le SENS de la meche. Les petites meches de bord ne sont pas tracees : elles manquent encore.", (30, 30, 30)),
+        ("Le chiffre apres le point est le RANG de recouvrement : 1 = le plus devant. Seul celui de D vient de Louis.", (30, 30, 30)),
+        ("croix violette = l'attache de la queue : toutes les meches s'y joignent. Recalee de profil et de dos.", C_ATTACHE),
+        ("rouge = le sillon : la ligne de naissance, jamais visible comme meche. De profil, sa fin reste a trancher.", C_SILLON),
         ("orange A1-A4 = la masse balayee vers l'avant ; A4 descend au milieu du front", C_AVANT),
         ("bleu B1-B2 = le cote de la barrette ; B2 fait le tour par le haut avant de tomber devant l'oreille", C_COTE),
         ("vert C1-C6 = la masse arriere : six ARCS qui redescendent verticalement, pas des rayons droits", C_ARRIERE),

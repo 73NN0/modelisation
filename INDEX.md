@@ -349,6 +349,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `36-face-meches-du-haut-et-du-milieu.png` | Louis, de face : les mèches passent par le haut du crâne, et une mèche descend au milieu du front |
 | `37-profil-meche-devant-oreille.png` | Louis, de profil : la mèche fait le tour par le haut avant de tomber droit devant l'oreille ; croix sur l'attache |
 | `38-dos-meches-en-arcs.png` | Louis, de dos : six arcs qui redescendent verticalement, à la place de rayons droits |
+| `39-profil-et-dos-attache-corrigee.png` | Louis, attache de la queue barrée et corrigée de profil et de dos, sillon resitué en rose, mèche D retracée |
+| `40-trois-quarts-meche-dessous.png` | Louis, la mèche D au trois-quarts : elle file vers l'arrière et une partie descend devant l'oreille |
 
 ## sources/lourds
 
