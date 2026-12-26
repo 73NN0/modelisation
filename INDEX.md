@@ -351,6 +351,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `38-dos-meches-en-arcs.png` | Louis, de dos : six arcs qui redescendent verticalement, à la place de rayons droits |
 | `39-profil-et-dos-attache-corrigee.png` | Louis, attache de la queue barrée et corrigée de profil et de dos, sillon resitué en rose, mèche D retracée |
 | `40-trois-quarts-meche-dessous.png` | Louis, la mèche D au trois-quarts : elle file vers l'arrière et une partie descend devant l'oreille |
+| `41-dos-lignes-des-meches.png` | Louis, de dos : six arcs redessinés sur les lignes claires du dessin, et centre de l'élastique ramené à droite |
+| `42-profil-la-raie.png` | Louis, de profil : la raie, courte, du sommet au milieu du crâne avant ; ma version trop longue rayée en jaune |
 
 ## sources/lourds
 
@@ -416,6 +418,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `LIENS.md` | Dépôt Conxel : un pixel porte sa pièce et sa couche ; licence et leçon |
 
+## sources/references-externes/planche-controles-vrm
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Planche de contrôles d'un modèle VRM anime trouvée par Louis : grille versions x angles, masques, décomposition |
+
 ## sources/references-externes/religieuse-maj
 
 | Fichier | Contenu |
@@ -454,6 +462,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | Fichier | Contenu |
 |---|---|
 | `LIENS.md` | Images de topologie (boucles et lignes musculaires) trouvées par Louis, auteur à retrouver |
+| `rubans-cheveux-longs.png` | Topologie de cheveux longs en rubans de quadrilatères, trouvée par Louis |
 | `*` | Image de topologie liée à topologie-boucles/LIENS.md |
 
 ## sources/tripo

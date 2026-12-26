@@ -14,8 +14,8 @@ recouvrement. Le défaut que Louis signale depuis l'essai 6 (« amas autour de l
 raie », « le milieu est trop fouillis ») est un défaut de hiérarchie, pas de
 matière.
 
-VERSION 3, après les corrections de Louis des 26 et 27 décembre
-(sources/louis/35 à 40). Ce qui a changé depuis la version 1 :
+VERSION 4, après les corrections de Louis des 26 et 27 décembre
+(sources/louis/35 à 42). Ce qui a changé depuis la version 1 :
 
 1. LES TRAJETS SONT DES ARCS, PAS DES CORDES. La version 1 traçait des lignes
    droites de la naissance à la pointe. Louis a redessiné les mêmes mèches en
@@ -35,6 +35,21 @@ VERSION 3, après les corrections de Louis des 26 et 27 décembre
 
 3. UNE MÈCHE CENTRALE, A4, descend au milieu du front vers la racine du nez
    (tracé magenta de sources/louis/36). Elle manquait.
+
+4. LA RAIE EST COURTE. Louis l'a tracée et nommée (sources/louis/42), et a
+   rayé en jaune ma version 3 qui descendait jusqu'à la joue : du sommet au
+   milieu du crâne avant, et elle s'arrête là. A3 naît de son extrémité.
+
+5. LES SIX ARCS DU DOS NE SONT PAS SIX MÈCHES. Louis pose la bonne question :
+   « sur 1 bloc ce n'est pas déformable et c'est du cache-misère ; avec
+   6 mèches on retrouve le côté PS2 et boudin aplati. » Les deux craintes sont
+   justes, et il y a une troisième voie, déjà décrite dans nos références :
+   character-3d (atelier/REFERENCES-DIFF.md:85) classe chaque paire de bords
+   voisins en CONTACT, RECOUVREMENT ou FENTE. Six mèches dont les bords sont
+   en contact forment UNE NAPPE continue creusée de six sillons : ni un bloc
+   lisse, ni six boudins. Le boudin ne vient pas du nombre de mèches mais de
+   leur largeur constante — guide ch. 11.3 : « racine étroite, milieu large,
+   pointe fine. Une mèche de largeur constante fait saucisse. »
 
 La croix sur l'attache est de Louis (sources/louis/37 et 38) : le point où
 toutes les mèches se joignent pour entrer dans la queue. Louis a barré la
@@ -119,13 +134,12 @@ LECTURE = {
         # attache reculée de 33 px : Louis l'avait barrée (sources/louis/39) et
         # la mesure sur le dessin lui donne raison, la queue sort vers x 1155
         "attache": (1155, 98),
-        # le sillon, de profil, part plus en avant que la version 2 ne le
-        # mettait : c'est le haut du tracé rose de sources/louis/39.
-        # [Unverified] Le tracé de Louis descend ensuite jusqu'à la joue. Tracé
-        # ainsi, le sillon double exactement A3, ce qui n'a pas de sens : un
-        # sillon est l'intervalle entre deux mèches, pas une mèche. Je m'arrête
-        # donc à la partie dont je suis sûr et je pose la question à Louis.
-        "sillon": [(1032, 104), (1012, 134), (996, 166)],
+        # La raie, tracée et nommée par Louis (sources/louis/42). Il a rayé en
+        # jaune ma version 3, qui descendait trop bas et trop en avant. La vraie
+        # est COURTE : du sommet au milieu du crâne avant, et elle s'arrête là.
+        # A3 naît de son extrémité, ce qui explique qu'elles se confondent
+        # presque : « j'ai l'impression que tu utilises A3.2 ».
+        "sillon": [(1070, 98), (1048, 124), (1025, 151)],
         "pieces": [
             # A3 contourne par le haut avant de descendre : c'est l'arc de Louis,
             # pas la corde de la version 1 qui coupait le front en diagonale
@@ -142,19 +156,23 @@ LECTURE = {
         ],
     },
     "dos": {
-        # attache ramenée de 36 px vers la queue : Louis l'avait barrée
-        # (sources/louis/39) et l'élastique est centré en x 1508 sur le dessin
-        "attache": (1509, 110),
-        "sillon": [],  # le sillon ne se voit pas de dos
+        # Centre ramené une seconde fois vers la droite, à la demande de Louis
+        # (sources/louis/41, « j'ai mis le centre »). L'élastique est centré en
+        # x 1508 mais les mèches convergent vers son bord droit, la queue
+        # partant vers la gauche.
+        "attache": (1528, 108),
+        "sillon": [],  # la raie ne se voit pas de dos
         "pieces": [
-            # Six arcs, pas quatre rayons : ils s'écartent puis redescendent
-            # VERTICALEMENT. C'est la correction de sources/louis/38.
-            ("C1", 4, C_ARRIERE, [(1504, 124), (1492, 146), (1466, 186), (1447, 234), (1441, 272)]),
-            ("C2", 4, C_ARRIERE, [(1507, 126), (1505, 156), (1491, 204), (1483, 252), (1481, 284)]),
-            ("C3", 4, C_ARRIERE, [(1510, 127), (1522, 164), (1523, 216), (1520, 262), (1519, 292)]),
-            ("C4", 4, C_ARRIERE, [(1513, 127), (1545, 158), (1570, 210), (1577, 260), (1578, 290)]),
-            ("C5", 4, C_ARRIERE, [(1516, 126), (1560, 150), (1596, 200), (1610, 250), (1612, 282)]),
-            ("C6", 4, C_ARRIERE, [(1519, 124), (1572, 140), (1620, 182), (1644, 230), (1652, 268)]),
+            # Relevés sur les arcs rouges de sources/louis/41, qui suivent les
+            # lignes claires réellement dessinées. Les miens étaient trop serrés
+            # au centre et trop symétriques. Tout l'éventail est décalé vers la
+            # droite avec le centre. Rien à gauche de C1 : la queue y masque.
+            ("C1", 4, C_ARRIERE, [(1528, 108), (1489, 147), (1477, 197), (1483, 240), (1489, 264)]),
+            ("C2", 4, C_ARRIERE, [(1528, 108), (1522, 144), (1517, 194), (1526, 238), (1531, 256)]),
+            ("C3", 4, C_ARRIERE, [(1528, 108), (1553, 144), (1556, 197), (1562, 242), (1566, 261)]),
+            ("C4", 4, C_ARRIERE, [(1528, 108), (1583, 140), (1593, 191), (1600, 236), (1603, 254)]),
+            ("C5", 4, C_ARRIERE, [(1528, 108), (1613, 147), (1623, 197), (1630, 245), (1632, 264)]),
+            ("C6", 4, C_ARRIERE, [(1528, 108), (1643, 160), (1660, 211), (1666, 258), (1668, 280)]),
         ],
     },
 }
@@ -199,7 +217,8 @@ def piece(im, points, couleur, nom, rang, decale=0):
     n = max(1e-6, float(((xb - xa) ** 2 + (yb - ya) ** 2) ** .5))
     x = int(xb + 24 * (xb - xa) / n) - 16
     y = int(yb + 24 * (yb - ya) / n) + 6 + decale
-    t = f"{nom}.{rang}"
+    # « C.4 » se lisait comme un nom de pièce ; la parenthèse sépare le rang
+    t = f"{nom} ({rang})"
     cv2.putText(im, t, (x, y), cv2.FONT_HERSHEY_SIMPLEX, .62, (255, 255, 255), 4, cv2.LINE_AA)
     cv2.putText(im, t, (x, y), cv2.FONT_HERSHEY_SIMPLEX, .62, couleur, 2, cv2.LINE_AA)
 
@@ -231,17 +250,18 @@ def main():
         cv2.putText(im, vue, (x0 + 10, HAUT - 12), cv2.FONT_HERSHEY_SIMPLEX, .7,
                     (30, 30, 30), 2, cv2.LINE_AA)
 
-    h = 190
+    h = 210
     bas = np.full((h, im.shape[1], 3), 248, np.uint8)
     lignes = [
-        ("Carte de LECTURE, pas un releve. Version 3, apres les corrections de Louis (sources/louis/35 a 40).", (30, 30, 30)),
+        ("Carte de LECTURE, pas un releve. Version 4, apres les corrections de Louis (sources/louis/35 a 42).", (30, 30, 30)),
         ("La fleche donne le SENS de la meche. Les petites meches de bord ne sont pas tracees : elles manquent encore.", (30, 30, 30)),
-        ("Le chiffre apres le point est le RANG de recouvrement : 1 = le plus devant. Seul celui de D vient de Louis.", (30, 30, 30)),
+        ("Le chiffre entre parentheses est le RANG de recouvrement : 1 = le plus devant. Ordre valide par Louis.", (30, 30, 30)),
         ("croix violette = l'attache de la queue : toutes les meches s'y joignent. Recalee de profil et de dos.", C_ATTACHE),
-        ("rouge = le sillon : la ligne de naissance, jamais visible comme meche. De profil, sa fin reste a trancher.", C_SILLON),
+        ("rouge = LA RAIE, tracee par Louis : courte, du sommet au milieu du crane avant. A3 nait de son bout.", C_SILLON),
         ("orange A1-A4 = la masse balayee vers l'avant ; A4 descend au milieu du front", C_AVANT),
         ("bleu B1-B2 = le cote de la barrette ; B2 fait le tour par le haut avant de tomber devant l'oreille", C_COTE),
-        ("vert C1-C6 = la masse arriere : six ARCS qui redescendent verticalement, pas des rayons droits", C_ARRIERE),
+        ("vert C1-C6 = la masse arriere. De profil elle n'a qu'un trace, nomme C : c'est la meme masse, vue de cote.", C_ARRIERE),
+        ("   Les six arcs ne sont PAS six meches : ce sont les SILLONS d'une seule nappe (voir l'en-tete du script).", C_ARRIERE),
         ("cyan D = la meche de tempe qui passe SOUS A3, SOUS B2 et SOUS C, et ressort derriere l'oreille", (150, 140, 20)),
     ]
     for i, (t, c) in enumerate(lignes):
