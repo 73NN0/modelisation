@@ -101,6 +101,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `LISEZMOI.md` | Comment reconstruire Mira, et les formules du regard pour le moteur |
 | `armure.py` | Toute la tenue |
 | `build.py` | Lance toute la construction : corps, mains, tête, tenue |
+| `cheveux_carte.py` | Carte de lecture de la coiffure : combien de pièces et qui passe devant qui, sans rien construire |
 | `cheveux_controle.py` | Cheveux : contrôle de ce qui se voit, rouge, bleu, jaune |
 | `cheveux_coque.py` | Cheveux : construction de la coque, bord bas par angle |
 | `cheveux_crane.py` | Cheveux : coupes du crâne V21, pour ne jamais rentrer dans la tête |
@@ -160,6 +161,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-avant-controles.png` | Raccords de l’avant, trois passes, vues opposées et décomposition |
 | `Mira-avant-essai8.png` | Essais 7 et 8, avant et après en relief et en rendu manga |
 | `Mira-brise.mp4` | Brise de trois secondes à 24 images par seconde, sans os |
+| `Mira-carte-pieces.png` | Les sept pièces lues sur les quatre vues du dessin, à valider par Louis avant tout relevé |
 | `Mira-dessous-controles.png` | Trois passes de la tempe et contrôles sur huit vues |
 | `Mira-dessous-essai12.png` | Comparaison des tempes 11 et 12, pan au repos et levé, profil et trois-quarts |
 | `Mira-detail-raie.png` | Essai 6, identification des pièces visibles à la naissance de la frange |

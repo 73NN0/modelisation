@@ -2,6 +2,8 @@
 
 # Repris d'astra/frange-flux le 26 décembre : essais 5 à 13, sources et planches.
 # Les scripts et les scènes .blend de ces essais restent sur astra/frange-flux.
+modele/scripts/cheveux_carte.py	Carte de lecture de la coiffure : combien de pièces et qui passe devant qui, sans rien construire
+planches/Mira-carte-pieces.png	Les sept pièces lues sur les quatre vues du dessin, à valider par Louis avant tout relevé
 REVUE-OPUS.md	Guide de revue indépendante, état des cheveux et intégration dans le dépôt de Louis
 atelier/discussion-cheveux.md	Fil des remarques de Louis sur les cheveux, croquis 17 à 34 et corrections de lecture
 atelier/galerie-cheveux.html	Galerie locale des planches, références, passes et vues de diagnostic de la coiffure
