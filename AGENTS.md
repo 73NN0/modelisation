@@ -4,7 +4,9 @@
 
 ## État
 - **Version actuelle : V21**, dans `modele/`. Tête, oreilles et regard jugés très réussis par Louis : **ne pas y toucher**.
-- **Cheveux : méthode non tranchée.** La coque (branche `opus/cheveux-mesure`, puis main) a été refusée par Louis le 24 décembre : « travailler par groupes de mèches ». Elle est classée échouée dans `atelier/arbre.json`. Le relevé, le recalage et les contrôles restent valables. **Ne rien construire pour les cheveux** tant que Louis n'a pas tranché avec Astra (noeud `cheveux`, et noeud `matiere` sur la nature de Mira).
+- **Cheveux : méthode non tranchée.** La coque (branche `opus/cheveux-mesure`, puis main) a été refusée par Louis le 24 décembre : « travailler par groupes de mèches ». Elle est classée échouée dans `atelier/arbre.json`. Le relevé, le recalage et les contrôles restent valables.
+- **Treize essais de coiffure existent** (26 décembre). Les 1 à 4 sont sur `main`. Les **5 à 13** ont été faits par Astra sur `astra/frange-flux` : cette branche garde **leur géométrie** (scripts `modele/scripts/cheveux_flux.py`, `cheveux_raie.py`, `tempe_*.py`… et les scènes `sources/essais/*/*.blend`). La branche `opus/hierarchie-cheveux` en a repris **les sources, les notes et les planches, sans la géométrie** : les chemins `modele/scripts/*.py` cités dans `atelier/essai-5.md` à `essai-13.md` et dans `essais.jsonl` n'y existent donc pas — les lire avec `git show astra/frange-flux:<chemin>`.
+- **Ne rien publier en V22** sans l'accord de Louis. La méthode des cheveux reste ouverte (noeud `cheveux`).
 - **Deux projets dans ce dépôt :** Mira, et l'**atelier** (`atelier/`), l'outil qui doit servir à modéliser Mira puis d'autres personnages, des bâtiments, des villes.
 - Ensuite : corps de profil, tenue qui suit, mains, squelette, moteur Odin.
 
@@ -38,6 +40,7 @@ python3 outils/mesurer_glb.py modele/mira.glb   # depuis la racine
 Le dépôt vit sur GitHub et les gros fichiers passent par **Git LFS** : `.blend`, `.glb`, `.pkl`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.pdf`, `.mp4`, `.zip` (liste dans `.gitattributes`).
 - **Sans `git-lfs` installé, un clone ne donne que des pointeurs texte** (quelques lignes) à la place des vraies images, planches, `.blend` et `.glb` : rien ne s'ouvre, rien ne se regarde. C'est bloquant pour toute étape qui demande de comparer une planche à un dessin.
 - `nix develop` l'installe (paquet `git-lfs` du flake). Sinon : installer `git-lfs`, puis `git lfs install` une fois par machine.
+- **Toute commande git qui touche aux fichiers** (`switch`, `checkout`, `merge`, `pull`, `clean`) doit tourner **dans `nix develop`**, sinon : `git-lfs: command not found`, `fatal: the remote end hung up`, et un arbre de travail laissé à moitié écrasé. Vu le 25 décembre sur un `git switch -c`.
 - Après un `clone` ou un `pull`, vérifier que les gros fichiers sont bien là : `git lfs pull` au besoin, puis `file planches/*.png` doit dire « PNG image data », jamais « ASCII text ».
 - **L'historique complet a été réécrit le 25 décembre** (migration LFS, `git lfs migrate import --everything`) : tous les hash de commit ont changé sur toutes les branches. Un clone fait avant cette date ne correspond plus à rien ; repartir d'un clone frais.
 - Un nouveau gros fichier binaire : vérifier qu'il tombe dans une des extensions ci-dessus avant de le committer. Sinon, ajouter son extension à `.gitattributes` (`*.ext filter=lfs diff=lfs merge=lfs -text`) **avant** le premier commit qui l'ajoute.

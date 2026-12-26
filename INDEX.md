@@ -13,6 +13,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `DECISIONS.md` | Ce qui est tranché, par qui, pourquoi, et ce qui attend |
 | `INDEX.md` | Cette page |
 | `README.md` | Page d'accueil, pour Louis |
+| `REVUE-OPUS.md` | Guide de revue indépendante, état des cheveux et intégration dans le dépôt de Louis |
 | `VERSIONS.md` | Chaque version : ce qui change, avis de Louis, où la trouver |
 | `flake.lock` | Versions exactes des paquets du flake |
 | `flake.nix` | Environnement de travail Nix : Python, numpy, scipy, opencv, pandoc, chromium |
@@ -57,7 +58,19 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `LISEZ-MOI.md` | L'atelier, second projet : ce qu'il vise, ses fichiers |
 | `REFERENCES-DIFF.md` | Chaque référence comparée à la méthode, comme un diff |
 | `arbre.json` | L'arbre de décision : noeuds, branches, opérateurs, contrôles |
+| `discussion-cheveux.md` | Fil des remarques de Louis sur les cheveux, croquis 17 à 34 et corrections de lecture |
+| `essai-10.md` | Préférences de Louis, encrage et limites visibles de profil |
+| `essai-11.md` | Retour de la pointe vers la joue, contrôles et recouvrement par Carre_01 |
+| `essai-12.md` | Profondeur de la boucle de joue sous le pan latéral, résultats et limites |
+| `essai-13.md` | Lecture des plis et de la pointe derrière le lobe, limites du shader |
+| `essai-5.md` | Reproduire l’essai 5, interpréter les contrôles et leurs limites |
+| `essai-6.md` | Observations de Sorin, reproduction et limites du rendu Encre et jade |
+| `essai-7.md` | Raie, hypothèses de départ, trois passes, mesures et limites |
+| `essai-8.md` | Frange, étude des recouvrements et résultats des trois passes sur l’avant |
+| `essai-9.md` | Tempe bifurquée, trois passes, test de brise et limites |
 | `essais.jsonl` | Le journal des essais, un par ligne, jamais effacé |
+| `galerie-cheveux.html` | Galerie locale des planches, références, passes et vues de diagnostic de la coiffure |
+| `profil-tripo.md` | Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K |
 
 ## atelier/cours
 
@@ -144,6 +157,25 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
+| `Mira-avant-controles.png` | Raccords de l’avant, trois passes, vues opposées et décomposition |
+| `Mira-avant-essai8.png` | Essais 7 et 8, avant et après en relief et en rendu manga |
+| `Mira-brise.mp4` | Brise de trois secondes à 24 images par seconde, sans os |
+| `Mira-dessous-controles.png` | Trois passes de la tempe et contrôles sur huit vues |
+| `Mira-dessous-essai12.png` | Comparaison des tempes 11 et 12, pan au repos et levé, profil et trois-quarts |
+| `Mira-detail-raie.png` | Essai 6, identification des pièces visibles à la naissance de la frange |
+| `Mira-encre-essai6.png` | Comparaison des deux rendus de la même coupe avec le dessin |
+| `Mira-frange-essai5.png` | Frange, essai 5, vue de référence et retrait temporaire des mèches à −38° |
+| `Mira-profil-Tripo.png` | Profil, trois quarts avant et arrière de l’essai 7 et de Tripo, avec le dessin |
+| `Mira-profil-controles.png` | Évolution de la virgule, vues opposées et contrôle des couches |
+| `Mira-profil-essai11.png` | Profil des essais 10 et 11, détail sous lumière douce et trois-quarts |
+| `Mira-raie-controles.png` | Détail des trois passes et angles complémentaires |
+| `Mira-raie-essai7.png` | Raie, avant et après correction avec le dessin |
+| `Mira-tempe-controles.png` | Trois passes sur le raccord et huit vues de contrôle |
+| `Mira-tempe-essai13.png` | Référence, pièces autour de l’oreille et comparaison encrée à géométrie constante |
+| `Mira-tempe-essai9.png` | Comparaison Blender des essais 8 et 9, détail de la joue et encrage |
+| `Mira-tempe-intention.png` | Retouche générée de la source 20 pour la direction de la tempe, hors Blender |
+| `Mira-traits-controles.png` | Trois variantes de trait et neuf contrôles complémentaires |
+| `Mira-traits-essai10.png` | Comparaison des encrages 9 et 10 et trois vues de volume sans traits |
 | `V03.jpg` | V3, premiers essais d'Astra |
 | `V04-V05.jpg` | V4 et V5, études de tête |
 | `V05-V06-coiffure.jpg` | V5 et V6, coiffure |
@@ -222,6 +254,15 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `reponse-metaballes-*` | Astra : métaballes et nature de Mira (question à Louis) |
 | `reponse-sdf-*` | Astra : SDF, fluides, bras extensible, états de Mira |
 
+## sources/astra/7-etudes
+
+| Fichier | Contenu |
+|---|---|
+| `Atelier-Mira-essai5.md` | Étude de l’atelier, masquage des iris et comparaison des représentations |
+| `Deux-gouttes.html` | Démonstration interactive du pont entre deux gouttes |
+| `Mira-contexte-etudes-v2.md` | Contexte du cours sur la matière et les transformations, archive du 25 décembre |
+| `messages.md` | Trois textes transmis par Louis sur les gouttes, la matière et la construction des cheveux |
+
 ## sources/astra/8-raie-dessus
 
 | Fichier | Contenu |
@@ -284,6 +325,24 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `14-*` | Louis : la queue cache l'arrière sur le contrôle de profil |
 | `15-*` | Louis : encoche de l'oreille, de trois quarts |
 | `16-*` | Louis : bord droit sur le front, côté barrette |
+| `17-raie-et-queue.webp` | Louis, tracé de la raie et hypothèse de longueur détachée |
+| `18-profil-frange-tempe-nuque.webp` | Louis, profil annoté après l’essai 7, frange, tempe, attache et nuque |
+| `19-essai7-trois-quarts.webp` | Louis, détail de la première colonne de la planche Tripo, Mira essai 7 à +38° en matériaux de contrôle |
+| `20-tripo-et-dessin.webp` | Louis, volumes de Tripo et dessin de référence, avec et sans queue |
+| `21-departs-annotes.webp` | Louis, départs, arche et raccords de la tempe à +38° sur l’essai 7 |
+| `22-tempe-essai8.webp` | Louis, raccord en relief et petite pointe isolée de l’essai 8 |
+| `23-tempe-dessin.webp` | Louis, trajet commun sous la barrette et séparation autour de l’oreille |
+| `24-intention-tempe.webp` | Louis, copie de la planche de direction retenue pour la tempe |
+| `25-ouverture-frange.webp` | Louis, fente injustifiée à éviter dans la frange de la planche d’intention |
+| `26-volume-doux.webp` | Louis, préférence pour la douceur du profil et de la nuque sur la planche d’intention |
+| `27-frange-encree.webp` | Louis, frange encrée de l’essai 9 et superpositions au-dessus de l’œil |
+| `28-tempe-encree.webp` | Louis, mouvement de la mèche devant l’oreille et pointes de la nuque |
+| `29-virgule-profil.webp` | Louis, la mèche en virgule devant l’oreille sur le profil avec queue |
+| `30-tempe-superposition.webp` | Louis, gros plan des chemins rouge et jaune devant l’oreille |
+| `31-coupe-rubans.webp` | Louis, coupe des deux mèches superposées |
+| `32-profil-superposition.webp` | Louis, trajets de la boucle et du pan sur le profil entier |
+| `33-volumes-de-repli.webp` | Louis, planche d’intention retenue comme piste de repli pour les grands volumes de la coupe |
+| `34-retour-tempe-12.webp` | Louis, comparaison des essais 11 et 12 avec préférence pour la tempe de l’essai 12 |
 
 ## sources/lourds
 

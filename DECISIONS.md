@@ -5,6 +5,8 @@ Une ligne par décision. « Louis » a tranché ; « usage » est une règle de 
 ## Tranché
 | Décision | Par | Pourquoi | Source |
 |---|---|---|---|
+| Poursuivre les essais de coiffure sur `astra/frange-flux`. Ouvrir une nouvelle branche en cas d'impasse. | Louis | Conserver ensemble les essais qui suivent la même piste. | 25 décembre, après l'essai 7 |
+| Reprendre sur `opus/hierarchie-cheveux` les sources et la mémoire des essais 5 à 13, sans leur géométrie | Louis, 26 décembre | la branche d'Astra peut être une impasse ; ses sources et ses mesures, non | conversation du 26 décembre |
 | Le costume est celui de la planche en armure | Louis | choisi entre deux planches | `sources/astra/0-dossier-V12/Mira-Opus.md` |
 | Viser les proportions du dessin | Louis | V12 jugée très loin | `Methode-modelisation-Mira.md` |
 | Niveau « anime détaillé », 50 000 à 70 000 triangles, version légère à 25 000 si besoin | Louis | compromis entre détail et jeu | `Mira-V15-construction.md` |

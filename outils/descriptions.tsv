@@ -1,4 +1,62 @@
 # motif<TAB>description. La première ligne qui convient gagne.
+
+# Repris d'astra/frange-flux le 26 décembre : essais 5 à 13, sources et planches.
+# Les scripts et les scènes .blend de ces essais restent sur astra/frange-flux.
+REVUE-OPUS.md	Guide de revue indépendante, état des cheveux et intégration dans le dépôt de Louis
+atelier/discussion-cheveux.md	Fil des remarques de Louis sur les cheveux, croquis 17 à 34 et corrections de lecture
+atelier/galerie-cheveux.html	Galerie locale des planches, références, passes et vues de diagnostic de la coiffure
+atelier/essai-5.md	Reproduire l’essai 5, interpréter les contrôles et leurs limites
+atelier/essai-6.md	Observations de Sorin, reproduction et limites du rendu Encre et jade
+atelier/essai-7.md	Raie, hypothèses de départ, trois passes, mesures et limites
+atelier/essai-8.md	Frange, étude des recouvrements et résultats des trois passes sur l’avant
+atelier/essai-9.md	Tempe bifurquée, trois passes, test de brise et limites
+atelier/essai-10.md	Préférences de Louis, encrage et limites visibles de profil
+atelier/essai-11.md	Retour de la pointe vers la joue, contrôles et recouvrement par Carre_01
+atelier/essai-12.md	Profondeur de la boucle de joue sous le pan latéral, résultats et limites
+atelier/essai-13.md	Lecture des plis et de la pointe derrière le lobe, limites du shader
+atelier/profil-tripo.md	Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K
+planches/Mira-frange-essai5.png	Frange, essai 5, vue de référence et retrait temporaire des mèches à −38°
+planches/Mira-encre-essai6.png	Comparaison des deux rendus de la même coupe avec le dessin
+planches/Mira-detail-raie.png	Essai 6, identification des pièces visibles à la naissance de la frange
+planches/Mira-raie-essai7.png	Raie, avant et après correction avec le dessin
+planches/Mira-raie-controles.png	Détail des trois passes et angles complémentaires
+planches/Mira-profil-Tripo.png	Profil, trois quarts avant et arrière de l’essai 7 et de Tripo, avec le dessin
+planches/Mira-avant-essai8.png	Essais 7 et 8, avant et après en relief et en rendu manga
+planches/Mira-avant-controles.png	Raccords de l’avant, trois passes, vues opposées et décomposition
+planches/Mira-tempe-intention.png	Retouche générée de la source 20 pour la direction de la tempe, hors Blender
+planches/Mira-tempe-essai9.png	Comparaison Blender des essais 8 et 9, détail de la joue et encrage
+planches/Mira-tempe-controles.png	Trois passes sur le raccord et huit vues de contrôle
+planches/Mira-brise.mp4	Brise de trois secondes à 24 images par seconde, sans os
+planches/Mira-traits-essai10.png	Comparaison des encrages 9 et 10 et trois vues de volume sans traits
+planches/Mira-traits-controles.png	Trois variantes de trait et neuf contrôles complémentaires
+planches/Mira-profil-essai11.png	Profil des essais 10 et 11, détail sous lumière douce et trois-quarts
+planches/Mira-profil-controles.png	Évolution de la virgule, vues opposées et contrôle des couches
+planches/Mira-dessous-essai12.png	Comparaison des tempes 11 et 12, pan au repos et levé, profil et trois-quarts
+planches/Mira-dessous-controles.png	Trois passes de la tempe et contrôles sur huit vues
+planches/Mira-tempe-essai13.png	Référence, pièces autour de l’oreille et comparaison encrée à géométrie constante
+sources/louis/17-raie-et-queue.webp	Louis, tracé de la raie et hypothèse de longueur détachée
+sources/louis/18-profil-frange-tempe-nuque.webp	Louis, profil annoté après l’essai 7, frange, tempe, attache et nuque
+sources/louis/19-essai7-trois-quarts.webp	Louis, détail de la première colonne de la planche Tripo, Mira essai 7 à +38° en matériaux de contrôle
+sources/louis/20-tripo-et-dessin.webp	Louis, volumes de Tripo et dessin de référence, avec et sans queue
+sources/louis/21-departs-annotes.webp	Louis, départs, arche et raccords de la tempe à +38° sur l’essai 7
+sources/louis/22-tempe-essai8.webp	Louis, raccord en relief et petite pointe isolée de l’essai 8
+sources/louis/23-tempe-dessin.webp	Louis, trajet commun sous la barrette et séparation autour de l’oreille
+sources/louis/24-intention-tempe.webp	Louis, copie de la planche de direction retenue pour la tempe
+sources/louis/25-ouverture-frange.webp	Louis, fente injustifiée à éviter dans la frange de la planche d’intention
+sources/louis/26-volume-doux.webp	Louis, préférence pour la douceur du profil et de la nuque sur la planche d’intention
+sources/louis/27-frange-encree.webp	Louis, frange encrée de l’essai 9 et superpositions au-dessus de l’œil
+sources/louis/28-tempe-encree.webp	Louis, mouvement de la mèche devant l’oreille et pointes de la nuque
+sources/louis/29-virgule-profil.webp	Louis, la mèche en virgule devant l’oreille sur le profil avec queue
+sources/louis/30-tempe-superposition.webp	Louis, gros plan des chemins rouge et jaune devant l’oreille
+sources/louis/31-coupe-rubans.webp	Louis, coupe des deux mèches superposées
+sources/louis/32-profil-superposition.webp	Louis, trajets de la boucle et du pan sur le profil entier
+sources/louis/33-volumes-de-repli.webp	Louis, planche d’intention retenue comme piste de repli pour les grands volumes de la coupe
+sources/louis/34-retour-tempe-12.webp	Louis, comparaison des essais 11 et 12 avec préférence pour la tempe de l’essai 12
+sources/astra/7-etudes/Atelier-Mira-essai5.md	Étude de l’atelier, masquage des iris et comparaison des représentations
+sources/astra/7-etudes/Mira-contexte-etudes-v2.md	Contexte du cours sur la matière et les transformations, archive du 25 décembre
+sources/astra/7-etudes/Deux-gouttes.html	Démonstration interactive du pont entre deux gouttes
+sources/astra/7-etudes/messages.md	Trois textes transmis par Louis sur les gouttes, la matière et la construction des cheveux
+
 README.md	Page d'accueil, pour Louis
 AGENTS.md	Consignes et état du projet, pour toutes les IA
 CLAUDE.md	Renvoie Claude Code vers AGENTS.md
