@@ -134,6 +134,9 @@ sources/astra/6-matiere/LISEZ-MOI.md	Astra : ce que contient le dossier de la ma
 sources/astra/6-matiere/reponse-sdf-*	Astra : SDF, fluides, bras extensible, états de Mira
 sources/astra/6-matiere/reponse-metaballes-*	Astra : métaballes et nature de Mira (question à Louis)
 sources/astra/6-matiere/Mira-goutte.blend	Astra : essai de mèche en métaballes, animée
+atelier/cours/LISEZ-MOI.md	À quoi sert le dossier cours, et ce qu'une leçon doit respecter
+atelier/cours/01-representations.md	Cours : maillage, courbes, champs implicites, particules ; pourquoi l'essai 4 n'a rien corrigé
+atelier/cours/02-matiere-et-animation.md	Cours : rappel vers une forme désirée, quelle technique pour quel comportement, ce que Nine doit fournir
 sources/astra/8-raie-dessus/LISEZ-MOI.md	Astra : ce que contient le dossier de la raie vue du dessus
 sources/astra/8-raie-dessus/reponse-raie-dessus.md	Astra : les mèches naissent le long d'une raie décalée, pas d'un point
 sources/astra/8-raie-dessus/raie-dessus-dessin.png	Astra : dessin d'intention de la raie vue du dessus, sans et avec la queue
