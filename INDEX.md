@@ -418,6 +418,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `LIENS.md` | Modèle 3D de tête fait avec Codex dans Blender, validé de face seulement |
 | `*` | Capture liée à anastasia-codex/LIENS.md |
 
+## sources/references-externes/bezier-meches
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Mèches de devant refaites en courbes de Bézier : section en croissant, pointe en un sommet, 78 min contre 6 h 30 |
+
 ## sources/references-externes/character-3d
 
 | Fichier | Contenu |
@@ -468,6 +474,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `LIENS.md` | Vidéo « Cube to Sorin » : d'où elle vient |
 | `*.mp4` | Vidéo « Cube to Sorin », 30 s : anneaux, cheveux en deux étages |
+
+## sources/references-externes/topologie-8-vues
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Topologie d'une chevelure anime sous huit angles, dont la première vue du dessus du dépôt |
 
 ## sources/references-externes/topologie-boucles
 

@@ -139,14 +139,77 @@ Le post de bee_fumo (« je l'ai téléchargé et je m'en sers ») ne change rien
 − tête générée trop molle → la branche tete/genere_puis_retopo reste candidate de second rang
 ```
 
-## Topologie en boucles (4 images)
+## Topologie en boucles (4 images, plus une cinquième jamais comparée)
 
 `sources/references-externes/topologie-boucles/`.
 
 ```
 = boucles fermées autour de ce qui bouge
 + boucles aux fesses, au buste et au ventre, lignes qui suivent les muscles → corps, prochaine reprise
++ rubans-cheveux-longs.png : des cheveux LONGS en rubans de quadrilatères séparés,  → branche cheveux/guides_et_sections
+  larges et peu nombreux, posés sur une calotte continue visible au sommet
+~ cette image contredit en apparence la nappe de l'essai 14 : elle montre des pièces  → aucun conflit, voir topologie-8-vues
+  séparées partout. Mais ce sont des cheveux longs et libres ; la masse courte et
+  plaquée de l'arrière de Mira est un autre cas
 ```
+
+Ajoutée au dossier le 27 décembre, déjà présente avant mais jamais citée ici.
+
+## Mèches de devant en courbes de Bézier (27 décembre)
+
+`sources/references-externes/bezier-meches/`. Fil d'un modeleur japonais, Opus 5.6.
+Quatre reprises et 6 h 30 perdues, puis 78 min en fixant des valeurs précises.
+
+```
+= la chaîne guide → section → maillage                            → atelier/cours/01-representations.md
+= racine étroite, milieu large, pointe fine                       → guide ch. 11.3, mesuré dans carte-cheveux.md
++ section en CROISSANT : bombée devant, PLATE derrière            → déjà écrit, atelier/operateurs/rubans.py:55 (dos=.35)
++ largeur ET épaisseur à zéro : la pointe est UN sommet           → déjà écrit, rubans.py:66
++ fixer des VALEURS plutôt que demander « plus fin »              → règle de travail : c'est notre échec des essais 5 à 13
++ ordre de grandeur : ~20 mèches, 6 542 triangles pour l'avant    → budget pour la frange de Mira
++ son inspection : pas de pénétration du visage en rotation,      → contrôles meche_soulevee et decomposition
+  toutes les pointes en un sommet, le reste des données inchangé
+− son personnage : tête ratée, pas de vue de dos ni de dessus     → on ne prend que la méthode des mèches (remarque de Louis)
+```
+
+**Le point qui compte** : `atelier/operateurs/rubans.py` fait déjà tout cela et
+n'avait jamais servi à construire quoi que ce soit.
+
+## Topologie d'une chevelure sous huit angles, dont le DESSUS (27 décembre)
+
+`sources/references-externes/topologie-8-vues/`. Même auteur que ci-dessus.
+
+```
+= nappe continue derrière, pièces séparées devant                 → confirme l'essai 14 et la branche sous_couche_et_rubans
++ une VUE DU DESSUS d'une chevelure, la première du dépôt         → question ouverte depuis le 25 décembre
++ de dessus, les quadrilatères RAYONNENT d'un point du sommet     → la raie est la ligne de partage de l'éventail
++ la nappe est OUVERTE par-dessous : c'est une surface            → notre coque, volume fermé, avait tort sur ce point
++ bord bas festonné porté par la nappe, pas par des mèches        → confirme les dents mesurées dans carte-cheveux.md
++ ils FABRIQUENT la vidéo tournante : planche 3 vues → MiniMAX    → piste à part : se donner plus de vues
+  Image → LoRA d'orbite 360° → le modèle. Ils ne partent pas
+  d'une vidéo, ils s'en donnent une
+− son personnage n'a ni queue, ni barrette, ni mèche de tempe     → la structure vaut, pas le détail
+```
+
+## Planche de contrôles d'un modèle VRM (27 décembre)
+
+`sources/references-externes/planche-controles-vrm/`. Référence de **contrôles**,
+pas de construction : aucune vue de maillage, aucune courbe guide.
+
+```
+= décomposition par pièces, masque de silhouette, visage sans cheveux
++ passe de NORMALES en fausses couleurs : un pan plat devient une zone d'une       → contrôle à écrire
+  seule teinte, une cassure une frontière nette
++ carte de DISTANCE en fausses couleurs plutôt qu'un pourcentage : l'écart se situe → contrôle à écrire
++ grille versions × angles : une ligne par version, une colonne par angle           → planche de jugement
++ dégradé le long de la mèche (case bangs) : racine sombre, pointe claire           → matière, pas forme
+```
+
+Le propos du fil d'origine, rapporté par Louis : se servir d'OpenCV pour donner au
+modèle une vision qui perçoive **aussi la profondeur**, et non seulement la
+silhouette. C'est le manque de nos contrôles, qui comparent des masques plats —
+deux formes très différentes peuvent donner le même masque. C'est exactement
+l'échec de la coque : 0 % de défaut de silhouette, structure fausse.
 
 ## Religieuse et sa mise à jour
 
