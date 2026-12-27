@@ -57,6 +57,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `CATALOGUE-VUES.md` | Quelle image montre quel angle : à ouvrir avant tout relevé |
 | `ETUDE-IA.md` | Étude du code de TripoSG, entraînement d'une IA, ROCm, plan du cours |
 | `LISEZ-MOI.md` | L'atelier, second projet : ce qu'il vise, ses fichiers |
+| `PASSATION-K.md` | Reprise pour Opus et Louis, scènes, vues, bilan K et séparation à étudier entre queue liquide et carré |
 | `REFERENCES-DIFF.md` | Chaque référence comparée à la méthode, comme un diff |
 | `arbre.json` | L'arbre de décision : noeuds, branches, opérateurs, contrôles |
 | `carte-cheveux.md` | La carte de la coiffure : neuf pièces, leurs trajets, leurs largeurs mesurées, et ce qui reste à trancher |
@@ -482,6 +483,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `47-profil-aplomb.webp` | Louis repère la verticale au-dessus du bord antérieur de l’oreille |
 | `48-retour-raie-h.webp` | Louis décrit les petits pans de la raie de H comme des tuiles |
 | `50-retour-casque-j.webp` | Louis repère sur J la hauteur, la nuque et le départ de la demi-queue |
+| `51-dessus-demi-queue.webp` | Illustration de dessus transmise par Louis après K, directions des mèches et reflets du jade |
 
 ## sources/lourds
 

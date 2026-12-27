@@ -439,6 +439,8 @@
         "variante": "frange-astra-k",
         "action": "Comparer J, J avec matière K et K. Contrôler le raccord des cinq mèches sous l’anneau, puis les arcs de nuque du dessin 41. Garder la frange et la boucle sous le pan.",
         "ouvrir": {
+          "passation-k": "Lire le retour de Louis et la revue demandée à Opus",
+          "dessus-k": "Directions vers le lien et reflets, illustration non recalée",
           "scene-k": "K, coupe et matière",
           "film-k": "Tour de K avec plongée arrière",
           "comparatif-k": "Dessin, J, nouvelle matière et K, cinq bandes isolées",
@@ -749,6 +751,8 @@
     "triposg": "atelier/ETUDE-IA.md",
     "scene-e": "sources/essais/frange/Mira-Coiffure-E.blend",
     "scene-f": "sources/essais/frange/Mira-Coiffure-F.blend",
+    "passation-k": "atelier/PASSATION-K.md",
+    "dessus-k": "sources/louis/51-dessus-demi-queue.webp",
     "scene-k": "sources/essais/frange/Mira-Coiffure-K.blend",
     "film-k": "sources/essais/frange/Mira-Coiffure-K.mp4",
     "comparatif-k": "planches/Mira-Soie-J-K.png",
