@@ -188,6 +188,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-detail-raie.png` | Essai 6, identification des pièces visibles à la naissance de la frange |
 | `Mira-encre-essai6.png` | Comparaison des deux rendus de la même coupe avec le dessin |
 | `Mira-frange-essai5.png` | Frange, essai 5, vue de référence et retrait temporaire des mèches à −38° |
+| `Mira-garde-profil-partage.png` | La coiffure avec et sans le bug du profil partagé : ce que le garde attrape, en image |
 | `Mira-largeurs.png` | Les largeurs mesurées sur le dessin : place disponible entre pièces, et dents du bord bas |
 | `Mira-meche-a3-controle.png` | La mèche A3 comparée au dessin de face et au trois-quarts : vert dedans, rouge dehors |
 | `Mira-meche-a3-essai15.png` | Planche de jugement de l'essai 15 : dessin, essais 14 et 15, normales et profondeur |
