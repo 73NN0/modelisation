@@ -104,6 +104,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `armure.py` | Toute la tenue |
 | `build.py` | Lance toute la construction : corps, mains, tête, tenue |
 | `cheveux_arriere.py` | Essai 14 : la masse arrière en une nappe creusée de six sillons, avec son contrôle de dos |
+| `cheveux_blender.py` | Construit les meches avec Blender a partir des guides JSON : courbe, profil en croissant, effilement |
 | `cheveux_carte.py` | Carte de lecture de la coiffure : combien de pièces et qui passe devant qui, sans rien construire |
 | `cheveux_coiffure.py` | Essai 16 : la coiffure entiere en 21 meches — couche fine, 14 meches arriere, 7 pieces avant |
 | `cheveux_controle.py` | Cheveux : contrôle de ce qui se voit, rouge, bleu, jaune |

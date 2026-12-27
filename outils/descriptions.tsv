@@ -40,6 +40,7 @@ modele/scripts/cheveux_passes.py	Contrôles de normales et de profondeur en faus
 modele/scripts/cheveux_arriere.py	Essai 14 : la masse arrière en une nappe creusée de six sillons, avec son contrôle de dos
 planches/Mira-arriere-essai14.png	Masse arrière, essai 14 : trois vues en gris de la nappe à six sillons
 planches/Mira-arriere-controle.png	Contrôle de dos de l'essai 14 : rouge en trop, bleu non couvert, contour vert du masque du dessin
+modele/scripts/cheveux_blender.py	Construit les meches avec Blender a partir des guides JSON : courbe, profil en croissant, effilement
 modele/scripts/cheveux_coiffure.py	Essai 16 : la coiffure entiere en 21 meches — couche fine, 14 meches arriere, 7 pieces avant
 planches/Mira-coiffure-essai16.png	Planche de l'essai 16 : dessin, essais 15 et 16 sur sept angles, normales et profondeur
 modele/scripts/cheveux_carte.py	Carte de lecture de la coiffure : combien de pièces et qui passe devant qui, sans rien construire

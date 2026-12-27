@@ -75,7 +75,14 @@ EPAISSEUR = 20.0   # [Inference] épaisseur maximale de la masse de cheveux, px 
 # « Racine étroite, milieu large, pointe fine » (guide 11.3), et zéro au bout
 # pour que ruban() referme la pointe en un seul sommet. Jugé « à peu près » par
 # Louis sur la mèche A3 (essai 15).
-OCCUPATION = np.array([.45, .72, .88, .92, .85, .70, .50, .26, .0])
+OCCUPATION = np.array([1.0, 1.0, .97, .92, .84, .72, .55, .32, .0])
+# Premier essai : [.45 .72 .88 .92 .85 .70 .50 .26 0] — étroite à la racine.
+# C'était une AMANDE, effilée aux deux bouts. Louis a vu « un cancer » et « des
+# trous » en une seconde : des mèches étroites à la racine ne peuvent pas
+# couvrir le crâne, et elles se croisent au lieu de se recouvrir comme des
+# tuiles. La vidéo Sorin l'écrit à l'écran à 7,0 s : « Hair, front section —
+# LARGE CRESCENTS that start at the parting ». Un croissant est large à la
+# racine et ne s'effile que vers la pointe.
 
 # ─── l'arrière ───────────────────────────────────────────────────────────────
 # Relevés par Louis sur les lignes claires du dessin de dos (sources/louis/41),
@@ -272,7 +279,7 @@ def meches_arriere(V, T):
         d = np.min(np.abs(voisines[None, :] - t[:, None]), axis=1)
         rad = np.hypot(C[:, 0], C[:, 1])
         dispo = np.radians(d) * rad / 2
-        hw = np.maximum(dispo * np.interp(u, np.linspace(0, 1, len(OCCUPATION)), OCCUPATION) * force, .4)
+        hw = np.maximum(dispo * 2 * np.interp(u, np.linspace(0, 1, len(OCCUPATION)), OCCUPATION) * force, .4)
         hw[-1] = 0.
         out[f"C{k:02d}"] = (C, hw, hw * PLAT)
     return out
@@ -356,7 +363,12 @@ def meches_avant(V, T):
 
         dm = dispo_mes.get(nom)
         dispo = np.interp(u, np.linspace(0, 1, len(dm)), dm) if dm else np.full(N_ST, 24.)
-        hw = np.maximum(dispo / 2 * np.interp(u, np.linspace(0, 1, len(OCCUPATION)), OCCUPATION), .4)
+        # dispo est la DEMI-distance au trajet voisin. Diviser encore par deux
+        # revenait à interdire tout recouvrement : chaque mèche s'arrêtait là où
+        # commençait l'espace de sa voisine, et le crâne apparaissait entre les
+        # deux. Or des mèches se RECOUVRENT, comme des tuiles — c'est le
+        # principe, pas un défaut. On les laisse donc déborder.
+        hw = np.maximum(dispo * np.interp(u, np.linspace(0, 1, len(OCCUPATION)), OCCUPATION), .4)
         hw[-1] = 0.
         out[f"{nom}"] = (C, hw, hw * PLAT, avance > 0)
     return out
@@ -401,7 +413,35 @@ def ecrire(groupes, chemin, titre):
     return o
 
 
+def ecrire_guides(chemin):
+    """Les guides seuls, en JSON : ce que Blender ne peut pas calculer.
+
+    Séparation volontaire. Le relevé demande OpenCV, que le Python de Blender
+    n'a pas ; la géométrie demande Blender, dont nos scripts n'ont pas besoin.
+    On passe donc des DONNÉES entre les deux — centres, demi-largeurs,
+    demi-épaisseurs — plutôt que d'essayer de tout faire au même endroit."""
+    import json
+    V, T = crane()
+    g = {"unite": "metres", "meches": {}}
+    for n, (C, hw, ht) in meches_arriere(V, T).items():
+        g["meches"][n] = {"centres": metres(C).tolist(),
+                          "demi_largeurs": (np.asarray(hw) * S_).tolist(),
+                          "demi_epaisseurs": (np.asarray(ht) * S_).tolist(),
+                          "vers_avant": False}
+    for n, (C, hw, ht, av) in meches_avant(V, T).items():
+        g["meches"][n] = {"centres": metres(C).tolist(),
+                          "demi_largeurs": (np.asarray(hw) * S_).tolist(),
+                          "demi_epaisseurs": (np.asarray(ht) * S_).tolist(),
+                          "vers_avant": bool(av)}
+    pathlib.Path(chemin).write_text(json.dumps(g, indent=1), "utf-8")
+    return len(g["meches"])
+
+
 def main():
+    if "--guides" in sys.argv:
+        c = ICI / "cheveux_guides.json"
+        print(ecrire_guides(c), "mèches écrites dans", c)
+        return
     V, T = crane()
     print("couche fine…")
     Vc, Fc = couche(V, T)
