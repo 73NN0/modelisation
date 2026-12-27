@@ -17,7 +17,12 @@ import numpy as np
 
 from cheveux_crane import S_
 
-TRIPO = '../../sources/tripo/mira-25000.glb'
+# Chemin absolu déduit de l'emplacement de ce fichier : en relatif, le script
+# n'était utilisable que depuis modele/scripts, et cheveux_coque.cibles() —
+# qui l'appelle — échouait partout ailleurs.
+import pathlib  # noqa: E402
+
+TRIPO = str(pathlib.Path(__file__).resolve().parent.parent.parent / 'sources/tripo/mira-25000.glb')
 ECH, Z_NEZ, D_NEZ, Y_MENTON, YP_MENTON = .97, .153, -140., 1.455, 761.
 
 

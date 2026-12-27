@@ -19,4 +19,4 @@ Le second projet du dépôt, à côté de Mira : l'outil qui doit permettre de m
 | `ARBITRAGES.md` | Les exceptions aux contrôles. **Seul Louis y écrit.** |
 | `operateurs/` | Le code des opérateurs écrits pour l'atelier. |
 
-Le langage final reste à choisir (Odin conseillé, comme le moteur). Le Python d'ici sert à mettre au point ; le JSON est lisible par Odin sans dépendance.
+Le graphe est la structure centrale du futur outil. Louis exclut Python du produit et admet son emploi pour parler à Blender. Les scripts historiques de vérification du dépôt restent des prototypes. Odin est une piste pour le cœur. Le choix du langage et la conception restent ouverts. Voir [le cas concret des mèches](REFERENCES-DIFF.md#etude-g).

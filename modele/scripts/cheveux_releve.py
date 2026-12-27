@@ -5,9 +5,14 @@ x et d en pixels de la rangée du bas depuis l'axe (face AX=244.5, profil PX=108
 """
 import cv2
 import json
+import pathlib
 import numpy as np
 
-PL = 'sources/Planche-tete-Mira.png'
+# Chemin absolu, déduit de l'emplacement de ce fichier : la planche était
+# désignée par 'sources/Planche-tete-Mira.png', qui n'existe plus depuis le
+# rangement du 25 décembre, et qui ne se résolvait de toute façon que depuis la
+# racine du dépôt. Toute fonction appelée depuis modele/scripts échouait.
+PL = str(pathlib.Path(__file__).resolve().parent.parent.parent / 'sources/dessins/planche-tete.png')
 AX, PX, AXQ = 244.5, 1086, 656.8
 
 

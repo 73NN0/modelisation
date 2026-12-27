@@ -20,8 +20,7 @@ sources/** -text
 # "diff=glb" : après la commande ci-dessous, git diff compare les MESURES de deux modèles.
 #   git config diff.glb.textconv "python3 outils/mesurer_glb.py"
 #
-# Git LFS : inutile tant que le dépôt reste sous quelques centaines de Mo et chez vous.
-# Pour l'activer plus tard, installer git-lfs puis :  git lfs migrate import --include="*.blend,*.glb"
+# Git LFS est actif. Les règles suivantes sont nécessaires pour chaque clone.
 *.blend filter=lfs diff=lfs merge=lfs -text
 *.glb filter=lfs diff=lfs merge=lfs -text
 *.pkl filter=lfs diff=lfs merge=lfs -text

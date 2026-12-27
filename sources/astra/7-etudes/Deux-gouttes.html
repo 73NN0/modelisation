@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux gouttes · La naissance du pont</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(14px,4vw,36px);max-width:970px;background:#faf8f3;color:#132f35;font:16px/1.45 system-ui,sans-serif}
+small{font:bold 12px monospace;letter-spacing:1.6px;color:#226d69}h1{font:500 clamp(31px,5vw,47px)/1.1 Georgia;margin:.4em 0}p{margin:.5em 0 1em}
+section{background:#102b33;color:#ecfffa;border-radius:20px;overflow:hidden}
+header,footer,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+header,footer{padding:16px 21px}footer{background:#193840;font:16px monospace}
+b{color:#ffdc91}svg{display:block;width:100%;touch-action:none;cursor:crosshair}
+button{color:inherit;background:transparent;border:1px solid #89a9a7;border-radius:24px;padding:8px 14px;cursor:pointer;font:inherit}
+button:hover{background:#33988333}input{accent-color:#128677;flex:auto;min-width:100px}
+.row{margin:17px 0}output{font:bold 18px monospace}details{border-top:1px solid #adc6bf;padding:14px 0}summary{cursor:pointer;font-weight:bold}
+code{font-size:15px}label{cursor:pointer}svg text{font:bold 20px system-ui;text-anchor:middle;paint-order:stroke;stroke:#102b33;stroke-width:4;fill:#fff}
+</style>
+<small>INFOGRAPHIE &nbsp; / &nbsp; 01 &nbsp; MÉTABALLES</small>
+<h1>Quand les gouttes se rejoignent-elles ?</h1>
+<p>Rapproche A et B. Garde un œil sur le point doré. Les cercles en pointillés montrent chaque goutte seule. En vert, tu vois ce que donne la somme.</p>
+<section><header><span>Seuil &nbsp;<b>T = 1</b></span><label><input id="on" type="checkbox" checked> Activer B</label><button id="reset">Replacer P au milieu</button></header>
+<svg id="area" viewBox="-480 -202 960 404" role="img" aria-label="Coupe du champ. Clique pour déplacer P ou utilise les flèches du clavier." tabindex="0">
+<defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 100V0H100" stroke="#38555c" stroke-width="1.6" fill="none"/></pattern>
+<linearGradient id="t" x2="0" y2="1"><stop stop-color="#177772"/><stop offset="1" stop-color="#40d6af"/></linearGradient></defs>
+<rect x="-480" y="-202" width="960" height="404" fill="url(#grid)"/>
+<path id="blob" stroke="#83efd3" stroke-width="2.3" fill="url(#t)"/>
+<g fill="none" stroke="#e0fff8" stroke-dasharray="6 6" stroke-width="1.7"><circle id="ca" r="100"/><circle id="cb" r="100"/></g>
+<path id="links" stroke="#ffdc91" stroke-width="2" fill="none"/>
+<g fill="#fff"><circle id="a" r="5"/><circle id="b" r="5"/></g>
+<text id="xa" y="-18">A</text><text id="xb" y="-18">B</text>
+<g id="point"><circle r="8" fill="#ffce73" stroke="#132f35" stroke-width="2"/><text y="31" style="fill:#ffe0a2">P</text></g>
+</svg>
+<footer aria-live="polite"><span id="sum"></span><b id="state"></b></footer></section>
+<div class="row"><label for="d">Distance AB</label><input id="d" type="range" min="2.4" max="6" step=".01" value="4.65"><output id="out"></output></div>
+<div class="row"><button data-d="5">Deux gouttes</button><button data-d="4">Premier contact</button><button data-d="3.3">Un pont</button></div>
+<p>Clique dans le dessin pour sonder un autre point. Une case vaut une unité. Tu peux aussi sélectionner le dessin au clavier et utiliser les flèches.</p>
+<details open><summary>Refaire le calcul pour P</summary><p id="calc"></p><p>Choisis « Premier contact » et désactive B. P repasse à l’extérieur. Réactive B. Le programme a additionné deux nombres au même endroit. À aucun moment il n’a fallu lui dire de construire un pont.</p></details>
+<script>
+const el=id=>document.getElementById(id), svg=el('area'),fmt=(x,n=3)=>x.toFixed(n).replace('.',',');
+let px=0,py=0;
+function draw(){
+ const a=+el('d').value/2, both=el('on').checked, A=Math.hypot(px+a,py), B=Math.hypot(px-a,py),fa=3/(2+A*A),fb=both?3/(2+B*B):0,F=fa+fb;
+ for(const id of ['a','b','ca','cb','xa','xb']){
+ let tag=el(id);tag.setAttribute(id.startsWith('x')?'x':'cx',(id.endsWith('a')?-a:a)*100);
+ tag.style.display=id.endsWith('b')&&!both?'none':''}
+ // Résoudre F=1 en y² pour chaque abscisse x. Une zone vide sépare les deux lobes.
+ let path='',top=[],bottom=[];
+ function seal(){if(top.length)path+='M'+top.concat(bottom.reverse()).join('L')+'Z';top=[];bottom=[]}
+ for(let i=-960;i<=960;i++){
+  const x=i/200, h=both?1-x*x-a*a+Math.sqrt(9+4*a*a*x*x):1-(x+a)**2;
+  if(h<0){seal();continue}const y=Math.sqrt(h)*100;top.push([i/2,-y]);bottom.push([i/2,y])
+ }seal();el('blob').setAttribute('d',path);
+ el('links').setAttribute('d','M'+(-a*100)+' 0L'+px*100+' '+py*100+(both?'L'+a*100+' 0':''));
+ el('point').setAttribute('transform','translate('+px*100+' '+py*100+')');
+ el('sum').textContent='F(P) = '+fmt(fa)+' + '+fmt(fb)+' ≈ '+fmt(F);
+ el('state').textContent=Math.abs(F-1)<1e-10?'P est sur le bord':F>1?'P est dedans':'P est dehors';
+ el('out').textContent=fmt(2*a,2);
+ el('calc').textContent='A est à '+fmt(A)+' de P. Son influence vaut 3 / (2 + '+fmt(A)+'²) ≈ '+fmt(fa)+'. '+(both?'B est à '+fmt(B)+' de P et apporte environ '+fmt(fb)+'.':'B est éteinte. Sa contribution vaut zéro.')+' On compare la somme à 1 avant de l’arrondir.'
+}
+function place(x,y){px=Math.min(4.6,Math.max(-4.6,x));py=Math.min(1.63,Math.max(-1.85,y));draw()}
+function probe(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());place(p.x/100,p.y/100)}
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);probe(e)};svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))probe(e)};
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();place(px+.05*((e.key=='ArrowRight')-(e.key=='ArrowLeft')),py+.05*((e.key=='ArrowDown')-(e.key=='ArrowUp')))}};
+el('d').oninput=el('on').onchange=draw;el('reset').onclick=()=>place(0,0);
+for(const button of document.querySelectorAll('[data-d]'))button.onclick=()=>{el('d').value=button.dataset.d;el('on').checked=true;place(0,0)};draw();
+</script></html>

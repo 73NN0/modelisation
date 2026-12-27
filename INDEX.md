@@ -13,6 +13,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `DECISIONS.md` | Ce qui est tranché, par qui, pourquoi, et ce qui attend |
 | `INDEX.md` | Cette page |
 | `README.md` | Page d'accueil, pour Louis |
+| `REVUE-OPUS.md` | Guide de revue indépendante, état des cheveux et intégration dans le dépôt de Louis |
 | `VERSIONS.md` | Chaque version : ce qui change, avis de Louis, où la trouver |
 | `flake.lock` | Versions exactes des paquets du flake |
 | `flake.nix` | Environnement de travail Nix : Python, numpy, scipy, opencv, pandoc, chromium |
@@ -53,11 +54,52 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `ARBITRAGES.md` | Exceptions aux contrôles : seul Louis y écrit |
 | `ARBRE.md` | L'arbre en version lisible (fabriqué) |
+| `CATALOGUE-VUES.md` | Quelle image montre quel angle : à ouvrir avant tout relevé |
 | `ETUDE-IA.md` | Étude du code de TripoSG, entraînement d'une IA, ROCm, plan du cours |
+| `INTERDITS.tsv` | Les erreurs déjà commises et le signe mesurable qui les trahit, avec leurs seuils — non modifiable par un agent |
 | `LISEZ-MOI.md` | L'atelier, second projet : ce qu'il vise, ses fichiers |
+| `Mira-diagnostic-essai17.md` | Diagnostic d'Astra : le profil Blender partagé faussait la largeur des 43 mèches |
+| `Mira-reponse-a-Opus.md` | Réponse d'Astra aux cinq questions d'Opus, et son avis sur le graphe |
 | `REFERENCES-DIFF.md` | Chaque référence comparée à la méthode, comme un diff |
 | `arbre.json` | L'arbre de décision : noeuds, branches, opérateurs, contrôles |
+| `bilan-opus-pour-astra.md` | Bilan d'Opus : ses échecs sur les cheveux, les six motifs qui reviennent |
+| `carte-cheveux.md` | La carte de la coiffure : neuf pièces, leurs trajets, leurs largeurs mesurées, et ce qui reste à trancher |
+| `discussion-cheveux.md` | Fil des remarques de Louis sur les cheveux, croquis 17 à 34 et corrections de lecture |
+| `essai-10.md` | Préférences de Louis, encrage et limites visibles de profil |
+| `essai-11.md` | Retour de la pointe vers la joue, contrôles et recouvrement par Carre_01 |
+| `essai-12.md` | Profondeur de la boucle de joue sous le pan latéral, résultats et limites |
+| `essai-13.md` | Lecture des plis et de la pointe derrière le lobe, limites du shader |
+| `essai-5.md` | Reproduire l’essai 5, interpréter les contrôles et leurs limites |
+| `essai-6.md` | Observations de Sorin, reproduction et limites du rendu Encre et jade |
+| `essai-7.md` | Raie, hypothèses de départ, trois passes, mesures et limites |
+| `essai-8.md` | Frange, étude des recouvrements et résultats des trois passes sur l’avant |
+| `essai-9.md` | Tempe bifurquée, trois passes, test de brise et limites |
 | `essais.jsonl` | Le journal des essais, un par ligne, jamais effacé |
+| `frange-a.md` | Retour de Louis sur la frange A et reproduction du témoin |
+| `frange-b.md` | Comparaison des racines, avis sur les deux références japonaises et limites de l’étude B |
+| `frange-c.md` | Frange C, raccord du pan A2 guidé par huit coupes de Tripo 25K |
+| `frange-d.md` | Frange D, continuité au profil et limites à 80° |
+| `frange-e.md` | Coiffure E assemblée, lecture du dessus, neuf angles et limites de mouvement |
+| `frange-h.md` | Méthode, contrôles et limites du sommet H |
+| `frange-i.md` | Retour au profil de Louis et comparaison au témoin sans les dix pans |
+| `galerie-cheveux.html` | Galerie locale des planches, références, passes et vues de diagnostic de la coiffure |
+| `pans-et-mesures.md` | Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel |
+| `plan-graphe.md` | Plan de l'arbre devenu graphe de la méthode : ce qui manque et dans quel ordre |
+| `profil-tripo.md` | Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K |
+
+## atelier/cours
+
+| Fichier | Contenu |
+|---|---|
+| `01-representations.md` | Cours : maillage, courbes, champs implicites, particules ; pourquoi l'essai 4 n'a rien corrigé |
+| `02-matiere-et-animation.md` | Cours : rappel vers une forme désirée, quelle technique pour quel comportement, ce que Nine doit fournir |
+| `LISEZ-MOI.md` | À quoi sert le dossier cours, et ce qu'une leçon doit respecter |
+
+## atelier/garde
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Le garde : contrôles de géométrie en Odin qui échouent quand la construction trahit son guide |
 
 ## atelier/operateurs
 
@@ -80,12 +122,17 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `LISEZMOI.md` | Comment reconstruire Mira, et les formules du regard pour le moteur |
 | `armure.py` | Toute la tenue |
 | `build.py` | Lance toute la construction : corps, mains, tête, tenue |
+| `cheveux_blender.py` | Construit les meches avec Blender a partir des guides JSON : courbe, profil en croissant, effilement |
+| `cheveux_carte.py` | Carte de lecture de la coiffure : combien de pièces et qui passe devant qui, sans rien construire |
 | `cheveux_controle.py` | Cheveux : contrôle de ce qui se voit, rouge, bleu, jaune |
 | `cheveux_coque.py` | Cheveux : construction de la coque, bord bas par angle |
 | `cheveux_crane.py` | Cheveux : coupes du crâne V21, pour ne jamais rentrer dans la tête |
 | `cheveux_fondus.py` | Cheveux, essai implicite : guides de mèches fondus par union douce, surface extraite |
 | `cheveux_lance.py` | Cheveux : refait relevé, coque, contrôle et planche en une commande |
+| `cheveux_largeurs.py` | Relevé des largeurs : dents du bord bas et écartement des trajets, sans rien construire |
 | `cheveux_meches.py` | Cheveux, essai de mèches : coque en sous-couche, frange en rubans, mèche B soulevée |
+| `cheveux_passes.py` | Contrôles de normales et de profondeur en fausses couleurs, rastérisés en numpy au cadrage de cheveux_rendu |
+| `cheveux_planche.py` | Planche de jugement : une ligne par état, une colonne par angle, avec les deux contrôles de profondeur |
 | `cheveux_releve.py` | Cheveux : relevé sur la planche (masques, queue, yeux, recalage) |
 | `cheveux_rendu.py` | Cheveux : rendu gris avec Blender, dont deux vues sans dessin |
 | `cheveux_tripo.py` | Cheveux : l'arrière caché par la queue, pris sur Tripo et recalé sur la tête V21 |
@@ -121,10 +168,13 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `arbre.py` | Vérifie l'arbre de décision et fabrique atelier/ARBRE.md |
 | `descriptions.tsv` | Les descriptions de cet index |
+| `entree.py` | Lecture du graphe par tâche et vérification des octets contre les pointeurs Git LFS |
 | `indexer.py` | Fabrique cet index |
 | `mesurer_glb.py` | Mesure un modèle : triangles, pièces, défauts |
 | `pdf.css` | Apparence des PDF |
 | `pdf.sh` | Refait les deux PDF |
+| `test_entree.py` | Recette hors ligne du graphe et des erreurs LFS |
+| `vues.py` | Vérifie le catalogue des vues et refait la table « quelle image montre cet angle ? » |
 
 ## outils/atelier
 
@@ -136,6 +186,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
+| `Mira-carte-pieces.png` | Les sept pièces lues sur les quatre vues du dessin, à valider par Louis avant tout relevé |
+| `Mira-largeurs.png` | Les largeurs mesurées sur le dessin : place disponible entre pièces, et dents du bord bas |
 | `V03.jpg` | V3, premiers essais d'Astra |
 | `V04-V05.jpg` | V4 et V5, études de tête |
 | `V05-V06-coiffure.jpg` | V5 et V6, coiffure |
@@ -172,6 +224,18 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `*` | Astra : modèle de l'étude du regard |
 | `*.zip` | Astra : scripts et explication de l'étude du regard |
+
+## sources/astra/10-rotation-360
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Mira en rotation 360 degres, corps entier, generee par Astra : la coiffure sous tous les angles d'un seul tenant |
+
+## sources/astra/11-retours
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Neuf captures transmises par Louis, diagnostic de l’essai 17, réponse à Opus et étude du pan |
 
 ## sources/astra/2-sculpture
 
@@ -214,6 +278,32 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `reponse-metaballes-*` | Astra : métaballes et nature de Mira (question à Louis) |
 | `reponse-sdf-*` | Astra : SDF, fluides, bras extensible, états de Mira |
 
+## sources/astra/7-etudes
+
+| Fichier | Contenu |
+|---|---|
+| `Atelier-Mira-essai5.md` | Étude de l’atelier, masquage des iris et comparaison des représentations |
+| `Deux-gouttes.html` | Démonstration interactive du pont entre deux gouttes |
+| `Mira-contexte-etudes-v2.md` | Contexte du cours sur la matière et les transformations, archive du 25 décembre |
+| `messages.md` | Trois textes transmis par Louis sur les gouttes, la matière et la construction des cheveux |
+
+## sources/astra/8-raie-dessus
+
+| Fichier | Contenu |
+|---|---|
+| `LISEZ-MOI.md` | Astra : ce que contient le dossier de la raie vue du dessus |
+| `raie-dessus-dessin.png` | Astra : dessin d'intention de la raie vue du dessus, sans et avec la queue |
+| `raie-dessus-planche.png` | Astra : la même vue comparée au modèle de l'essai 12 |
+| `reponse-raie-dessus.md` | Astra : les mèches naissent le long d'une raie décalée, pas d'un point |
+
+## sources/astra/9-vues-manquantes
+
+| Fichier | Contenu |
+|---|---|
+| `LISEZ-MOI.md` | Astra : ce que montrent les deux vues générées du profil droit, laquelle Louis a retenue, et ce qui reste à comparer au dessin d'origine |
+| `profil-droit-et-trois-quarts-arriere-1.png` | Astra, image générée : profil droit (côté sans barrette) et trois quarts arrière droit, mèche de joue descendant jusqu'à la bouche — version retenue par Louis |
+| `profil-droit-et-trois-quarts-arriere-2-frange-courte.png` | Astra, image générée : le même profil droit et trois quarts arrière droit, mais la mèche de joue s'arrête vers le nez |
+
 ## sources/dessins
 
 | Fichier | Contenu |
@@ -221,9 +311,9 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `corps-dos-corrige.png` | RÉFÉRENCE du corps, dos remis à l'endroit |
 | `corps-dos-original-INVERSE.png` | Dos d'origine, queue et foulard du mauvais côté : ne pas utiliser |
 | `corps-face.png` | RÉFÉRENCE du corps, face |
-| `corps-profil-droit.png` | RÉFÉRENCE du corps, profil droit |
+| `corps-profil-droit.png` | RÉFÉRENCE du corps, profil droit — et le SEUL dessin du côté droit de la TÊTE, celui sans barrette |
 | `corps-profil-gauche.png` | RÉFÉRENCE du corps, profil gauche |
-| `planche-armure.png` | RÉFÉRENCE de la tenue et de la pose |
+| `planche-armure.png` | RÉFÉRENCE de la tenue et de la pose — son panneau gauche montre aussi les CHEVEUX EN MOUVEMENT et le dessus-avant du crâne |
 | `planche-combinaison.png` | Première piste de costume, non retenue |
 | `planche-tete.png` | RÉFÉRENCE de la tête : quatre vues, avec et sans cheveux |
 
@@ -232,6 +322,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | Fichier | Contenu |
 |---|---|
 | `*` | Démonstrateur du corps en anneaux |
+
+## sources/essais/carte
+
+| Fichier | Contenu |
+|---|---|
+| `largeurs.tsv` | Chiffres du relevé des largeurs, par pièce et par station |
 
 ## sources/essais/cheveux-coque
 
@@ -267,6 +363,38 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `14-*` | Louis : la queue cache l'arrière sur le contrôle de profil |
 | `15-*` | Louis : encoche de l'oreille, de trois quarts |
 | `16-*` | Louis : bord droit sur le front, côté barrette |
+| `17-raie-et-queue.webp` | Louis, tracé de la raie et hypothèse de longueur détachée |
+| `18-profil-frange-tempe-nuque.webp` | Louis, profil annoté après l’essai 7, frange, tempe, attache et nuque |
+| `19-essai7-trois-quarts.webp` | Louis, détail de la première colonne de la planche Tripo, Mira essai 7 à +38° en matériaux de contrôle |
+| `20-tripo-et-dessin.webp` | Louis, volumes de Tripo et dessin de référence, avec et sans queue |
+| `21-departs-annotes.webp` | Louis, départs, arche et raccords de la tempe à +38° sur l’essai 7 |
+| `22-tempe-essai8.webp` | Louis, raccord en relief et petite pointe isolée de l’essai 8 |
+| `23-tempe-dessin.webp` | Louis, trajet commun sous la barrette et séparation autour de l’oreille |
+| `24-intention-tempe.webp` | Louis, copie de la planche de direction retenue pour la tempe |
+| `25-ouverture-frange.webp` | Louis, fente injustifiée à éviter dans la frange de la planche d’intention |
+| `26-volume-doux.webp` | Louis, préférence pour la douceur du profil et de la nuque sur la planche d’intention |
+| `27-frange-encree.webp` | Louis, frange encrée de l’essai 9 et superpositions au-dessus de l’œil |
+| `28-tempe-encree.webp` | Louis, mouvement de la mèche devant l’oreille et pointes de la nuque |
+| `29-virgule-profil.webp` | Louis, la mèche en virgule devant l’oreille sur le profil avec queue |
+| `30-tempe-superposition.webp` | Louis, gros plan des chemins rouge et jaune devant l’oreille |
+| `31-coupe-rubans.webp` | Louis, coupe des deux mèches superposées |
+| `32-profil-superposition.webp` | Louis, trajets de la boucle et du pan sur le profil entier |
+| `33-volumes-de-repli.webp` | Louis, planche d’intention retenue comme piste de repli pour les grands volumes de la coupe |
+| `34-retour-tempe-12.webp` | Louis, comparaison des essais 11 et 12 avec préférence pour la tempe de l’essai 12 |
+| `35-profil-meche-qui-passe-dessous.png` | Louis, la mèche de tempe qui passe sous A3, sous B2 et sous C et ressort derrière l'oreille |
+| `36-face-meches-du-haut-et-du-milieu.png` | Louis, de face : les mèches passent par le haut du crâne, et une mèche descend au milieu du front |
+| `37-profil-meche-devant-oreille.png` | Louis, de profil : la mèche fait le tour par le haut avant de tomber droit devant l'oreille ; croix sur l'attache |
+| `38-dos-meches-en-arcs.png` | Louis, de dos : six arcs qui redescendent verticalement, à la place de rayons droits |
+| `39-profil-et-dos-attache-corrigee.png` | Louis, attache de la queue barrée et corrigée de profil et de dos, sillon resitué en rose, mèche D retracée |
+| `40-trois-quarts-meche-dessous.png` | Louis, la mèche D au trois-quarts : elle file vers l'arrière et une partie descend devant l'oreille |
+| `41-dos-lignes-des-meches.png` | Louis, de dos : six arcs redessinés sur les lignes claires du dessin, et centre de l'élastique ramené à droite |
+| `42-profil-la-raie.png` | Louis, de profil : la raie, courte, du sommet au milieu du crâne avant ; ma version trop longue rayée en jaune |
+| `43-essai15-pointe-coupee.png` | Louis, l'essai 15 de profil, cheveux à gauche et crâne nu à droite : un rond rouge entoure une pointe de mèche coupée net devant l'oreille |
+| `44-sillons-incompris.png` | Louis, trois vues empilées de la masse de cheveux (rendu gris, puis deux en fausses couleurs) : des sillons tracés en jaune et des points d'interrogation, il ne comprend pas d'où ils viennent |
+| `45-racines-front.webp` | Profil A annoté par Louis, racines et vide devant le front |
+| `46-dessus-racines.webp` | Maillage en huit vues indiqué par Louis pour le départ des mèches |
+| `47-profil-aplomb.webp` | Louis repère la verticale au-dessus du bord antérieur de l’oreille |
+| `48-retour-raie-h.webp` | Louis décrit les petits pans de la raie de H comme des tuiles |
 
 ## sources/lourds
 
@@ -320,17 +448,54 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `LIENS.md` | Modèle 3D de tête fait avec Codex dans Blender, validé de face seulement |
 | `*` | Capture liée à anastasia-codex/LIENS.md |
 
+## sources/references-externes/bezier-meches
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Mèches de devant refaites en courbes de Bézier : section en croissant, pointe en un sommet, 78 min contre 6 h 30 |
+| `fil.md` | Texte intégral du fil sur les mèches en courbes de Bézier, tel que transmis par Louis |
+
+## sources/references-externes/calotte-et-meches
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Une chevelure colorée pièce par pièce, maillage apparent : calotte continue, frange par-dessus |
+
 ## sources/references-externes/character-3d
 
 | Fichier | Contenu |
 |---|---|
 | `LIENS.md` | Dépôt CheshireMew/character-3d, licence MPL-2.0, scripts à lire avant installation |
 
+## sources/references-externes/coiffure-traditionnelle
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Montage d'une coiffure japonaise traditionnelle, étape par étape |
+
+## sources/references-externes/controle-par-rotation
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Référence et modèle côte à côte en rotation continue : une méthode de contrôle |
+
 ## sources/references-externes/conxel
 
 | Fichier | Contenu |
 |---|---|
 | `LIENS.md` | Dépôt Conxel : un pixel porte sa pièce et sa couche ; licence et leçon |
+
+## sources/references-externes/flux-27
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Vidéo et sept captures de Louis sur maillage, retouches et génération. Lecture dans REFERENCES-DIFF. |
+
+## sources/references-externes/planche-controles-vrm
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Planche de contrôles d'un modèle VRM anime trouvée par Louis : grille versions x angles, masques, décomposition |
 
 ## sources/references-externes/religieuse-maj
 
@@ -365,12 +530,27 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `LIENS.md` | Vidéo « Cube to Sorin » : d'où elle vient |
 | `*.mp4` | Vidéo « Cube to Sorin », 30 s : anneaux, cheveux en deux étages |
 
+## sources/references-externes/topologie-8-vues
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Topologie d'une chevelure anime sous huit angles, dont la première vue du dessus du dépôt |
+| `expressions-tournant.mp4` | Vidéo du fil : la tête tourne en montrant les expressions faciales et les cheveux posés sur le maillage |
+| `fils.md` | Textes intégraux des deux fils d'origine (L_ARCH_01 et zenmai_lab555), avec leurs adresses |
+
 ## sources/references-externes/topologie-boucles
 
 | Fichier | Contenu |
 |---|---|
 | `LIENS.md` | Images de topologie (boucles et lignes musculaires) trouvées par Louis, auteur à retrouver |
+| `rubans-cheveux-longs.png` | Topologie de cheveux longs en rubans de quadrilatères, trouvée par Louis |
 | `*` | Image de topologie liée à topologie-boucles/LIENS.md |
+
+## sources/references-externes/topologie-couettes
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Couettes tressées en rendu puis en fil de fer : où mettre la densité du maillage |
 
 ## sources/tripo
 

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Vérifie l'arbre de décision de l'atelier et en fabrique la version lisible.
 
+    python3 outils/arbre.py --ouvrir cheveux --angle dessus [--json]
+    python3 outils/arbre.py --ouvrir tout   contrôle tous les médias LFS
     python3 outils/arbre.py             vérifie, puis écrit atelier/ARBRE.md
     python3 outils/arbre.py --verifier  vérifie seulement (code 1 si erreur)
     python3 outils/arbre.py --ouverts   liste les noeuds ouverts et ce qu'ils attendent
@@ -10,7 +12,9 @@ Les données sont dans atelier/arbre.json (l'arbre) et atelier/essais.jsonl
 Format JSON choisi parce que Python et Odin (core:encoding/json) le lisent sans
 dépendance.
 """
+import entree
 import json
+import subprocess
 import pathlib
 import sys
 
@@ -26,7 +30,14 @@ def charger():
     for n, l in enumerate((A / "essais.jsonl").read_text("utf-8").splitlines(), 1):
         if l.strip():
             e = json.loads(l)
+            if e["id"] in essais:
+                raise ValueError(f"Essai dupliqué, ligne {n}")
             essais[e["id"]] = e | {"_ligne": n}
+    # La relation essai → branche est enregistrée une seule fois dans le journal.
+    for nid, node in arbre["noeuds"].items():
+        for b in node["branches"]:
+            b["essais"] = [k for k,e in essais.items()
+                           if e["noeud"] == nid and e["branche"] == b["id"]]
     return arbre, essais
 
 
@@ -60,13 +71,24 @@ def verifier(arbre, essais):
         if "fichier" in c and not (R / c["fichier"]).exists():
             err.append(f"contrôle {cid} : fichier absent {c['fichier']}")
     for rid, chemin in Rf.items():
-        if not (R / chemin).exists():
+        # Un essai vit sur sa branche, pas sur main : le graphe doit pouvoir le
+        # désigner quand même. On reprend la syntaxe de git, « branche:chemin »,
+        # et on vérifie l'objet dans cette branche plutôt que sur le disque.
+        # Sans cela, séparer les essais des sources casserait le graphe, alors
+        # que c'est précisément lui qui doit garder leur trace.
+        if ":" in chemin:
+            branche, _, interne = chemin.partition(":")
+            vu = subprocess.run(["git", "-C", R, "cat-file", "-e", f"{branche}:{interne}"],
+                                capture_output=True)
+            if vu.returncode:
+                err.append(f"référence {rid} : absente de {branche} — {interne}")
+        elif not (R / chemin).exists():
             err.append(f"référence {rid} : chemin absent {chemin}")
     for eid, e in essais.items():
         n = N.get(e["noeud"])
         if n is None or e["branche"] not in {b["id"] for b in n["branches"]}:
             err.append(f"essai {eid} (ligne {e['_ligne']}) : noeud ou branche inconnus")
-    return err
+    return err + entree.valider(arbre, essais)
 
 
 def rendu(arbre, essais):
@@ -74,6 +96,17 @@ def rendu(arbre, essais):
     out = ["# Arbre de décision de l'atelier", "",
            "Fichier fabriqué par `python3 outils/arbre.py` à partir de `atelier/arbre.json`. Ne pas le modifier à la main.", "",
            "Légende : ✔ choisie · ? candidate · … à essayer · ✘ échouée · ⛔ interdite", "", "## Règles", ""]
+    out[-2:] = ["## Reprendre le travail", ""]
+    for nid, n in N.items():
+        if "reprise" in n:
+            out.append(f"- `python3 outils/arbre.py --ouvrir {nid}` · {n['reprise']['action']}")
+    out += ["", "## Branches Git", ""]
+    for name, note in arbre["branches_git"].items():
+        out.append(f"- `{name}` · {note}")
+    out += ["", "## Essais à écarter", ""]
+    for name, note in arbre["impasses"].items():
+        out.append(f"- `{name}` · {note}")
+    out += ["", "## Règles", ""]
     for k, v in arbre["regles"].items():
         out.append(f"- **{k.replace('_', ' ')}** : {v}")
     out += ["", "## Vue d'ensemble", "", "```"]
@@ -157,7 +190,9 @@ def main():
     err = verifier(arbre, essais)
     for e in err:
         print("ERREUR", e)
-    if "--ouverts" in sys.argv:
+    if "--ouvrir" in sys.argv and not err:
+        sys.exit(entree.ouvrir(arbre, essais, sys.argv[1:]))
+    if "--ouverts" in sys.argv and not err:
         for nid, n in arbre["noeuds"].items():
             if n["etat"] == "ouvert":
                 print(f"{nid} : {n.get('attend', '(à explorer)')}")

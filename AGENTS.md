@@ -1,15 +1,52 @@
 # Consignes pour tout agent (Claude, Codex, Astra)
 
-État au 25 décembre 2026. Remplace l'ancienne note « COMMENCER-ICI ». Si une note de `sources/` contredit cette page ou `DECISIONS.md`, **cette page gagne** : les sources sont des photos d'époque.
+**Périmètre.** Les commandes Python ci-dessous appartiennent au dépôt de recherche existant. Pour le futur outil, partir du graphe et réserver Python à l’interfaçage avec Blender. Voir DECISIONS.md.
+
+**Entrée par le graphe.** Lancer `python3 outils/arbre.py --ouvrir cheveux`, `--ouvrir corps` ou `--ouvrir tete`. Ajouter `--angle dessus` ou `--json` au besoin. `--ouvrir tout` vérifie les fichiers LFS de l’index. Lire les médias indiqués. Une anomalie signale un fichier absent, un pointeur ou des octets différents de l’index. Vérifier les changements locaux avant récupération.
+
+## Où vivent les choses
+
+**`main` porte le savoir commun** : les dessins, les références externes, les
+images annotées de Louis, les notes et décisions, le graphe, et l'outillage —
+relevé, contrôles, planches de jugement, garde. Tout ce dont les deux côtés ont
+besoin.
+
+**Les essais restent sur leur branche** : scripts de construction, planches de
+rendu, `.obj`, `.blend` d'essai, `sources/essais/`. Un essai est une tentative,
+pas un acquis.
+
+**Mais le graphe sur `main` sait où ils sont.** `atelier/essais.jsonl` liste les
+38 essais, chacun avec son champ `ou` : la branche, le SHA, et la commande pour
+lire sa trace sans changer de branche.
+
+```
+git show astra/frange-bezier:sources/essais/frange/I/vue1.png > /tmp/x.png
+```
+
+`atelier/arbre.json` et `atelier/CATALOGUE-VUES.md` désignent de la même façon
+ce qui vit ailleurs, avec la syntaxe de git : **`branche:chemin`**.
+`outils/arbre.py` et `outils/vues.py` vérifient alors l'objet dans la branche
+au lieu du disque.
+
+C'est né d'un échec : la géométrie des essais 5 à 13 existait sur
+`astra/frange-flux` depuis trois jours, et rien sur la branche de travail ne
+disait où la lire. Opus a reconstruit depuis zéro, en moins bien.
+
 
 ## État
 - **Version actuelle : V21**, dans `modele/`. Tête, oreilles et regard jugés très réussis par Louis : **ne pas y toucher**.
-- **Cheveux : méthode non tranchée.** La coque (branche `opus/cheveux-mesure`, puis main) a été refusée par Louis le 24 décembre : « travailler par groupes de mèches ». Elle est classée échouée dans `atelier/arbre.json`. Le relevé, le recalage et les contrôles restent valables. **Ne rien construire pour les cheveux** tant que Louis n'a pas tranché avec Astra (noeud `cheveux`, et noeud `matiere` sur la nature de Mira).
+- **Cheveux : méthode non tranchée.** La coque (branche `opus/cheveux-mesure`, puis main) a été refusée par Louis le 24 décembre : « travailler par groupes de mèches ». Elle est classée échouée dans `atelier/arbre.json`. Le relevé, le recalage et les contrôles restent valables.
+- **Reprise des cheveux.** Consulter [le graphe généré](atelier/ARBRE.md) et les scènes de `sources/essais/frange/`. Les références à astra/frange-flux dans les anciennes notes sont historiques. La scène 12 est dans `sources/essais/dessous/`. Pour les transferts à Louis, fournir le bundle incrémental et ses objets LFS ensemble. Louis se charge du push.
+- **Ne rien publier en V22** sans l'accord de Louis. La méthode des cheveux reste ouverte (noeud `cheveux`).
 - **Deux projets dans ce dépôt :** Mira, et l'**atelier** (`atelier/`), l'outil qui doit servir à modéliser Mira puis d'autres personnages, des bâtiments, des villes.
 - Ensuite : corps de profil, tenue qui suit, mains, squelette, moteur Odin.
 
 ## Que lire
-Ne pas tout lire. Commencer par cette page. **Avant toute étape, lire dans `syntheses/Mira-reference.md` les fiches qui la concernent** : chaque erreur déjà faite y est décrite avec sa cause et sa solution. Puis :
+Ne pas tout lire. Commencer par cette page. **Avant toute étape, lire dans `syntheses/Mira-reference.md` les fiches qui la concernent** : chaque erreur déjà faite y est décrite avec sa cause et sa solution.
+
+**Et avant tout relevé, ouvrir `atelier/CATALOGUE-VUES.md`** pour voir ce qu'on a déjà sur l'angle qu'on travaille. `INDEX.md` range les fichiers par leur rôle ; le catalogue les range **par angle**, ce qui n'est pas la même chose. Une image classée « référence du corps » peut être la seule à montrer la tête d'un côté qu'on n'a nulle part ailleurs. C'est arrivé deux fois : `sources/dessins/corps-profil-droit.png` est le seul dessin du profil droit, et `sources/astra/8-raie-dessus/raie-dessus-dessin.png` la seule vue de dessus — les deux ont été déclarées inexistantes pendant trois jours de travail sur les cheveux. `python3 outils/vues.py --angle dessus` répond en une ligne.
+
+Puis :
 
 | Tâche | Lire |
 |---|---|
@@ -38,6 +75,7 @@ python3 outils/mesurer_glb.py modele/mira.glb   # depuis la racine
 Le dépôt vit sur GitHub et les gros fichiers passent par **Git LFS** : `.blend`, `.glb`, `.pkl`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.pdf`, `.mp4`, `.zip` (liste dans `.gitattributes`).
 - **Sans `git-lfs` installé, un clone ne donne que des pointeurs texte** (quelques lignes) à la place des vraies images, planches, `.blend` et `.glb` : rien ne s'ouvre, rien ne se regarde. C'est bloquant pour toute étape qui demande de comparer une planche à un dessin.
 - `nix develop` l'installe (paquet `git-lfs` du flake). Sinon : installer `git-lfs`, puis `git lfs install` une fois par machine.
+- **Toute commande git qui touche aux fichiers** (`switch`, `checkout`, `merge`, `pull`, `clean`) doit tourner **dans `nix develop`**, sinon : `git-lfs: command not found`, `fatal: the remote end hung up`, et un arbre de travail laissé à moitié écrasé. Vu le 25 décembre sur un `git switch -c`.
 - Après un `clone` ou un `pull`, vérifier que les gros fichiers sont bien là : `git lfs pull` au besoin, puis `file planches/*.png` doit dire « PNG image data », jamais « ASCII text ».
 - **L'historique complet a été réécrit le 25 décembre** (migration LFS, `git lfs migrate import --everything`) : tous les hash de commit ont changé sur toutes les branches. Un clone fait avant cette date ne correspond plus à rien ; repartir d'un clone frais.
 - Un nouveau gros fichier binaire : vérifier qu'il tombe dans une des extensions ci-dessus avant de le committer. Sinon, ajouter son extension à `.gitattributes` (`*.ext filter=lfs diff=lfs merge=lfs -text`) **avant** le premier commit qui l'ajoute.
@@ -66,6 +104,8 @@ Louis ne doit pas avoir à repérer les défauts à votre place. Tout ce qu'il f
 - Un pourcentage global cache les défauts locaux : 1 % d'une vue peut être un bord bien visible.
 - Une coque **en trop** ne s'excuse jamais par une pièce à venir. Seules la frange et la queue peuvent la couvrir.
 - Les retours de Louis sont des images annotées dans `sources/louis/`. Une consigne qui en cite une demande de l'**ouvrir** et de la regarder.
+- **Dans `tmp/`, le nom groupe les fichiers.** Quand Louis transmet un fil, il dépose le message dans `<sujet>.md` et ses pièces jointes sous le même préfixe : `<sujet>-image1.jpeg`, `<sujet>-video1.mp4`. Tout ce qui partage le préfixe va ensemble, et le `.md` donne le texte — inutile d'essayer de lire X, qui refuse la lecture automatique. Le 27 décembre, Opus a cherché à lire les liens et déclaré les fils « non lus » alors que leur contenu était là, sous ses yeux, dans `tmp/`.
+- **`tmp/` se vide.** Son `README.md` dit « les déplacer », pas les copier : après rangement il ne doit rester que ce `README.md`. Vérifier avant de rendre la main.
 
 ## Ranger son travail
 1. Travailler dans une branche à son nom : `claude/cheveux`, `astra/regard`. Ne jamais écrire dans `main` sans l'accord de Louis.
@@ -83,6 +123,7 @@ Louis ne doit pas avoir à repérer les défauts à votre place. Tout ce qu'il f
 
 ## Mesurer : règles absolues
 Ces règles viennent d'erreurs réelles (guide 4.7 et 15). Ne pas les discuter.
+0. **Chercher ses sources avant de mesurer.** Ouvrir `atelier/CATALOGUE-VUES.md` et vérifier ce qu'on a pour l'angle travaillé. Ne jamais écrire « aucun dessin pour cet angle » sans l'avoir consulté. Une image ajoutée se décrit là aussi, sinon `python3 outils/vues.py --verifier` échoue.
 1. **Mesurer avant de construire.** Aucune forme sans relevé sur la planche.
 2. **Ne jamais inventer une valeur.** Si la séparation automatique échoue, tracer un polygone à la main sur la grille. Sinon, s'arrêter et le dire.
 3. **Regarder chaque étape en image** avant de s'en servir : masque en couleur sur le dessin, polygone, recalage.
