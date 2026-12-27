@@ -58,6 +58,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `LISEZ-MOI.md` | L'atelier, second projet : ce qu'il vise, ses fichiers |
 | `REFERENCES-DIFF.md` | Chaque référence comparée à la méthode, comme un diff |
 | `arbre.json` | L'arbre de décision : noeuds, branches, opérateurs, contrôles |
+| `carte-cheveux.md` | La carte de la coiffure : neuf pièces, leurs trajets, leurs largeurs mesurées, et ce qui reste à trancher |
 | `discussion-cheveux.md` | Fil des remarques de Louis sur les cheveux, croquis 17 à 34 et corrections de lecture |
 | `essai-10.md` | Préférences de Louis, encrage et limites visibles de profil |
 | `essai-11.md` | Retour de la pointe vers la joue, contrôles et recouvrement par Carre_01 |
@@ -107,6 +108,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `cheveux_crane.py` | Cheveux : coupes du crâne V21, pour ne jamais rentrer dans la tête |
 | `cheveux_fondus.py` | Cheveux, essai implicite : guides de mèches fondus par union douce, surface extraite |
 | `cheveux_lance.py` | Cheveux : refait relevé, coque, contrôle et planche en une commande |
+| `cheveux_largeurs.py` | Relevé des largeurs : dents du bord bas et écartement des trajets, sans rien construire |
 | `cheveux_meches.py` | Cheveux, essai de mèches : coque en sous-couche, frange en rubans, mèche B soulevée |
 | `cheveux_releve.py` | Cheveux : relevé sur la planche (masques, queue, yeux, recalage) |
 | `cheveux_rendu.py` | Cheveux : rendu gris avec Blender, dont deux vues sans dessin |
@@ -167,6 +169,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-detail-raie.png` | Essai 6, identification des pièces visibles à la naissance de la frange |
 | `Mira-encre-essai6.png` | Comparaison des deux rendus de la même coupe avec le dessin |
 | `Mira-frange-essai5.png` | Frange, essai 5, vue de référence et retrait temporaire des mèches à −38° |
+| `Mira-largeurs.png` | Les largeurs mesurées sur le dessin : place disponible entre pièces, et dents du bord bas |
 | `Mira-profil-Tripo.png` | Profil, trois quarts avant et arrière de l’essai 7 et de Tripo, avec le dessin |
 | `Mira-profil-controles.png` | Évolution de la virgule, vues opposées et contrôle des couches |
 | `Mira-profil-essai11.png` | Profil des essais 10 et 11, détail sous lumière douce et trois-quarts |
@@ -292,6 +295,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | Fichier | Contenu |
 |---|---|
 | `*` | Démonstrateur du corps en anneaux |
+
+## sources/essais/carte
+
+| Fichier | Contenu |
+|---|---|
+| `largeurs.tsv` | Chiffres du relevé des largeurs, par pièce et par station |
 
 ## sources/essais/cheveux-coque
 

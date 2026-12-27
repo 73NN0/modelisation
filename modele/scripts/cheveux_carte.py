@@ -273,4 +273,5 @@ def main():
           f"contre 33 guides à l'essai 5 et 61 à l'essai 3.")
 
 
-main()
+if __name__ == "__main__":   # importable : cheveux_largeurs.py réutilise LECTURE et lisser
+    main()

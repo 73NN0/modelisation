@@ -30,3 +30,27 @@ Ce qui est directement utile pour Mira :
 
 Ce qu'elle ne dit pas : comment les mèches sont construites. Aucune vue de
 maillage, aucune courbe guide.
+
+## Le propos du fil d'origine, rapporté par Louis
+
+L'auteur hésitait à partager sa méthode. Son idée, en une phrase : se servir
+d'OpenCV pour **donner au modèle de langage une vision qui perçoive aussi la
+profondeur**, et non seulement la silhouette.
+
+C'est le point à retenir, et il nous manque. Nos contrôles comparent des
+**masques plats** : un pourcentage en trop, un pourcentage manquant. Deux
+formes très différentes peuvent donner le même masque — c'est exactement
+l'échec de la coque, 0 % de défaut de silhouette et structure fausse.
+
+Les deux cases `shape` et `gap` sont la réponse :
+
+- **`shape`** affiche les **normales** en fausses couleurs. Un plat devient une
+  grande zone d'une seule teinte ; une cassure, une frontière nette. C'est le
+  seul contrôle qui aurait montré d'un coup d'œil les « grands pans plats » et
+  les « murs droits » que Louis a dû repérer lui-même depuis l'essai 7.
+- **`gap`** affiche une **distance** en fausses couleurs. Un écart se voit et
+  se situe, au lieu d'être résumé par un pourcentage.
+
+[Inference] Les deux sont peu coûteux : Blender sait déjà sortir une passe de
+normales et une passe de profondeur, et `cheveux_rendu.py` fait déjà le rendu.
+À ajouter aux contrôles avant le prochain essai de construction.
