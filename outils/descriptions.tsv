@@ -326,6 +326,8 @@ modele/scripts/frange/iris_e.py	Compte les points jaunes visibles au cadrage de 
 modele/scripts/frange/relief_e.py	Compare les coupes du sommet des coiffures Tripo, D et E
 planches/frange-sommet-e.svg	Projection du dessus sans accessoires, sous-couche visible de D et E
 modele/scripts/frange/lumiere_f.py	Étude F, ombres de contact sur la géométrie E
+outils/entree.py	Lecture du graphe par tâche et vérification des octets contre les pointeurs Git LFS
+outils/test_entree.py	Recette hors ligne du graphe et des erreurs LFS
 planches/Mira-Coiffure-E.png	Face, trois-quarts, profil et dos de la coiffure E
 planches/Mira-Frange-C.png	Relief du front comparé au témoin B
 planches/Mira-Frange-D.png	Ouvertures de profil et raccord D

@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "date": "2026-12-25",
+  "version": 2,
+  "date": "2026-12-27",
   "lecture": "Chaque noeud pose une question. Chaque branche est une réponse possible, avec ses opérateurs, ses contrôles et ses essais. statut : choisie, candidate, a_essayer, echouee, interdite. Une branche échouée n'est jamais effacée : elle garde sa raison, c'est une donnée. Le retour arrière suit la règle retour de la branche puis la règle generale_retour.",
   "regles": {
     "generale_retour": "Une branche est déclarée échouée quand le même contrôle échoue après trois corrections de nature différente, ou quand Louis la refuse. On remonte alors au noeud parent, on note la raison dans essais.jsonl et on prend la branche candidate suivante. Si toutes les branches d'un noeud ont échoué, on remonte d'un noeud de plus.",
@@ -122,7 +122,7 @@
           "sources": [
             "saruda-ken"
           ],
-          "note": "Donne le relief sans profil. Générées par IA chez saruda_ken : à traiter comme une supposition."
+          "note": "Normales et profondeur générées proposent un relief à vérifier. Les passes issues de notre propre modèle en décrivent les surfaces visibles."
         },
         {
           "id": "vues_generees",
@@ -217,17 +217,12 @@
             "trois_quarts",
             "regard_applique"
           ],
-          "essais": [
-            "tete-V17",
-            "tete-V18",
-            "tete-V19",
-            "tete-V20",
-            "tete-V21"
-          ],
           "sources": [
             "topologie-boucles",
             "sorin",
-            "manaimovie"
+            "manaimovie",
+            "expressions",
+            "visages"
           ]
         },
         {
@@ -257,7 +252,23 @@
           ],
           "note": "Tête générée trop molle dans les fichiers Tripo (mesures). À réessayer seulement comme référence de volume."
         }
-      ]
+      ],
+      "reprise": {
+        "branche": "anneaux",
+        "base": "tete-V21",
+        "action": "Protéger la V21. Comparer les expressions dans plusieurs poses et contrôler la visibilité des yeux.",
+        "ouvrir": {
+          "crane": "V21",
+          "expressions": "Expressions en mouvement",
+          "visages": "Maillage en expression",
+          "boucles-visage": "Directions des boucles",
+          "saruda-film": "Lecture du profil et des paupières"
+        },
+        "vues": [
+          "sources/dessins/planche-tete.png",
+          "sources/dessins/corps-profil-droit.png"
+        ]
+      }
     },
     "corps": {
       "question": "Comment construire le corps ?",
@@ -272,15 +283,16 @@
           "operateurs": [
             "anneaux"
           ],
-          "essais": [
-            "corps-V13",
-            "corps-V15",
-            "corps-V16"
-          ],
           "controles": [
             "trois_quarts"
           ],
-          "note": "Profil à refaire (DECISIONS.md, à trancher)."
+          "note": "Profil à refaire (DECISIONS.md, à trancher).",
+          "sources": [
+            "buste",
+            "coude",
+            "bassin",
+            "25k"
+          ]
         },
         {
           "id": "base_adaptee",
@@ -307,13 +319,33 @@
           ],
           "note": "Le corps Tripo est jugé très bien fait par Louis."
         }
-      ]
+      ],
+      "reprise": {
+        "branche": "anneaux_corps",
+        "base": "corps-V16",
+        "action": "Le corps V16 est repris dans V21. Relever les profondeurs de profil et préserver la face avant de reprendre la tenue.",
+        "ouvrir": {
+          "p20": "Lire les fiches P20 à P24",
+          "crane": "Scène de référence V21",
+          "corps-source": "Entrée du script corps.py",
+          "25k": "Contrôle des volumes",
+          "buste": "Trajets du torse",
+          "coude": "Déformations des bras et doigts",
+          "bassin": "Hanche, jambe et pied"
+        },
+        "vues": [
+          "sources/dessins/corps-face.png",
+          "sources/dessins/corps-profil-gauche.png",
+          "sources/dessins/corps-profil-droit.png",
+          "sources/dessins/corps-dos-corrige.png"
+        ]
+      }
     },
     "cheveux": {
       "question": "Comment construire les cheveux ?",
       "etat": "ouvert",
       "parent": "corps",
-      "attend": "La nature de Mira est tranchée (voir le noeud matiere et DECISIONS.md, 25 décembre) : elle ne bloque plus ce noeud. La méthode des cheveux, elle, reste ouverte. Départage prévu : test de la mèche B soulevée et test de décomposition.",
+      "attend": "Conserver E comme base de travail. Lire le résultat F à géométrie identique. Reste à juger la matérialité des pans et la nuque.",
       "branches": [
         {
           "id": "coque",
@@ -325,13 +357,6 @@
           ],
           "controles": [
             "silhouette_visible"
-          ],
-          "essais": [
-            "cheveux-casque",
-            "cheveux-champignon",
-            "cheveux-coque-1",
-            "cheveux-coque-2",
-            "cheveux-arriere-14"
           ],
           "raison": "Colle aux silhouettes (0 défaut) mais ne contient aucune mèche : impossible à animer ou à soulever. Construite par réflexe sur la méthode de la tête, sans étudier les références. Le relevé, le recalage et le contrôle sont gardés comme instruments. Depuis le 25 décembre, sa construction sert d'opérateur volume_cible (invisible)."
         },
@@ -349,25 +374,13 @@
             "silhouette_visible"
           ],
           "sources": [
-            "sorin"
+            "sorin",
+            "huit",
+            "rotation",
+            "vrm",
+            "bezier"
           ],
-          "note": "Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus, aucune coque. Louis (25 décembre) : la coque ne doit plus exister comme pièce ; elle donne seulement le volume à couvrir, rempli par les mèches, sur une couche fine.",
-          "essais": [
-            "cheveux-meches-1",
-            "cheveux-meches-2",
-            "cheveux-meches-3",
-            "cheveux-flux-5",
-            "cheveux-encre-6",
-            "cheveux-raie-7",
-            "cheveux-avant-8",
-            "cheveux-tempe-9",
-            "cheveux-traits-10",
-            "cheveux-virgule-11",
-            "cheveux-dessous-12",
-            "cheveux-plis-13",
-            "cheveux-coiffure-16",
-            "cheveux-calotte-17"
-          ]
+          "note": "Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus, aucune coque. Louis (25 décembre) : la coque ne doit plus exister comme pièce ; elle donne seulement le volume à couvrir, rempli par les mèches, sur une couche fine."
         },
         {
           "id": "guides_et_sections",
@@ -386,10 +399,7 @@
             "character-3d",
             "astra-frange"
           ],
-          "note": "Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange.",
-          "essais": [
-            "cheveux-meche-a3-15"
-          ]
+          "note": "Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange."
         },
         {
           "id": "implicite",
@@ -407,10 +417,7 @@
             "astra-matiere",
             "astra-goutte"
           ],
-          "note": "Dépend de la nature de Mira. Peut se combiner avec les guides (les métaballes suivent les courbes).",
-          "essais": [
-            "cheveux-fondus-4"
-          ]
+          "note": "Dépend de la nature de Mira. Peut se combiner avec les guides (les métaballes suivent les courbes)."
         },
         {
           "id": "genere",
@@ -425,7 +432,43 @@
           ],
           "note": "Les générateurs sortent une surface fermée sans mèches séparées : même défaut que la coque. Utile pour le volume d'ensemble seulement."
         }
-      ]
+      ],
+      "reprise": {
+        "branche": "sous_couche_et_rubans",
+        "base": "frange-astra-e",
+        "variante": "frange-astra-f",
+        "action": "Ouvrir E et comparer F. Préserver la boucle sous le pan et le dégagement des yeux.",
+        "ouvrir": {
+          "scene-e": "Géométrie de travail",
+          "scene-f": "Variante d’ombrage Cycles",
+          "materiaux": "Même cadrage E et F",
+          "film-e": "Tour de la géométrie",
+          "rotation": "Externe, suivi des pointes",
+          "fils": "Deux témoignages distincts",
+          "bezier": "Construction des sections",
+          "vrm": "Décomposition et visibilité",
+          "lecture": "Limites des références",
+          "verification-e": "Preuve locale sur E, bilan_e.py --details",
+          "soulevee-e": "Sommet 3 soulevé, contrôle visuel",
+          "dessous-e": "Dessus masqué, contrôle visuel"
+        },
+        "vues": [
+          "sources/dessins/planche-tete.png",
+          "sources/dessins/corps-profil-droit.png",
+          "sources/astra/8-raie-dessus/raie-dessus-dessin.png",
+          "sources/louis/42-profil-la-raie.png",
+          "sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg",
+          "sources/essais/frange/F/vue1.png",
+          "sources/essais/frange/F/vue2.png",
+          "sources/essais/frange/F/vue3.png",
+          "sources/essais/frange/F/vue4.png",
+          "sources/essais/frange/F/vue5.png",
+          "sources/essais/frange/F/vue6.png",
+          "sources/essais/frange/F/vue7.png",
+          "sources/essais/frange/F/vue8.png",
+          "sources/essais/frange/F/vue9.png"
+        ]
+      }
     },
     "retopologie": {
       "question": "Comment refaire un maillage propre à partir d'une sculpture ou d'un modèle généré ?",
@@ -656,6 +699,41 @@
     "topologie-boucles": "sources/references-externes/topologie-boucles/",
     "manaimovie": "sources/lourds/LISEZ-MOI.md",
     "asuka-body": "sources/references-externes/A-TRIER.md",
-    "triposg": "atelier/ETUDE-IA.md"
+    "triposg": "atelier/ETUDE-IA.md",
+    "scene-e": "sources/essais/frange/Mira-Coiffure-E.blend",
+    "scene-f": "sources/essais/frange/Mira-Coiffure-F.blend",
+    "film-e": "sources/essais/frange/Mira-Coiffure-E.mp4",
+    "materiaux": "planches/Mira-Matieres-E-F.png",
+    "lecture": "atelier/REFERENCES-DIFF.md",
+    "fils": "sources/references-externes/topologie-8-vues/fils.md",
+    "rotation": "sources/references-externes/topologie-8-vues/rendu-tournant.mp4",
+    "expressions": "sources/references-externes/topologie-8-vues/expressions-tournant.mp4",
+    "visages": "sources/references-externes/topologie-8-vues/expressions-maillage.jpeg",
+    "vrm": "sources/references-externes/planche-controles-vrm/planche-controles.jpeg",
+    "bezier": "sources/references-externes/bezier-meches/procedure.mp4",
+    "crane": "modele/mira.blend",
+    "corps-source": "modele/scripts/sources/Mira-V12.blend",
+    "p20": "syntheses/Mira-reference.md",
+    "buste": "sources/references-externes/topologie-boucles/topologie-bust-fem.jpeg",
+    "coude": "sources/references-externes/topologie-boucles/topologie-bras-main-fem.jpeg",
+    "bassin": "sources/references-externes/topologie-boucles/topologie-jambe-fesse-fem.jpeg",
+    "25k": "sources/tripo/mira-25000.glb",
+    "saruda-film": "sources/references-externes/saruda-ken-visage/video-final-visage.mp4",
+    "boucles-visage": "sources/references-externes/topologie-boucles/topologie-visage-fem.jpeg",
+    "huit": "sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg",
+    "verification-e": "modele/scripts/frange/bilan_e.py",
+    "soulevee-e": "sources/essais/frange/variantes/controle/soulevee.png",
+    "dessous-e": "sources/essais/frange/variantes/controle/sans-dessus.png"
+  },
+  "branches_git": {
+    "main": "V21 de référence, inchangée.",
+    "astra/frange-bezier": "Travail actif. Base E, comparaison de matériau F.",
+    "astra/frange-flux": "Archive historique des essais 5 à 13. Absente des branches distantes observées. La scène 12 est restaurée ici.",
+    "opus/hierarchie-cheveux": "Lecture au commit fe020c2. Impasse pour la forme de l’essai 17. Conserver la recette de largeur, les passes et le catalogue. Le garde Odin reste sur sa branche."
+  },
+  "impasses": {
+    "cheveux-arriere-14": "Surface unique à sillons refusée. Garder la cible de volume invisible.",
+    "cheveux-coiffure-16": "Couverture incomplète et mèches en amande.",
+    "cheveux-calotte-17": "Départ commun, fronts dentelés, queue décalée. Corriger le profil partagé ne suffit pas."
   }
 }

@@ -1,11 +1,11 @@
 # Consignes pour tout agent (Claude, Codex, Astra)
 
-État au 25 décembre 2026. Remplace l'ancienne note « COMMENCER-ICI ». Si une note de `sources/` contredit cette page ou `DECISIONS.md`, **cette page gagne** : les sources sont des photos d'époque.
+**Entrée par le graphe.** Lancer `python3 outils/arbre.py --ouvrir cheveux`, `--ouvrir corps` ou `--ouvrir tete`. Ajouter `--angle dessus` ou `--json` au besoin. `--ouvrir tout` vérifie les fichiers LFS de l’index. Lire les médias indiqués. Une anomalie signale un fichier absent, un pointeur ou des octets différents de l’index. Vérifier les changements locaux avant récupération.
 
 ## État
 - **Version actuelle : V21**, dans `modele/`. Tête, oreilles et regard jugés très réussis par Louis : **ne pas y toucher**.
 - **Cheveux : méthode non tranchée.** La coque (branche `opus/cheveux-mesure`, puis main) a été refusée par Louis le 24 décembre : « travailler par groupes de mèches ». Elle est classée échouée dans `atelier/arbre.json`. Le relevé, le recalage et les contrôles restent valables.
-- **Treize essais de coiffure existent** (26 décembre). Les 1 à 4 sont sur `main`. Les **5 à 13** ont été faits par Astra sur `astra/frange-flux` : cette branche garde **leur géométrie** (scripts `modele/scripts/cheveux_flux.py`, `cheveux_raie.py`, `tempe_*.py`… et les scènes `sources/essais/*/*.blend`). La branche `opus/hierarchie-cheveux` en a repris **les sources, les notes et les planches, sans la géométrie** : les chemins `modele/scripts/*.py` cités dans `atelier/essai-5.md` à `essai-13.md` et dans `essais.jsonl` n'y existent donc pas — les lire avec `git show astra/frange-flux:<chemin>`.
+- **Reprise des cheveux.** Consulter [le graphe généré](atelier/ARBRE.md) et les scènes de `sources/essais/frange/`. Les références à astra/frange-flux dans les anciennes notes sont historiques. La scène 12 est dans `sources/essais/dessous/`. Pour les transferts à Louis, fournir le bundle incrémental et ses objets LFS ensemble. Louis se charge du push.
 - **Ne rien publier en V22** sans l'accord de Louis. La méthode des cheveux reste ouverte (noeud `cheveux`).
 - **Deux projets dans ce dépôt :** Mira, et l'**atelier** (`atelier/`), l'outil qui doit servir à modéliser Mira puis d'autres personnages, des bâtiments, des villes.
 - Ensuite : corps de profil, tenue qui suit, mains, squelette, moteur Odin.
