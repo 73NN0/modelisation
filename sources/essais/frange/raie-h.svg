@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1720" height="1820"><rect width="100%" height="100%" fill="#fcf7ed"/><g font-family="DejaVu Sans" fill="#103332">
+<rect x="0" y="0" width="1720" height="126" fill="#0d302f"/>
+<text x="42" y="83" font-size="56" fill="#fcf7ed" font-family="DejaVu Serif">Mira  /  Le mouvement de la raie</text>
+<text x="1678" y="78" font-size="27" fill="#9ae3ce" text-anchor="end">ÉTUDE H     •     27 DÉC. 2026</text>
+<rect x="34" y="152" width="814" height="76" fill="#e6e9df"/>
+<text x="58" y="203" font-size="36" fill="#133b35" font-weight="bold">G   /   Sections épaisses</text>
+<clipPath id="panel0"><rect x="34" y="241" width="814" height="455" fill="white"/>
+</clipPath><g clip-path="url(#panel0)"><image x="-78" y="50" width="1390" height="1390" xlink:href="G/fil9.png"/></g>
+<clipPath id="panel1"><rect x="34" y="708" width="814" height="492" fill="white"/>
+</clipPath><g clip-path="url(#panel1)"><image x="-84" y="296" width="1280" height="1280" xlink:href="G/fil5.png"/></g>
+<clipPath id="panel2"><rect x="34" y="1212" width="814" height="484" fill="white"/>
+</clipPath><g clip-path="url(#panel2)"><image x="-218" y="1096" width="1210" height="1210" xlink:href="G/vue7.png"/></g>
+<rect x="872" y="152" width="814" height="76" fill="#bcebdc"/>
+<text x="896" y="203" font-size="36" fill="#133b35" font-weight="bold">H   /   Rubans courbés</text>
+<clipPath id="panel3"><rect x="872" y="241" width="814" height="455" fill="white"/>
+</clipPath><g clip-path="url(#panel3)"><image x="760" y="50" width="1390" height="1390" xlink:href="H/fil9.png"/></g>
+<clipPath id="panel4"><rect x="872" y="708" width="814" height="492" fill="white"/>
+</clipPath><g clip-path="url(#panel4)"><image x="754" y="296" width="1280" height="1280" xlink:href="H/fil5.png"/></g>
+<clipPath id="panel5"><rect x="872" y="1212" width="814" height="484" fill="white"/>
+</clipPath><g clip-path="url(#panel5)"><image x="620" y="1096" width="1210" height="1210" xlink:href="H/vue7.png"/></g>
+<text x="45" y="1751" font-size="29" fill="#103332" >En haut et au centre, les arêtes du maillage en plongée et de dessus.</text>
+<text x="45" y="1793" font-size="29" fill="#103332" >En bas, le profil droit avec la matière et les reflets. Les caméras sont identiques dans les deux colonnes.</text>
+</g></svg>

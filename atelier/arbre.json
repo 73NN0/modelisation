@@ -436,9 +436,15 @@
       "reprise": {
         "branche": "sous_couche_et_rubans",
         "base": "frange-astra-e",
-        "variante": "frange-astra-g",
-        "action": "Comparer F et G sur la même forme E. Préserver la boucle sous le pan et le dégagement des yeux.",
+        "variante": "frange-astra-h",
+        "action": "Ouvrir H et comparer le dessus à G, puis inspecter la jonction côté frange. Préserver la boucle sous le pan et le dégagement des yeux.",
         "ouvrir": {
+          "scene-h": "Dix pans indépendants, ouvrir en premier",
+          "portrait-h": "Portrait et profils de H",
+          "film-h": "Tour en plongée",
+          "comparatif-h": "Même angle en filaire G et H",
+          "note-h": "Coupes et limites",
+          "controle-h": "Mesure des sections et conservation des pièces",
           "scene-e": "Géométrie de travail",
           "scene-f": "Variante d’ombrage Cycles",
           "scene-g": "Lumière par masses",
@@ -484,6 +490,12 @@
           "sources/essais/frange/G/vue7.png",
           "sources/essais/frange/G/vue8.png",
           "sources/essais/frange/G/vue9.png",
+          "sources/essais/frange/H/vue2.png",
+          "sources/essais/frange/H/vue3.png",
+          "sources/essais/frange/H/vue7.png",
+          "sources/essais/frange/H/fil5.png",
+          "sources/essais/frange/H/fil9.png",
+          "sources/essais/frange/H/controle/soulevee.png",
           "sources/essais/frange/G/fil5.png"
         ]
       }
@@ -720,6 +732,12 @@
     "triposg": "atelier/ETUDE-IA.md",
     "scene-e": "sources/essais/frange/Mira-Coiffure-E.blend",
     "scene-f": "sources/essais/frange/Mira-Coiffure-F.blend",
+    "scene-h": "sources/essais/frange/Mira-Coiffure-H.blend",
+    "film-h": "sources/essais/frange/Mira-Coiffure-H.mp4",
+    "portrait-h": "planches/Mira-Coiffure-H.png",
+    "comparatif-h": "planches/Mira-Raie-G-H.png",
+    "note-h": "atelier/frange-h.md",
+    "controle-h": "modele/scripts/frange/controle_h.py",
     "scene-g": "sources/essais/frange/Mira-Coiffure-G.blend",
     "film-g": "sources/essais/frange/Mira-Coiffure-G.mp4",
     "comparatif-g": "planches/Mira-Matieres-F-G.png",

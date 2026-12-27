@@ -44,6 +44,13 @@ else:
         h = min(1.0, max(0.0, (140 - abs(angle)) / 50))
         cam.location = (0.036 + 2 * sin(a), 0.040 - 2 * cos(a), 1.632)
         cam.rotation_euler = (pi / 2, 0, a)
+        if "--plongee" in sys.argv:
+            # Monter en passant derrière la queue, redescendre pour le portrait.
+            tilt = math.radians(47) * sin(p/2)**2
+            cam.location = (0.036 + 2*sin(a)*cos(tilt),
+                            0.040 - 2*cos(a)*cos(tilt), 1.632 + 2*sin(tilt))
+            cam.rotation_euler = (pi/2-tilt,0,a)
+            cam.data.ortho_scale = .466+.036*sin(tilt)
         for n, sk in zip(("Tete", "Aile_G", "Aile_D", "Sourcil_G", "Sourcil_D"), skin):
             for k in sk.key_blocks[1:]:
                 k.value = weights.get((n, k.name), 0) * h * h * (3 - 2 * h)

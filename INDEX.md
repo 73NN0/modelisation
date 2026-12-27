@@ -76,6 +76,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `frange-c.md` | Frange C, raccord du pan A2 guidé par huit coupes de Tripo 25K |
 | `frange-d.md` | Frange D, continuité au profil et limites à 80° |
 | `frange-e.md` | Coiffure E assemblée, lecture du dessus, neuf angles et limites de mouvement |
+| `frange-h.md` | Méthode, contrôles et limites du sommet H |
 | `galerie-cheveux.html` | Galerie locale des planches, références, passes et vues de diagnostic de la coiffure |
 | `pans-et-mesures.md` | Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel |
 | `profil-tripo.md` | Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K |
@@ -152,6 +153,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `bilan_e.py` | Cartographie la raie, vérifie les contacts et montre les couches de E |
 | `coiffure_e.py` | Construit la coiffure E, la queue et la barrette à partir de D |
 | `controle.py` | Contrôle de largeur, de vide au front, des intersections et de la boucle sous le pan |
+| `controle_h.py` | Épaisseurs, coupes, ouvertures et pièces inchangées de G à H |
 | `coupes_c.py` | Mesurer le relief du raccord sur Tripo 25K, B et C |
 | `encre_g.py` | Adaptateur Blender de la matière G sur les rubans de F |
 | `etude_a.py` | Scènes Blender des franges A et B à partir de la tête V21 ou de l’essai 12 |
@@ -166,6 +168,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `profil_e.py` | Recadre une copie de E pour la fenêtre de contrôle de D |
 | `raccord_c.py` | Construire la scène C à partir de B, sans déplacer les racines ni les pointes |
 | `raccord_d.py` | Construire la copie D et régler les sections de A3 et Voile dans Blender |
+| `raie_h.py` | Reconstruire les dix rubans supérieurs sur la courbure mesurée de G |
 | `relief_e.py` | Compare les coupes du sommet des coiffures Tripo, D et E |
 | `rubans_a.py` | Reconstruction des trois mèches A depuis leurs courbes |
 | `rubans_b.py` | Projection des racines et reconstruction des cinq mèches B |
@@ -203,6 +206,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | Fichier | Contenu |
 |---|---|
 | `Mira-Coiffure-E.png` | Face, trois-quarts, profil et dos de la coiffure E |
+| `Mira-Coiffure-H.png` | Trois portraits de Mira avec les racines reprises |
 | `Mira-Frange-A.png` | Frange A, essai 12 et décomposition |
 | `Mira-Frange-B.png` | Racines A et B de profil et du dessus, puis en contexte |
 | `Mira-Frange-C.png` | Relief du front comparé au témoin B |
@@ -210,6 +214,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-Maillage-G.png` | G, rendu et arêtes au même angle |
 | `Mira-Matieres-E-F.png` | Trois vues identiques avec deux variantes de matériau |
 | `Mira-Matieres-F-G.png` | Lumière commune et ombres individuelles, même géométrie |
+| `Mira-Raie-G-H.png` | Raie en filaire et profil droit en couleur sous les mêmes angles, G et H |
 | `Mira-arriere-controle.png` | Contrôle de dos de l'essai 14 : rouge en trop, bleu non couvert, contour vert du masque du dessin |
 | `Mira-arriere-essai14.png` | Masse arrière, essai 14 : trois vues en gris de la nappe à six sillons |
 | `Mira-avant-controles.png` | Raccords de l’avant, trois passes, vues opposées et décomposition |
@@ -399,7 +404,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
-| `*` | Scènes A à G, rendus, rotation de E et variantes de géométrie et de matériau |
+| `*` | Scènes A à H, rendus, rotations et variantes de géométrie et de matériau |
 
 ## sources/essais/relief
 

@@ -303,7 +303,7 @@ planches/frange-racines.svg	Projection des bords des trois grandes mèches A et 
 sources/louis/45-racines-front.webp	Profil A annoté par Louis, racines et vide devant le front
 sources/louis/46-dessus-racines.webp	Maillage en huit vues indiqué par Louis pour le départ des mèches
 sources/essais/dessous/Mira-dessous-essai12.blend	Scène de départ de la frange, essai 12 de l’archive Astra
-sources/essais/frange/*	Scènes A à G, rendus, rotation de E et variantes de géométrie et de matériau
+sources/essais/frange/*	Scènes A à H, rendus, rotations et variantes de géométrie et de matériau
 planches/Mira-Frange-A.png	Frange A, essai 12 et décomposition
 planches/Mira-Frange-B.png	Racines A et B de profil et du dessus, puis en contexte
 atelier/pans-et-mesures.md	Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel
@@ -338,3 +338,8 @@ modele/scripts/frange/encre_g.py	Adaptateur Blender de la matière G sur les rub
 planches/Mira-Maillage-G.png	G, rendu et arêtes au même angle
 modele/scripts/frange/fils_g.py	Contrôle Blender des arêtes au repos et du coût par groupe
 sources/references-externes/flux-27/*	Vidéo et sept captures de Louis sur maillage, retouches et génération. Lecture dans REFERENCES-DIFF.
+modele/scripts/frange/controle_h.py	Épaisseurs, coupes, ouvertures et pièces inchangées de G à H
+modele/scripts/frange/raie_h.py	Reconstruire les dix rubans supérieurs sur la courbure mesurée de G
+planches/Mira-Raie-G-H.png	Raie en filaire et profil droit en couleur sous les mêmes angles, G et H
+planches/Mira-Coiffure-H.png	Trois portraits de Mira avec les racines reprises
+atelier/frange-h.md	Méthode, contrôles et limites du sommet H
