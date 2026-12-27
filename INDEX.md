@@ -75,6 +75,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `frange-b.md` | Comparaison des racines, avis sur les deux références japonaises et limites de l’étude B |
 | `frange-c.md` | Frange C, raccord du pan A2 guidé par huit coupes de Tripo 25K |
 | `frange-d.md` | Frange D, continuité au profil et limites à 80° |
+| `frange-e.md` | Coiffure E assemblée, lecture du dessus, neuf angles et limites de mouvement |
 | `galerie-cheveux.html` | Galerie locale des planches, références, passes et vues de diagnostic de la coiffure |
 | `pans-et-mesures.md` | Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel |
 | `profil-tripo.md` | Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K |
@@ -148,18 +149,24 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
+| `bilan_e.py` | Cartographie la raie, vérifie les contacts et montre les couches de E |
+| `coiffure_e.py` | Construit la coiffure E, la queue et la barrette à partir de D |
 | `controle.py` | Contrôle de largeur, de vide au front, des intersections et de la boucle sous le pan |
 | `coupes_c.py` | Mesurer le relief du raccord sur Tripo 25K, B et C |
 | `etude_a.py` | Scènes Blender des franges A et B à partir de la tête V21 ou de l’essai 12 |
+| `iris_e.py` | Compte les points jaunes visibles au cadrage de D |
 | `lecture_profil.py` | Première surface de profil avant et après masquage des deux petites mèches, sans sauvegarde de la scène |
 | `notice_a.txt` | Notice embarquée de la scène A |
 | `notice_b.txt` | Notice embarquée de la scène B |
 | `planche.py` | Assemblage des deux séries de vues à cadrage constant |
 | `profil_d.py` | Comparer les ouvertures entre 80° et 100° sur les scènes C et D |
+| `profil_e.py` | Recadre une copie de E pour la fenêtre de contrôle de D |
 | `raccord_c.py` | Construire la scène C à partir de B, sans déplacer les racines ni les pointes |
 | `raccord_d.py` | Construire la copie D et régler les sections de A3 et Voile dans Blender |
+| `relief_e.py` | Compare les coupes du sommet des coiffures Tripo, D et E |
 | `rubans_a.py` | Reconstruction des trois mèches A depuis leurs courbes |
 | `rubans_b.py` | Projection des racines et reconstruction des cinq mèches B |
+| `tour_e.py` | Rend les neuf angles fixes ou les 168 vues de la rotation de Mira |
 
 ## modele/scripts/sources
 
@@ -243,6 +250,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `frange-profil-d.svg` | Première surface de profil avant et après correction de A3 et Voile |
 | `frange-profil.svg` | Couverture du front de profil sur A et B et localisation des cinq nouveaux jours |
 | `frange-racines.svg` | Projection des bords des trois grandes mèches A et B, vues du dessus |
+| `frange-sommet-e.svg` | Projection du dessus sans accessoires, sous-couche visible de D et E |
 
 ## sources/astra/0-dossier-V12
 

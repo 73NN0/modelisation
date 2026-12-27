@@ -317,3 +317,11 @@ atelier/frange-d.md	Frange D, continuité au profil et limites à 80°
 modele/scripts/frange/raccord_d.py	Construire la copie D et régler les sections de A3 et Voile dans Blender
 modele/scripts/frange/profil_d.py	Comparer les ouvertures entre 80° et 100° sur les scènes C et D
 planches/frange-profil-d.svg	Première surface de profil avant et après correction de A3 et Voile
+atelier/frange-e.md	Coiffure E assemblée, lecture du dessus, neuf angles et limites de mouvement
+modele/scripts/frange/coiffure_e.py	Construit la coiffure E, la queue et la barrette à partir de D
+modele/scripts/frange/tour_e.py	Rend les neuf angles fixes ou les 168 vues de la rotation de Mira
+modele/scripts/frange/bilan_e.py	Cartographie la raie, vérifie les contacts et montre les couches de E
+modele/scripts/frange/profil_e.py	Recadre une copie de E pour la fenêtre de contrôle de D
+modele/scripts/frange/iris_e.py	Compte les points jaunes visibles au cadrage de D
+modele/scripts/frange/relief_e.py	Compare les coupes du sommet des coiffures Tripo, D et E
+planches/frange-sommet-e.svg	Projection du dessus sans accessoires, sous-couche visible de D et E

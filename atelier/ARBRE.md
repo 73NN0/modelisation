@@ -230,3 +230,4 @@ Vient de : `entree`
 | frange-astra-b | cheveux/sous_couche_et_rubans | partiel | En attente | Trois départs larges et deux mèches sous la frange réduisent le vide de profil. Raccord trop rectiligne à la raie et jours entre les pans. |
 | frange-astra-c | cheveux/sous_couche_et_rubans | partiel | En attente | Le relief du 25K suggère de relever le milieu de A2. La grande fente à +38° se réduit. Deux jours restent de profil. A2 rencontre encore la sous-couche. |
 | frange-astra-d | cheveux/sous_couche_et_rubans | partiel | En attente | Le dos de A3 et le retour intérieur de Voile ferment les ouvertures de profil à 90°. Une fente persiste à 80°. Les rayons entourés doivent être distingués du fond ouvert sur le bord. |
+| frange-astra-e | cheveux/sous_couche_et_rubans | partiel | En attente | La raie décentrée couvre le disque de sous-couche. Queue et barrette sont posées à gauche. Les contacts entre les pièces et la régularité de la nuque restent à revoir. |
