@@ -638,6 +638,14 @@
         "astra-frange"
       ],
       "etat": "a_faire"
+    },
+    "largeur_produite": {
+      "fait": "Compare la largeur maximale demandée par le guide à celle réellement portée par la géométrie exportée.",
+      "sources": [
+        "astra-diagnostic-essai17"
+      ],
+      "fichier": "atelier/garde/",
+      "etat": "existe ; recette passée le 27 décembre (atelier/garde/RECETTE.md) : refuse le profil partagé, accepte la construction correcte, et refuse de conclure sans pièce mesurable"
     }
   },
   "references": {

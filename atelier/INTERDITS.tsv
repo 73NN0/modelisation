@@ -1,0 +1,48 @@
+# Les erreurs déjà commises, et le signe qui les trahit dans la géométrie.
+#
+# CE FICHIER N'EST PAS MODIFIABLE PAR UN AGENT. Règle `verrouillage` de
+# atelier/arbre.json : « les contrôles, leurs seuils et les zones excusées
+# vivent dans des fichiers que l'agent ne modifie pas. Toute exception passe
+# par atelier/ARBITRAGES.md, rempli par Louis. » Un agent peut écrire un
+# contrôle ; il ne décide pas de ce qui est acceptable.
+#
+# Format : nom TAB valeur TAB unité TAB ce que ça veut dire
+# Lu par atelier/garde/ (Odin). Une ligne absente laisse le contrôle tourner
+# avec sa valeur de repli, et il le dit.
+
+# ── largeur produite contre largeur demandée ────────────────────────────────
+# Écart toléré entre la largeur qu'un guide demande et celle que la géométrie
+# porte réellement. Au-delà, la construction ne respecte pas ses propres
+# données et tout réglage à l'œil ne ferait que compenser le défaut.
+#
+# Né de l'essai 17 : un objet de profil partagé entre toutes les courbes
+# Blender faisait sortir 43 mèches à 39,27 mm là où les guides en demandaient
+# de 8,84 à 73,98. Écart maximal constaté 34,71 mm (diagnostic d'Astra,
+# tmp/Mira-diagnostic-essai17.md). Sa correction ramène l'écart sous 0,001 mm,
+# donc le seuil peut être serré : ce qui le dépasse est un bug, pas un arrondi.
+largeur_produite_mm	0.05	mm	au-delà, la géométrie trahit son guide
+
+# ── à écrire, avec leur témoin sain, avant de devenir bloquants ─────────────
+# Astra, 27 décembre : « il faut distinguer une illustration de contrôle, un
+# script de mesure et un test automatique qui échoue réellement et indique
+# pourquoi ». Les lignes ci-dessous nomment l'intention ; aucun code ne les lit
+# encore, et aucune ne doit bloquer tant qu'elle n'a pas réussi sa recette.
+#
+# boudin_variation_pct   une mèche dont la largeur varie de moins de tant
+#                        est une saucisse (guide ch. 11.3). Précaution d'Astra :
+#                        vérifier d'abord la largeur produite et l'indépendance
+#                        à l'ordre de construction ; des largeurs égales
+#                        peuvent être voulues.
+# peigne_dispersion_pct  dispersion des largeurs entre pièces voisines. Trop
+#                        faible, c'est un peigne : le reproche fait aux pointes
+#                        régulières depuis l'essai 5. Les onze dents mesurées
+#                        du bord bas vont de 4,9 à 22,9 mm, rapport de 1 à 4,7.
+# jeu_crane_mm           distance minimale au crâne. Précaution d'Astra :
+#                        tester aussi les surfaces ENTRE stations et les bords
+#                        du ruban ; un axe extérieur ne garantit pas que la
+#                        section évite le front.
+# pieces_mobiles         nombre de pièces devant bouger indépendamment dans une
+#                        zone. Précaution d'Astra : déclarer d'abord CE QUI
+#                        doit bouger — une pièce soudée peut contenir plusieurs
+#                        zones déformables, et plusieurs objets peuvent masquer
+#                        une coque fixe.

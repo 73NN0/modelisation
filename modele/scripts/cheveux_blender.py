@@ -46,6 +46,12 @@ import sys
 import bpy
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+# --profil-partage rejoue le bug trouvé par Astra le 27 décembre : un seul
+# objet de profil pour toutes les courbes, dont chaque mèche réécrit l'échelle.
+# Il n'est là QUE pour la recette du garde (atelier/garde/RECETTE.md) : un
+# contrôle doit prouver qu'il reconnaît le défaut qu'il est censé attraper.
+PARTAGE = "--profil-partage" in args
+args = [a for a in args if a != "--profil-partage"]
 GUIDES, SORTIE = args[0], args[1]
 CHOIX = args[2:]
 
@@ -119,10 +125,24 @@ def meche(nom, d, section):
     for bp, p in zip(s.bezier_points, pts):
         bp.co = p
         bp.handle_left_type = bp.handle_right_type = "AUTO"
+    # L'orientation de la section, calculée côté Python et transmise par station.
+    # Le champ existait dans le JSON et n'était pas lu : une mèche de frange
+    # présentait sa tranche à la caméra au lieu de sa largeur.
+    for bp, a in zip(s.bezier_points, d.get("tilt") or [0.0] * len(pts)):
+        bp.tilt = a
     tap, m = effilement(d["demi_largeurs"], nom)
     # bevel_mode doit passer à OBJECT, sinon Blender garde le chanfrein rond de
     # rayon 0 et la conversion rend une simple ligne : 77 sommets, aucune face.
     c.bevel_mode = "OBJECT"
+    # UN PROFIL PAR MÈCHE. Diagnostic d'Astra du 27 décembre : toutes les
+    # courbes recevaient le MÊME objet de profil, et chaque mèche en réécrivait
+    # l'échelle. La conversion en maillage ayant lieu après la boucle, c'est la
+    # dernière échelle qui s'appliquait à tout le groupe : les 43 mèches
+    # sortaient à 39,27 mm de large alors que les guides en demandaient de 8,8
+    # à 74. Tous les réglages de largeur de l'essai 17 étaient donc sans effet.
+    if not PARTAGE:
+        section = section.copy()
+        bpy.context.scene.collection.objects.link(section)
     c.bevel_object = section
     c.taper_object = tap
     c.bevel_factor_mapping_start = c.bevel_factor_mapping_end = "SPLINE"

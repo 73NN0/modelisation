@@ -56,6 +56,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `ARBRE.md` | L'arbre en version lisible (fabriqué) |
 | `CATALOGUE-VUES.md` | Quelle image montre quel angle : à ouvrir avant tout relevé |
 | `ETUDE-IA.md` | Étude du code de TripoSG, entraînement d'une IA, ROCm, plan du cours |
+| `INTERDITS.tsv` | Les erreurs déjà commises et le signe mesurable qui les trahit, avec leurs seuils — non modifiable par un agent |
 | `LISEZ-MOI.md` | L'atelier, second projet : ce qu'il vise, ses fichiers |
 | `REFERENCES-DIFF.md` | Chaque référence comparée à la méthode, comme un diff |
 | `arbre.json` | L'arbre de décision : noeuds, branches, opérateurs, contrôles |
@@ -81,6 +82,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `01-representations.md` | Cours : maillage, courbes, champs implicites, particules ; pourquoi l'essai 4 n'a rien corrigé |
 | `02-matiere-et-animation.md` | Cours : rappel vers une forme désirée, quelle technique pour quel comportement, ce que Nine doit fournir |
 | `LISEZ-MOI.md` | À quoi sert le dossier cours, et ce qu'une leçon doit respecter |
+
+## atelier/garde
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Le garde : contrôles de géométrie en Odin qui échouent quand la construction trahit son guide |
 
 ## atelier/operateurs
 

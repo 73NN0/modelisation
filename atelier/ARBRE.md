@@ -192,6 +192,7 @@ Vient de : `entree`
 | bords_partages | Chaque paire de bords voisins est classée contact, recouvrement ou fente, et vérifiée en 3D. | a_faire |
 | vues_sans_dessin | Rendre les angles sans dessin et chercher racines décollées, pénétrations, intérieurs visibles. | existe |
 | modeles_fautifs | Collection de modèles volontairement fautifs : chaque contrôle doit trouver son défaut, et rien sur le témoin sain. | a_faire |
+| largeur_produite | Compare la largeur maximale demandée par le guide à celle réellement portée par la géométrie exportée. | existe ; recette passée le 27 décembre (atelier/garde/RECETTE.md) : refuse le profil partagé, accepte la construction correcte, et refuse de conclure sans pièce mesurable |
 
 ## Journal des essais
 

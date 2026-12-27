@@ -18,6 +18,7 @@
           pkgs.pandoc     # outils/pdf.sh
           pkgs.chromium   # outils/pdf.sh : rendu HTML -> PDF
           pkgs.git-lfs    # gros fichiers (.glb, .blend, .mp4, images lourdes) avant GitHub
+          pkgs.odin       # atelier/garde : les contrôles de géométrie, hors Python
         ];
         # Blender vient du système (pas un paquet du flake), mais sur cette install NixOS il plante
         # au démarrage ("Failed loading SDL3 library") : sdl2-compat (intégré à Blender) ne retrouve
