@@ -28,5 +28,6 @@ atelier/diffs/
 # Fabriqués par cheveux_lance.py et cheveux_arriere.py
 modele/scripts/cheveux_coque.obj
 modele/scripts/cheveux_arriere.obj
+modele/scripts/cheveux_meche_a3.obj
 modele/scripts/cheveux-controle.png
 modele/scripts/cheveux-defauts.txt

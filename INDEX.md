@@ -110,6 +110,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `cheveux_fondus.py` | Cheveux, essai implicite : guides de mèches fondus par union douce, surface extraite |
 | `cheveux_lance.py` | Cheveux : refait relevé, coque, contrôle et planche en une commande |
 | `cheveux_largeurs.py` | Relevé des largeurs : dents du bord bas et écartement des trajets, sans rien construire |
+| `cheveux_meche_a3.py` | Essai 15 : la mèche A3 seule, construite avec l'opérateur rubans_bezier, et son contrôle |
 | `cheveux_meches.py` | Cheveux, essai de mèches : coque en sous-couche, frange en rubans, mèche B soulevée |
 | `cheveux_passes.py` | Contrôles de normales et de profondeur en fausses couleurs, rastérisés en numpy au cadrage de cheveux_rendu |
 | `cheveux_planche.py` | Planche de jugement : une ligne par état, une colonne par angle, avec les deux contrôles de profondeur |
@@ -175,6 +176,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-encre-essai6.png` | Comparaison des deux rendus de la même coupe avec le dessin |
 | `Mira-frange-essai5.png` | Frange, essai 5, vue de référence et retrait temporaire des mèches à −38° |
 | `Mira-largeurs.png` | Les largeurs mesurées sur le dessin : place disponible entre pièces, et dents du bord bas |
+| `Mira-meche-a3-controle.png` | La mèche A3 comparée au dessin de face et au trois-quarts : vert dedans, rouge dehors |
+| `Mira-meche-a3-essai15.png` | Planche de jugement de l'essai 15 : dessin, essais 14 et 15, normales et profondeur |
 | `Mira-profil-Tripo.png` | Profil, trois quarts avant et arrière de l’essai 7 et de Tripo, avec le dessin |
 | `Mira-profil-controles.png` | Évolution de la virgule, vues opposées et contrôle des couches |
 | `Mira-profil-essai11.png` | Profil des essais 10 et 11, détail sous lumière douce et trois-quarts |
