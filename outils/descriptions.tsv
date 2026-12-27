@@ -291,6 +291,18 @@ sources/notes/Corps-planches-4-vues.md	Lecture des quatre planches du corps
 sources/notes/Tripo-reference-revue.md	Première lecture de la sculpture Tripo
 sources/notes/Video-Manaimovie-lecons.md	Leçons de la vidéo de Manaimovie
 atelier/frange-a.md	Retour de Louis sur la frange A et reproduction du témoin
-modele/scripts/frange/etude_a.py	Scène Blender de la frange A à partir de la tête V21 ou de l’essai 12
+modele/scripts/frange/etude_a.py	Scènes Blender des franges A et B à partir de la tête V21 ou de l’essai 12
 modele/scripts/frange/rubans_a.py	Reconstruction des trois mèches A depuis leurs courbes
 modele/scripts/frange/notice_a.txt	Notice embarquée de la scène A
+atelier/frange-b.md	Comparaison des racines, avis sur les deux références japonaises et limites de l’étude B
+modele/scripts/frange/rubans_b.py	Projection des racines et reconstruction des cinq mèches B
+modele/scripts/frange/notice_b.txt	Notice embarquée de la scène B
+modele/scripts/frange/controle.py	Contrôle de largeur, de vide au front, des intersections et de la boucle sous le pan
+modele/scripts/frange/planche.py	Assemblage des deux séries de vues à cadrage constant
+planches/frange-racines.svg	Projection des bords des trois grandes mèches A et B, vues du dessus
+sources/louis/45-racines-front.webp	Profil A annoté par Louis, racines et vide devant le front
+sources/louis/46-dessus-racines.webp	Maillage en huit vues indiqué par Louis pour le départ des mèches
+sources/essais/dessous/Mira-dessous-essai12.blend	Scène de départ de la frange, essai 12 de l’archive Astra
+sources/essais/frange/*	Scènes A et B, volumes isolés et rendus complets sous cinq angles
+planches/Mira-Frange-A.png	Frange A, essai 12 et décomposition
+planches/Mira-Frange-B.png	Racines A et B de profil et du dessus, puis en contexte

@@ -8,6 +8,8 @@ sys.path.insert(0, str(P.parent))
 from poids import poids
 
 args = sys.argv[sys.argv.index("--") + 1 :]
+# Le témoin A reste le comportement par défaut.
+version = "B" if "--racines" in args else "A"
 out = pathlib.Path(args[0]).resolve()
 out.mkdir(parents=True, exist_ok=True)
 bare = not bpy.data.objects.get("D")
@@ -63,7 +65,7 @@ def coll(name):
 
 
 skin = coll("01    Mira • V21")
-hairs = coll("02    Frange • étude A")
+hairs = coll(f"02    Frange • étude {version}")
 back = coll("03    Contexte • essai 12")
 guides = coll("04    Guides • Bézier")
 for o in list(sc.objects):
@@ -91,6 +93,8 @@ def solid(name, col):
 
 
 tints = {"A2": (0.066, 0.31, 0.33), "A3": (0.13, 0.60, 0.51), "A4": (0.91, 0.51, 0.12)}
+if version == "B":
+    tints.update(Voile=(0.61, 0.20, 0.12), Rappel=(0.2, 0.48, 0.56))
 solidm = {n: solid(n + " • repère", c) for n, c in tints.items()}
 base = solid("Craie", (0.61, 0.55, 0.49))
 ink = solid("Regard", (0.15, 0.115, 0.098))
@@ -130,13 +134,70 @@ D = {
         (-13, -125, 1586, 0, -6),
     ],
 }
+if version == "B":
+    # Sculptés pour Mira en mm. Chaque tuple donne x, y, z, rayon, torsion.
+    D = {
+        "A2": [
+            (11, -34, 1729, 11, 0),
+            (-14, -57, 1723, 13, 0),
+            (-52, -91, 1687, 23, 6),
+            (-79, -91, 1643, 18, 4),
+            (-98, -81, 1599, 9, 7),
+            (-104, -71, 1565, 3, 12),
+            (-95, -58, 1547, 0, 14),
+        ],
+        "A3": [
+            (13, -62, 1720, 11, 0),
+            (-9, -99, 1713, 17, 0),
+            (-37, -119, 1676, 20, 1),
+            (-62, -124, 1637, 16, 6),
+            (-83, -120, 1599, 10, 12),
+            (-96, -126, 1550, 4, 19),
+            (-86, -121, 1521, 0, 21),
+        ],
+        "A4": [
+            (11, -85, 1705, 8.5, 2),
+            (9, -107, 1697, 15, 16),
+            (4, -124, 1672, 17, 6),
+            (-2, -132, 1643, 13, 0),
+            (-10, -131, 1616, 7, 0),
+            (-13, -125, 1586, 0, -6),
+        ],
+        "Voile": [
+            (-7, -87, 1699, 9, 0),
+            (-2, -110, 1684, 17, 26),
+            (-11, -113, 1659, 16, 0),
+            (-27, -116, 1637, 14, 0),
+            (-44, -110, 1619, 7, 0),
+            (-59, -101, 1601, 0, 0),
+        ],
+        "Rappel": [
+            (-13, -101, 1698, 5, 0),
+            (-37, -114, 1673, 6, 0),
+            (-58, -107, 1644, 10, 0),
+            (-76, -105, 1617, 8, 0),
+            (-89, -103, 1585, 5, 0),
+            (-88, -97, 1552, 2, 0),
+            (-81, -93, 1542, 0, 0),
+        ],
+    }
+    if not bare:
+        # Arrondir le bord de la sous-couche du 12 au-dessus du sourcil.
+        fond = sc.objects["Couche"].data
+        assert len(fond.vertices) == 2593
+        for k, delta in enumerate((0, 2, 6, 12, 1, 0)):
+            v = fond.vertices[2521 + k]
+            v.co.z += delta * 0.001
+            v.co.y += delta * 0.0004
+        fond.update()
 for nom, pts in D.items():
-    head = bpy.data.objects["Tete"]
-    w = head.matrix_world
-    a = Vector(pts[0][:3]) * 0.001
-    b = w @ head.closest_point_on_mesh(w.inverted() @ a)[1]
-    root = b + (a - b).normalized() * 0.00006
-    pts.insert(0, (*list(root * 1000), 0.39, 0))
+    if version == "A":
+        head = bpy.data.objects["Tete"]
+        w = head.matrix_world
+        a = Vector(pts[0][:3]) * 0.001
+        b = w @ head.closest_point_on_mesh(w.inverted() @ a)[1]
+        root = b + (a - b).normalized() * 0.00006
+        pts.insert(0, (*list(root * 1000), 0.39, 0))
     c = bpy.data.curves.new(nom + " • chemin", "CURVE")
     c.dimensions = "3D"
     c.resolution_u = 8
@@ -158,7 +219,7 @@ for nom, pts in D.items():
     me.materials.append(hairmat if not bare else solidm[nom])
     o.color = (*tints[nom], 1)
 bpy.context.view_layer.update()
-script = bpy.data.texts.load(str(P / "rubans_a.py"))
+script = bpy.data.texts.load(str(P / f"rubans_{version.lower()}.py"))
 script.filepath = ""
 script.name = "Rubans.py"
 exec(script.as_string())
@@ -251,7 +312,7 @@ for area in bpy.context.screen.areas:
         sp.overlay.show_overlays = False
         sp.region_3d.view_perspective = "CAMERA"
 bpy.context.preferences.filepaths.save_version = 0
-notice = bpy.data.texts.load(str(P / "notice_a.txt"))
+notice = bpy.data.texts.load(str(P / f"notice_{version.lower()}.txt"))
 notice.filepath = ""
 notice.name = "00 • Lire avant édition"
 for a in bpy.data.screens:
@@ -260,7 +321,7 @@ for a in bpy.data.screens:
             ar.spaces.active.text = notice
 if not bare:
     bpy.ops.wm.save_as_mainfile(
-        filepath=str(out / "Mira-Frange-A.blend"), compress=True
+        filepath=str(out / f"Mira-Frange-{version}.blend"), compress=True
     )
 for o in sc.objects:
     if o.type != "MESH":
@@ -304,7 +365,9 @@ def light(p, power, size):
 light((-0.32, -0.46, 2.2), 3.7, 0.44)
 light((0.22, 0.19, 1.9), 1.25, 0.3)
 if bare:
-    bpy.ops.wm.save_as_mainfile(filepath=str(out / "Isolee-A.blend"), compress=True)
+    bpy.ops.wm.save_as_mainfile(
+        filepath=str(out / f"Isolee-{version}.blend"), compress=True
+    )
 for i in ([] if "--scene" in args else [1, 2, 3, 4, 5]):
     sc.frame_set(i)
     cam.data.ortho_scale = 0.364

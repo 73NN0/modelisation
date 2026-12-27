@@ -1,0 +1,24 @@
+MIRA   /   ÉTUDE B     •     DÉPART DE LA FRANGE
+
+Sur une copie de la tête V21 et, pour la scène complète, le carré de
+l’essai 12. Le pan D et la boucle C gardent ici les noms de cet essai.
+
+Vues fixes de contrôle. Choisir une image puis appuyer sur F12.
+1 face   2 trois quarts   3 profil   4 opposé   5 dessus.
+Les clés du regard suivent ces vues. Masquer la collection 03 pour
+examiner les mèches de la frange seules dans la scène complète.
+
+Les guides A2, A3 et A4 forment les grands pans. Voile et Rappel
+épaississent la frange sous les premiers pans, vers le front.
+Un rayon indépendant par station. Une pointe unique au bout libre.
+Le bord initial est projeté sur le crâne sur toute sa largeur.
+
+Pour modifier les courbes, afficher le guide dans la collection 04.
+Modifier les points en mode Édition. Alt-S ajuste le rayon en mm,
+Ctrl-T la torsion. Revenir au mode Objet. Ouvrir Rubans.py dans
+l’éditeur de texte puis Alt-P pour actualiser les cinq pièces.
+Les retouches directes sur leurs maillages seront alors remplacées.
+Aucun script ne tourne au chargement.
+
+A2 entre dans la sous-couche du carré. L’épi et la nuque de
+l’essai 12 sont conservés. Queue de cheval et barrette hors étude.
