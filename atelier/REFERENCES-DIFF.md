@@ -1,5 +1,66 @@
 # Chaque référence comparée à notre méthode
 
+<a id="etude-g"></a>
+## Étude G · Pourquoi une mèche prend l’air d’un tube
+
+27 décembre 2026 · [F et G à la même échelle](../planches/Mira-Matieres-F-G.png) · [Rotation G](../sources/essais/frange/Mira-Coiffure-G.mp4) · [Scène à ouvrir](../sources/essais/frange/Mira-Coiffure-G.blend)
+
+**Lecture de Louis.** Le gain entre E et F reste incertain. Le sommet paraît fait de boudins. Louis aime la queue et tient à pouvoir déformer les cheveux. L’étude G attend son avis. La V21 reste la référence.
+
+### Regarder avant de corriger
+
+Sur [le dessin](../sources/dessins/planche-tete.png), suivre la grande marque blanche sur le front. Elle saute d’une mèche à l’autre sans que chaque mèche porte une bande claire en son centre. Le pan qui porte la serrure est beaucoup plus calme. Au [profil annoté](../sources/louis/37-profil-meche-devant-oreille.png), la boucle sort de dessous et un autre trajet contourne l’oreille. [Le dessus](../sources/astra/8-raie-dessus/raie-dessus-dessin.png) suggère une circulation de la matière. [Louis distingue la raie de l’attache](../sources/louis/42-profil-la-raie.png). On garde les deux points de repère.
+
+Dans [les huit vues](../sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg) et [la rotation du carré brun](../sources/references-externes/topologie-8-vues/rendu-tournant.mp4), regarder à quelle hauteur le fond apparaît entre les pointes. Les traits de séparation sont fins sur le dessus. L’écart se lit surtout au bord libre. Ces images renseignent sur la forme visible. Le shader exact, les racines cachées et le nombre de pièces restent inconnus.
+
+### Expérience et limite
+
+En F, le ton du ruban dépend déjà de sa normale au repos et de sa largeur. Assombrir de nouveau les deux bords et les creux lui donne presque partout un centre clair et deux côtés sombres. En G, le ton principal utilise la direction du point par rapport à un ellipsoïde commun au carré. Le détail dépend de la position le long et en travers du ruban. Le coefficient de bord passe de 0,29 à 0,038. La distance d’occlusion passe de 11 à 5 mm. Les éclats et accents fins sont dessinés avec des attributs de sommets. Les 39 pièces traitées peuvent garder leur indépendance. La surface de calcul ne devient jamais une coque visible.
+
+Plusieurs paramètres du matériau changent ensemble. Le test isole le matériau de la géométrie. Il ne chiffre pas la contribution de chaque réglage. L’empreinte des coordonnées, des faces et des transformations est identique avant et après. Les caméras restent celles de F. Queue, visage, barrette et couche de fond restent intacts.
+
+- [Premier essai](../sources/essais/frange/G/variantes/testG/vue9.png). La bande de frange se détache, le haut paraît éteint. [Deuxième](../sources/essais/frange/G/variantes/testG2/vue9.png). Deux accents blancs se répètent. [Choix G](../sources/essais/frange/G/vue9.png). Un seul accent haut, côté opposé au bijou.
+- [Profil](../sources/essais/frange/G/vue3.png). La boucle reste distincte. La séparation du pan au-dessus de l’oreille devient plus discrète. [Côté opposé](../sources/essais/frange/G/vue4.png). La bande blanche paraît encore morcelée. [Dos](../sources/essais/frange/G/vue6.png). Le rythme des pointes reste très régulier. [Sommet](../sources/essais/frange/G/controle/raie.png). Les volumes successifs se voient encore dans le contour extérieur.
+- La [vue soulevée](../sources/essais/frange/G/controle/soulevee.png) et [la vue sans les mèches du haut](../sources/essais/frange/G/controle/sans-dessus.png) révèlent ce que le rendu au repos masque. Sur la grille centrale, 10 rayons sur 5 041 voient la sous-couche dans E comme dans G. Au profil, aucun des 225 rayons de la fenêtre testée ne passe dans le vide. L’intersection A2 et Couche reste à 116 paires de faces. Le pan D et la boucle C restent séparés sur les cinq positions vérifiées. La barrette ne suit pas encore la levée manuelle du pan. Freestyle signale des triangles dégénérés.
+- [Brise](../sources/essais/frange/G/controle/brise.png). La queue garde le contact avec le carré, le lien et les deux filets sur les cinq poses testées. La rotation de six secondes montre la forme de repos. Les reflets restent attachés aux mèches. Ils ne suivent pas encore une lumière mobile dans le moteur.
+
+**Prochain essai de forme.** Garder les racines larges, la frange, la boucle, le regard et le S de la queue. Sur le sommet sans barrette, comparer à largeur constante une section bombée et une section en croissant plus plate, comme dans le [témoignage Bézier](../sources/references-externes/bezier-meches/fil.md). Observer d’abord la silhouette unie en plongée et le côté droit. Si le contour reste festonné, il faut aussi reprendre la hauteur des guides. Ne pas densifier les traits pour camoufler une bosse. Réserver les fines mèches aux endroits où elles interrompent réellement une silhouette. Refaire le test de soulèvement.
+
+### Que prendre dans les ressources externes
+
+| Ressource | Manipulation utile | Limite |
+|---|---|---|
+| [AREA Japan, partie 2](https://area.autodesk.jp/column/tutorial/celllook-character-modeling/02-edit-rough-model/) | Repérer les mèches qui définissent la silhouette dans plusieurs dessins. Pour Mira, suivre la pointe devant l’œil et la boucle de profil. | Deux contours à la même hauteur ne garantissent pas le même point 3D. |
+| [MooaToon, reflets](https://mooatoon.com/en/docs/Tutorial/AddStylizedHairHighlights) | Pour un éclairage mobile, étudier le transfert de tangentes depuis un ellipsoïde et le masque d’éclat. | G peint une valeur au repos. Il n’implémente pas ce modèle spéculaire dynamique. |
+| [三视库, guide](https://emaostudio.top/guide) | Dans 三视图库, choisir une tenue puis 面部细节三视图 pour la tête. Comparer les séparations, les mèches qui passent derrière l’oreille et les aplats d’une face à l’autre. 打包下载 ZIP regroupe aussi la palette et les vues du corps. | Une palette donne des couleurs observées. Les réglages du moteur restent inconnus. |
+| [AI Pose Gallery](https://ai-pose-gallery.anhao.app/) et [dépôt](https://github.com/anhao/ai-pose-gallery-zh) | Choisir English. Pour les vêtements, regarder le vêtement isolé et les trois vues dans les fiches de personnage. Pour tester une articulation, basculer du mannequin à sa profondeur sur la même pose. | La profondeur du mannequin ne décrit pas l’envers d’une manche. Sur Mira, comparer corps seul et tenue à caméra égale, puis tester les intersections en 3D pendant une flexion. |
+| [anime-body](https://github.com/aigamedev916/anime-body) | Étudier la séparation entre paramètres, génération reproductible et conversion GLB ou VRM. | Les conditions des données diffèrent de celles du code. Aucune donnée importée. |
+
+### La matière et l’outil
+
+[Représentations](cours/01-representations.md) puis [matière et animation](cours/02-matiere-et-animation.md) donnent le fil directeur. Conserver un guide, une largeur, une épaisseur et une attache par pièce. Une brise déforme le guide avec un départ stable. Une pointe qui s’étire peut d’abord conserver le même maillage. Une goutte qui se détache change la connectivité. C’est le cas utile pour retester [les métaballes](../sources/astra/6-matiere/Mira-goutte.blend) ou un champ implicite local, avec raccord à la forme de repos. Ce changement de représentation reste à étudier. Aucun fluide simulé dans G.
+
+Pour le futur outil, le graphe doit permettre de retrouver depuis un défaut la décision de Louis, la référence pertinente, le témoin et le résultat. Exemple concret ici, la question « effet de tube » mène à la forme E, aux variantes F et G, au test des sections et au contrôle de séparation. Les anciens utilitaires Python du dépôt restent des prototypes. Le produit garde Python au seul raccord Blender. L’architecture reste à discuter.
+
+### Reproduire sur des copies
+
+Blender 4.3.2, Cycles. Depuis la racine du dépôt, après récupération des objets LFS. Le script de matière attend l’ordre des sommets de F. Après une reconstruction des guides, vérifier cet ordre et recalculer la peinture.
+
+```sh
+d=$(mktemp -d)
+s=sources/essais/frange
+p=modele/scripts/frange
+blender -b -Y "$s/Mira-Coiffure-F.blend" --python-exit-code 1 -P "$p/encre_g.py" -- "$d"
+g="$d/Mira-Coiffure-G.blend"
+blender -b -Y "$g" --python-exit-code 1 -P "$p/controle.py"
+blender -b -Y --factory-startup --python-exit-code 1 -P "$p/bilan_e.py" -- "$s/Mira-Coiffure-E.blend" "$g" "$d/controle" --details
+blender -b -Y "$g" --python-exit-code 1 -P "$p/tour_e.py" -- "$d/tour" --tour --g
+ffmpeg -framerate 20 -i "$d/tour/%03d.png" -c:v libx264 -pix_fmt yuv420p -crf 15 -movflags +faststart -an "$d/G.mp4"
+inkscape "$s/compare-fg.svg" -o "$d/FG.png"
+```
+
+Le contrôle historique de sommet affiche D et E pour les deux entrées. Ici elles correspondent respectivement à E et G. Le SVG relit les rendus archivés.
+
 ## Lecture du 27 décembre · Ce qui change pour Mira
 
 **Coiffure de travail E, variante de matériau F.** Les commandes de reprise et les impasses sont générées dans [ARBRE.md](ARBRE.md). Le [comparatif E et F](../planches/Mira-Matieres-E-F.png) montre les mêmes trois angles. Les scènes sont dans [sources/essais/frange](../sources/essais/frange). Les [neuf captures remises par Louis](../sources/astra/11-retours) et le diagnostic gardent la discussion à côté du résultat.

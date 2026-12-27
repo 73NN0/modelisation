@@ -1,10 +1,11 @@
 # Décisions
 
-Une ligne par décision. « Louis » a tranché ; « usage » est une règle de travail née d'une erreur ; « à trancher » attend Louis. Date : 21 décembre 2026, sauf mention contraire. Mise à jour le 25 décembre.
+Une ligne par décision. « Louis » a tranché ; « usage » est une règle de travail née d'une erreur ; « à trancher » attend Louis. Date : 21 décembre 2026, sauf mention contraire. Mise à jour le 27 décembre.
 
 ## Tranché
 | Décision | Par | Pourquoi | Source |
 |---|---|---|---|
+| Le graphe est la structure principale du futur outil. Aucun Python dans son cœur ou son interface. Réserver Python au raccord avec Blender. | Louis | Distinguer les scripts de recherche existants du produit à concevoir | 27 décembre 2026 |
 | Poursuivre les essais de coiffure sur `astra/frange-flux`. Ouvrir une nouvelle branche en cas d'impasse. | Louis | Conserver ensemble les essais qui suivent la même piste. | 25 décembre, après l'essai 7 |
 | Reprendre sur `opus/hierarchie-cheveux` les sources et la mémoire des essais 5 à 13, sans leur géométrie | Louis, 26 décembre | la branche d'Astra peut être une impasse ; ses sources et ses mesures, non | conversation du 26 décembre |
 | Le costume est celui de la planche en armure | Louis | choisi entre deux planches | `sources/astra/0-dossier-V12/Mira-Opus.md` |

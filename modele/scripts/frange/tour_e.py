@@ -26,7 +26,7 @@ else:
     cam.animation_data_clear()
     cam.data.animation_data_clear()
     sc.cycles.samples = 4
-    sc.render.resolution_x = sc.render.resolution_y = 864
+    sc.render.resolution_x = sc.render.resolution_y = 800 if "--g" in sys.argv else 864
     cam.data.ortho_scale = 0.466
     skin = [
         sc.objects[n].data.shape_keys
@@ -34,9 +34,10 @@ else:
     ]
     for sk in skin:
         sk.animation_data_clear()
-    for i in range(168):
+    count = 120 if "--g" in sys.argv else 168
+    for i in range(count):
         # Ralentir de part et d'autre du portrait.
-        p = 2 * pi * i / 168
+        p = 2 * pi * i / count
         a = math.radians(33) + p - 0.44 * sin(p)
         angle = (math.degrees(a) + 180) % 360 - 180
         weights = poids(angle)

@@ -8,12 +8,12 @@ Légende : ✔ choisie · ? candidate · … à essayer · ✘ échouée · ⛔ 
 
 - `python3 outils/arbre.py --ouvrir tete` · Protéger la V21. Comparer les expressions dans plusieurs poses et contrôler la visibilité des yeux.
 - `python3 outils/arbre.py --ouvrir corps` · Le corps V16 est repris dans V21. Relever les profondeurs de profil et préserver la face avant de reprendre la tenue.
-- `python3 outils/arbre.py --ouvrir cheveux` · Ouvrir E et comparer F. Préserver la boucle sous le pan et le dégagement des yeux.
+- `python3 outils/arbre.py --ouvrir cheveux` · Comparer F et G sur la même forme E. Préserver la boucle sous le pan et le dégagement des yeux.
 
 ## Branches Git
 
 - `main` · V21 de référence, inchangée.
-- `astra/frange-bezier` · Travail actif. Base E, comparaison de matériau F.
+- `astra/frange-bezier` · Travail actif. Base E, études de matière F et G.
 - `astra/frange-flux` · Archive historique des essais 5 à 13. Absente des branches distantes observées. La scène 12 est restaurée ici.
 - `opus/hierarchie-cheveux` · Lecture au commit fe020c2. Impasse pour la forme de l’essai 17. Conserver la recette de largeur, les passes et le catalogue. Le garde Odin reste sur sa branche.
 
@@ -150,14 +150,14 @@ Vient de : `tete`
 
 Vient de : `corps`
 
-> Attend : Conserver E comme base de travail. Lire le résultat F à géométrie identique. Reste à juger la matérialité des pans et la nuque.
+> Attend : Conserver E comme base. Comparer les matières F et G. Reste à corriger les sections au sommet et la cadence des pointes de nuque.
 
 - ✘ **Coque mesurée sur les quatre vues** — opérateurs : releve_masques, recalage_similitude — contrôles : silhouette_visible
   - Pourquoi échouée : Colle aux silhouettes (0 défaut) mais ne contient aucune mèche : impossible à animer ou à soulever. Construite par réflexe sur la méthode de la tête, sans étudier les références. Le relevé, le recalage et le contrôle sont gardés comme instruments. Depuis le 25 décembre, sa construction sert d'opérateur volume_cible (invisible).
   - Essais : cheveux-casque (echec), cheveux-champignon (echec), cheveux-coque-1 (partiel), cheveux-coque-2 (echec), cheveux-arriere-14 (echec)
 - ? **Couche fine sur le crâne, mèches plaquées dessous, mèches qui remplissent le volume dessus** — opérateurs : volume_cible, rubans_bezier — contrôles : decomposition, meche_soulevee, silhouette_visible
   - Note : Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus, aucune coque. Louis (25 décembre) : la coque ne doit plus exister comme pièce ; elle donne seulement le volume à couvrir, rempli par les mèches, sur une couche fine.
-  - Essais : cheveux-meches-1 (partiel), cheveux-meches-2 (partiel), cheveux-meches-3 (partiel), cheveux-flux-5 (partiel), cheveux-encre-6 (partiel), cheveux-raie-7 (partiel), cheveux-avant-8 (partiel), cheveux-tempe-9 (partiel), cheveux-traits-10 (partiel), cheveux-virgule-11 (partiel), cheveux-dessous-12 (partiel), cheveux-plis-13 (partiel), cheveux-coiffure-16 (partiel), cheveux-calotte-17 (partiel), frange-astra-a (partiel), frange-astra-b (partiel), frange-astra-c (partiel), frange-astra-d (partiel), frange-astra-e (partiel), frange-astra-f (partiel)
+  - Essais : cheveux-meches-1 (partiel), cheveux-meches-2 (partiel), cheveux-meches-3 (partiel), cheveux-flux-5 (partiel), cheveux-encre-6 (partiel), cheveux-raie-7 (partiel), cheveux-avant-8 (partiel), cheveux-tempe-9 (partiel), cheveux-traits-10 (partiel), cheveux-virgule-11 (partiel), cheveux-dessous-12 (partiel), cheveux-plis-13 (partiel), cheveux-coiffure-16 (partiel), cheveux-calotte-17 (partiel), frange-astra-a (partiel), frange-astra-b (partiel), frange-astra-c (partiel), frange-astra-d (partiel), frange-astra-e (partiel), frange-astra-f (partiel), frange-astra-g (partiel)
 - ? **Courbes guides avec largeur, épaisseur et torsion par point** — opérateurs : rubans_bezier — contrôles : decomposition, meche_soulevee, bords_partages
   - Note : Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange.
   - Essais : cheveux-meche-a3-15 (partiel)
@@ -250,4 +250,5 @@ Vient de : `entree`
 | frange-astra-c | cheveux/sous_couche_et_rubans | partiel | En attente | Le relief du 25K suggère de relever le milieu de A2. La grande fente à +38° se réduit. Deux jours restent de profil. A2 rencontre encore la sous-couche. |
 | frange-astra-d | cheveux/sous_couche_et_rubans | partiel | En attente | Le dos de A3 et le retour intérieur de Voile ferment les ouvertures de profil à 90°. Une fente persiste à 80°. Les rayons entourés doivent être distingués du fond ouvert sur le bord. |
 | frange-astra-e | cheveux/sous_couche_et_rubans | partiel | « le jour et la nuit ». Très nette amélioration, finition et lisibilité des mèches encore à travailler. | La raie décentrée couvre le disque de sous-couche. Queue et barrette sont posées à gauche. Les contacts entre les pièces et la régularité de la nuque restent à revoir. |
-| frange-astra-f | cheveux/sous_couche_et_rubans | partiel | En attente | À maillage constant, les ombres de proximité révèlent les superpositions et le galbe trop régulier des pans du sommet. Garder E comme témoin. |
+| frange-astra-f | cheveux/sous_couche_et_rubans | partiel | Gain incertain, les mèches paraissent encore cylindriques. Queue appréciée. | À maillage constant, les ombres de proximité révèlent les superpositions et le galbe trop régulier des pans du sommet. Garder E comme témoin. |
+| frange-astra-g | cheveux/sous_couche_et_rubans | partiel | À voir | La lumière commune réduit l’effet de tube des 39 pièces traitées. Le sommet reste festonné et la nuque régulière. Garder la queue et contrôler les sections sous ombrage neutre. |

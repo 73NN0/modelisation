@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1418" viewBox="0 0 1600 1418">
+ <rect width="1600" height="1418" fill="#fcf7ed"/>
+ <rect width="1600" height="116" fill="#0c302f"/>
+ <g font-family="DejaVu Sans" fill="#183635">
+  <text x="44" y="75" font-size="54" font-family="DejaVu Serif" fill="#faf6e9">Mira  /  La lumière sur la frange</text>
+  <text x="1556" y="71" text-anchor="end" font-size="23" letter-spacing="3" font-weight="bold" fill="#9be3ce">MÊME MAILLAGE</text>
+  <rect x="36" y="142" width="752" height="68" fill="#e1e9e2"/>
+  <rect x="812" y="142" width="752" height="68" fill="#b9eedb"/>
+  <g font-size="32" font-weight="bold"><text x="60" y="187">F   /   Ombres de contact</text><text x="836" y="187">G   /   Lumière par masses</text></g>
+  <image x="36" y="216" width="752" height="752" xlink:href="F/vue2.png"/>
+  <image x="812" y="216" width="752" height="752" xlink:href="G/vue2.png"/>
+  <defs><clipPath id="crop"><rect width="752" height="348"/></clipPath></defs>
+  <g transform="translate(36 978)" clip-path="url(#crop)"><image x="-92" y="-302" width="1198" height="1198" xlink:href="F/vue9.png"/></g>
+  <g transform="translate(812 978)" clip-path="url(#crop)"><image x="-92" y="-302" width="1198" height="1198" xlink:href="G/vue9.png"/></g>
+  <path d="M800 142v1184 M36 1350H1564" stroke="#b3c5b9" stroke-width="2"/>
+  <text x="36" y="1392" font-size="25">Trois-quarts et détail en plongée   ·   Caméras identiques   ·   Queue, visage et barrette inchangés</text>
+ </g>
+</svg>

@@ -153,6 +153,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `coiffure_e.py` | Construit la coiffure E, la queue et la barrette à partir de D |
 | `controle.py` | Contrôle de largeur, de vide au front, des intersections et de la boucle sous le pan |
 | `coupes_c.py` | Mesurer le relief du raccord sur Tripo 25K, B et C |
+| `encre_g.py` | Adaptateur Blender de la matière G sur les rubans de F |
 | `etude_a.py` | Scènes Blender des franges A et B à partir de la tête V21 ou de l’essai 12 |
 | `iris_e.py` | Compte les points jaunes visibles au cadrage de D |
 | `lecture_profil.py` | Première surface de profil avant et après masquage des deux petites mèches, sans sauvegarde de la scène |
@@ -206,6 +207,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-Frange-C.png` | Relief du front comparé au témoin B |
 | `Mira-Frange-D.png` | Ouvertures de profil et raccord D |
 | `Mira-Matieres-E-F.png` | Trois vues identiques avec deux variantes de matériau |
+| `Mira-Matieres-F-G.png` | Lumière commune et ombres individuelles, même géométrie |
 | `Mira-arriere-controle.png` | Contrôle de dos de l'essai 14 : rouge en trop, bleu non couvert, contour vert du masque du dessin |
 | `Mira-arriere-essai14.png` | Masse arrière, essai 14 : trois vues en gris de la nappe à six sillons |
 | `Mira-avant-controles.png` | Raccords de l’avant, trois passes, vues opposées et décomposition |
@@ -395,7 +397,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
-| `*` | Scènes A à F, rendus, rotation de E et variantes de géométrie et de matériau |
+| `*` | Scènes A à G, rendus, rotation de E et variantes de géométrie et de matériau |
 
 ## sources/essais/relief
 

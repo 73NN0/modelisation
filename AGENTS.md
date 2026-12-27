@@ -1,5 +1,7 @@
 # Consignes pour tout agent (Claude, Codex, Astra)
 
+**Périmètre.** Les commandes Python ci-dessous appartiennent au dépôt de recherche existant. Pour le futur outil, partir du graphe et réserver Python à l’interfaçage avec Blender. Voir DECISIONS.md.
+
 **Entrée par le graphe.** Lancer `python3 outils/arbre.py --ouvrir cheveux`, `--ouvrir corps` ou `--ouvrir tete`. Ajouter `--angle dessus` ou `--json` au besoin. `--ouvrir tout` vérifie les fichiers LFS de l’index. Lire les médias indiqués. Une anomalie signale un fichier absent, un pointeur ou des octets différents de l’index. Vérifier les changements locaux avant récupération.
 
 ## État

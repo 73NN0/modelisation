@@ -345,7 +345,7 @@
       "question": "Comment construire les cheveux ?",
       "etat": "ouvert",
       "parent": "corps",
-      "attend": "Conserver E comme base de travail. Lire le résultat F à géométrie identique. Reste à juger la matérialité des pans et la nuque.",
+      "attend": "Conserver E comme base. Comparer les matières F et G. Reste à corriger les sections au sommet et la cadence des pointes de nuque.",
       "branches": [
         {
           "id": "coque",
@@ -436,11 +436,16 @@
       "reprise": {
         "branche": "sous_couche_et_rubans",
         "base": "frange-astra-e",
-        "variante": "frange-astra-f",
-        "action": "Ouvrir E et comparer F. Préserver la boucle sous le pan et le dégagement des yeux.",
+        "variante": "frange-astra-g",
+        "action": "Comparer F et G sur la même forme E. Préserver la boucle sous le pan et le dégagement des yeux.",
         "ouvrir": {
           "scene-e": "Géométrie de travail",
           "scene-f": "Variante d’ombrage Cycles",
+          "scene-g": "Lumière par masses",
+          "film-g": "Tour de G, matière au repos",
+          "comparatif-g": "Comparaison directe F et G",
+          "cours-matiere": "Déformer les guides ou changer de représentation",
+          "astra-goutte": "Expérience antérieure en métaballes",
           "materiaux": "Même cadrage E et F",
           "film-e": "Tour de la géométrie",
           "rotation": "Externe, suivi des pointes",
@@ -466,7 +471,16 @@
           "sources/essais/frange/F/vue6.png",
           "sources/essais/frange/F/vue7.png",
           "sources/essais/frange/F/vue8.png",
-          "sources/essais/frange/F/vue9.png"
+          "sources/essais/frange/F/vue9.png",
+          "sources/essais/frange/G/vue1.png",
+          "sources/essais/frange/G/vue2.png",
+          "sources/essais/frange/G/vue3.png",
+          "sources/essais/frange/G/vue4.png",
+          "sources/essais/frange/G/vue5.png",
+          "sources/essais/frange/G/vue6.png",
+          "sources/essais/frange/G/vue7.png",
+          "sources/essais/frange/G/vue8.png",
+          "sources/essais/frange/G/vue9.png"
         ]
       }
     },
@@ -702,6 +716,10 @@
     "triposg": "atelier/ETUDE-IA.md",
     "scene-e": "sources/essais/frange/Mira-Coiffure-E.blend",
     "scene-f": "sources/essais/frange/Mira-Coiffure-F.blend",
+    "scene-g": "sources/essais/frange/Mira-Coiffure-G.blend",
+    "film-g": "sources/essais/frange/Mira-Coiffure-G.mp4",
+    "comparatif-g": "planches/Mira-Matieres-F-G.png",
+    "cours-matiere": "atelier/cours/02-matiere-et-animation.md",
     "film-e": "sources/essais/frange/Mira-Coiffure-E.mp4",
     "materiaux": "planches/Mira-Matieres-E-F.png",
     "lecture": "atelier/REFERENCES-DIFF.md",
@@ -727,7 +745,7 @@
   },
   "branches_git": {
     "main": "V21 de référence, inchangée.",
-    "astra/frange-bezier": "Travail actif. Base E, comparaison de matériau F.",
+    "astra/frange-bezier": "Travail actif. Base E, études de matière F et G.",
     "astra/frange-flux": "Archive historique des essais 5 à 13. Absente des branches distantes observées. La scène 12 est restaurée ici.",
     "opus/hierarchie-cheveux": "Lecture au commit fe020c2. Impasse pour la forme de l’essai 17. Conserver la recette de largeur, les passes et le catalogue. Le garde Odin reste sur sa branche."
   },
