@@ -175,6 +175,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-brise.mp4` | Brise de trois secondes à 24 images par seconde, sans os |
 | `Mira-carte-pieces.png` | Les sept pièces lues sur les quatre vues du dessin, à valider par Louis avant tout relevé |
 | `Mira-coiffure-essai16.png` | Planche de l'essai 16 : dessin, essais 15 et 16 sur sept angles, normales et profondeur |
+| `Mira-coiffure-essai17.png` | Planche de l'essai 17 : 43 meches posees par Blender, calotte rayonnant sur 360 degres |
 | `Mira-dessous-controles.png` | Trois passes de la tempe et contrôles sur huit vues |
 | `Mira-dessous-essai12.png` | Comparaison des tempes 11 et 12, pan au repos et levé, profil et trois-quarts |
 | `Mira-detail-raie.png` | Essai 6, identification des pièces visibles à la naissance de la frange |

@@ -93,6 +93,24 @@ ATTACHE_DOS = (1528, 108)
 ARCS = [(1489, 264), (1531, 256), (1566, 261), (1603, 254), (1632, 264), (1668, 280)]
 N_INTER = 8        # mèches fines glissées entre les pointes (Sorin, à 8 s)
 
+# La calotte rayonne sur 360 degrés depuis l'épi, pas seulement vers l'arrière.
+# C'est ce que montre la vue de dessus du maillage de référence
+# (sources/references-externes/topologie-8-vues/, case 真上) : un tourbillon d'où
+# partent des bandes larges qui se recouvrent par leurs bords, et qui couvrent
+# TOUT le crâne. Les essais 14 à 16 ne garnissaient que la moitié arrière, de 92
+# à 268 degrés : le dessus restait nu, et Louis l'a vu dès que la colonne du
+# dessus a existé.
+N_CALOTTE = 22     # mèches de calotte, réparties sur le tour
+# Jusqu'où descend une mèche de calotte selon son angle : devant elle s'arrête
+# haut, la frange prend le relais ; derrière elle va jusqu'au bord bas.
+# (angle, fraction de la descente jusqu'au bord bas)
+# Toutes vont jusqu'au bord. Premier essai : elles s'arrêtaient à 30 % devant,
+# pour laisser la place à la frange. Résultat hérissé — leurs pointes
+# ressortaient au milieu du crâne, comme des écailles d'artichaut. Dans la
+# référence, une mèche de calotte court de l'épi jusqu'au bord sans s'arrêter en
+# chemin, et c'est la frange qui la recouvre devant.
+PORTEE_CALOTTE = [(0, 1.0), (180, 1.0), (360, 1.0)]
+
 # Les onze creux du bord bas et leur hauteur, relevés sur le contour du dessin
 # (cheveux_largeurs.dents). Les dents font de 4,9 à 22,9 mm : c'est leur
 # INÉGALITÉ qui compte, elle tue le reproche des « pointes régulières ».
@@ -248,7 +266,26 @@ def meches_arriere(V, T):
         Yp = socle[i][1] * (1 - w) + socle[i + 1][1] * w
         inter.append((t, Yp - 14))          # elles s'arrêtent plus haut
 
-    toutes = [(t, Yp, 1.0) for t, Yp in socle] + [(t, Yp, .55) for t, Yp in inter]
+    # mèches de calotte : un tour complet depuis l'épi, longueur selon l'angle
+    pa, pf = np.array(PORTEE_CALOTTE, float).T
+    Ybord = np.interp(np.arange(0, 360, 1.0), tb, Yb, left=Yb[0], right=Yb[-1])
+    # Longueurs INÉGALES. À portée égale, les pointes s'alignaient en un zigzag
+    # mécanique au niveau des sourcils, visible de profil et au trois-quarts.
+    # Le dessin ne donne pas de longueur par mèche, mais il donne l'ordre de
+    # grandeur de l'inégalité : les onze dents du bord bas mesurées vont de 4,9
+    # à 22,9 mm, un rapport de un à cinq. On répète ce motif mesuré autour du
+    # crâne plutôt que de tirer un nombre au hasard.
+    dents = np.diff(CREUX_X).astype(float)
+    dents = dents / dents.max()
+    calotte = []
+    for k in range(N_CALOTTE):
+        t = (k + .5) * 360 / N_CALOTTE
+        f = float(np.interp(t, pa, pf)) * (.78 + .22 * dents[k % len(dents)])
+        Yp = Y0 + (Ybord[int(t) % 360] - Y0) * f
+        calotte.append((t, Yp, .6 + .4 * dents[(k + 3) % len(dents)]))
+
+    toutes = ([(t, Yp, 1.0) for t, Yp in socle] + [(t, Yp, .55) for t, Yp in inter]
+              + calotte)
     toutes.sort()
     angles = np.array([t for t, _, _ in toutes])
 
