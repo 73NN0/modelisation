@@ -303,7 +303,7 @@ planches/frange-racines.svg	Projection des bords des trois grandes mèches A et 
 sources/louis/45-racines-front.webp	Profil A annoté par Louis, racines et vide devant le front
 sources/louis/46-dessus-racines.webp	Maillage en huit vues indiqué par Louis pour le départ des mèches
 sources/essais/dessous/Mira-dessous-essai12.blend	Scène de départ de la frange, essai 12 de l’archive Astra
-sources/essais/frange/*	Scènes A à I, rendus, rotations et variantes de géométrie et de matériau
+sources/essais/frange/*	Scènes A à K, rendus, rotations et variantes de géométrie et de matériau
 planches/Mira-Frange-A.png	Frange A, essai 12 et décomposition
 planches/Mira-Frange-B.png	Racines A et B de profil et du dessus, puis en contexte
 atelier/pans-et-mesures.md	Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel
@@ -350,3 +350,14 @@ modele/scripts/frange/controle_i.py	Contrôle de continuité, exposition de la s
 planches/Mira-Raie-H-I.png	Référence, retrait des pans, reconstruction et soulèvement dans I
 planches/Mira-Coiffure-I.png	I sous trois angles avec le dessin de lumière mis à jour
 atelier/frange-i.md	Retour au profil de Louis et comparaison au témoin sans les dix pans
+modele/scripts/frange/volume_j.py	Reconstituer la variation du sommet et des largeurs de J à partir de I
+modele/scripts/frange/coupe_k.py	Orienter cinq mèches vers la demi-queue et reprendre les pointes du carré dans Blender
+modele/scripts/frange/soie_k.py	Matière douce de K, applicable à J sans changer sa coupe
+modele/scripts/frange/test_k.py	Vérifier les contacts de la demi-queue sur cinq poses et les passages dans le crâne
+modele/scripts/frange/attache_k.py	Afficher les cinq bandes de l’attache en couleur sur la tête et isolées
+modele/scripts/frange/tour_k.py	Rotation autour de K avec une légère plongée au dos
+modele/scripts/frange/vues_k.py	Rendre des angles fixes à résolution identique pour la comparaison J et K
+sources/louis/50-retour-casque-j.webp	Louis repère sur J la hauteur, la nuque et le départ de la demi-queue
+planches/Mira-Volumes-I-J.png	Comparaison de la hauteur et des largeurs de I et J
+planches/Mira-Soie-J-K.png	Dessin et trois rendus à angle constant, raccord de cinq mèches sous la queue
+atelier/frange-k.md	Observations de J et K, limites de la matière et géométrie du raccord

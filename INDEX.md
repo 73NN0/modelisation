@@ -78,6 +78,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `frange-e.md` | Coiffure E assemblée, lecture du dessus, neuf angles et limites de mouvement |
 | `frange-h.md` | Méthode, contrôles et limites du sommet H |
 | `frange-i.md` | Retour au profil de Louis et comparaison au témoin sans les dix pans |
+| `frange-k.md` | Observations de J et K, limites de la matière et géométrie du raccord |
 | `galerie-cheveux.html` | Galerie locale des planches, références, passes et vues de diagnostic de la coiffure |
 | `pans-et-mesures.md` | Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel |
 | `profil-tripo.md` | Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K |
@@ -151,11 +152,13 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
+| `attache_k.py` | Afficher les cinq bandes de l’attache en couleur sur la tête et isolées |
 | `bilan_e.py` | Cartographie la raie, vérifie les contacts et montre les couches de E |
 | `coiffure_e.py` | Construit la coiffure E, la queue et la barrette à partir de D |
 | `controle.py` | Contrôle de largeur, de vide au front, des intersections et de la boucle sous le pan |
 | `controle_h.py` | Épaisseurs, coupes, ouvertures et pièces inchangées de G à H |
 | `controle_i.py` | Contrôle de continuité, exposition de la sous-couche, contacts et soulèvement de la mèche longue |
+| `coupe_k.py` | Orienter cinq mèches vers la demi-queue et reprendre les pointes du carré dans Blender |
 | `coupes_c.py` | Mesurer le relief du raccord sur Tripo 25K, B et C |
 | `encre_g.py` | Adaptateur Blender de la matière G sur les rubans de F |
 | `etude_a.py` | Scènes Blender des franges A et B à partir de la tête V21 ou de l’essai 12 |
@@ -175,7 +178,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `relief_e.py` | Compare les coupes du sommet des coiffures Tripo, D et E |
 | `rubans_a.py` | Reconstruction des trois mèches A depuis leurs courbes |
 | `rubans_b.py` | Projection des racines et reconstruction des cinq mèches B |
+| `soie_k.py` | Matière douce de K, applicable à J sans changer sa coupe |
+| `test_k.py` | Vérifier les contacts de la demi-queue sur cinq poses et les passages dans le crâne |
 | `tour_e.py` | Rend les neuf angles fixes ou les 168 vues de la rotation de Mira |
+| `tour_k.py` | Rotation autour de K avec une légère plongée au dos |
+| `volume_j.py` | Reconstituer la variation du sommet et des largeurs de J à partir de I |
+| `vues_k.py` | Rendre des angles fixes à résolution identique pour la comparaison J et K |
 
 ## modele/scripts/sources
 
@@ -220,6 +228,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-Matieres-F-G.png` | Lumière commune et ombres individuelles, même géométrie |
 | `Mira-Raie-G-H.png` | Raie en filaire et profil droit en couleur sous les mêmes angles, G et H |
 | `Mira-Raie-H-I.png` | Référence, retrait des pans, reconstruction et soulèvement dans I |
+| `Mira-Soie-J-K.png` | Dessin et trois rendus à angle constant, raccord de cinq mèches sous la queue |
+| `Mira-Volumes-I-J.png` | Comparaison de la hauteur et des largeurs de I et J |
 | `Mira-arriere-controle.png` | Contrôle de dos de l'essai 14 : rouge en trop, bleu non couvert, contour vert du masque du dessin |
 | `Mira-arriere-essai14.png` | Masse arrière, essai 14 : trois vues en gris de la nappe à six sillons |
 | `Mira-avant-controles.png` | Raccords de l’avant, trois passes, vues opposées et décomposition |
@@ -409,7 +419,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
-| `*` | Scènes A à I, rendus, rotations et variantes de géométrie et de matériau |
+| `*` | Scènes A à K, rendus, rotations et variantes de géométrie et de matériau |
 
 ## sources/essais/relief
 
@@ -471,6 +481,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `46-dessus-racines.webp` | Maillage en huit vues indiqué par Louis pour le départ des mèches |
 | `47-profil-aplomb.webp` | Louis repère la verticale au-dessus du bord antérieur de l’oreille |
 | `48-retour-raie-h.webp` | Louis décrit les petits pans de la raie de H comme des tuiles |
+| `50-retour-casque-j.webp` | Louis repère sur J la hauteur, la nuque et le départ de la demi-queue |
 
 ## sources/lourds
 
