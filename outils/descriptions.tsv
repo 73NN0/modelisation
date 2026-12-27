@@ -306,3 +306,6 @@ sources/essais/dessous/Mira-dessous-essai12.blend	Scène de départ de la frange
 sources/essais/frange/*	Scènes A et B, volumes isolés et rendus complets sous cinq angles
 planches/Mira-Frange-A.png	Frange A, essai 12 et décomposition
 planches/Mira-Frange-B.png	Racines A et B de profil et du dessus, puis en contexte
+atelier/pans-et-mesures.md	Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel
+modele/scripts/frange/lecture_profil.py	Première surface de profil avant et après masquage des deux petites mèches, sans sauvegarde de la scène
+planches/frange-profil.svg	Couverture du front de profil sur A et B et localisation des cinq nouveaux jours

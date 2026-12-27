@@ -74,6 +74,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `frange-a.md` | Retour de Louis sur la frange A et reproduction du témoin |
 | `frange-b.md` | Comparaison des racines, avis sur les deux références japonaises et limites de l’étude B |
 | `galerie-cheveux.html` | Galerie locale des planches, références, passes et vues de diagnostic de la coiffure |
+| `pans-et-mesures.md` | Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel |
 | `profil-tripo.md` | Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K |
 
 ## atelier/cours
@@ -147,6 +148,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `controle.py` | Contrôle de largeur, de vide au front, des intersections et de la boucle sous le pan |
 | `etude_a.py` | Scènes Blender des franges A et B à partir de la tête V21 ou de l’essai 12 |
+| `lecture_profil.py` | Première surface de profil avant et après masquage des deux petites mèches, sans sauvegarde de la scène |
 | `notice_a.txt` | Notice embarquée de la scène A |
 | `notice_b.txt` | Notice embarquée de la scène B |
 | `planche.py` | Assemblage des deux séries de vues à cadrage constant |
@@ -231,6 +233,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `cheveux-meches-essai1.png` | Cheveux, essai de mèches : contrôle, repos, mèche B soulevée, vues sans dessin |
 | `cheveux-meches-essai2.png` | Cheveux, essai 2 : sans coque visible, couche fine et 61 mèches |
 | `cheveux-meches-essai3.png` | Cheveux, essai 3 : frange plaquée (le trois quarts fait foi), contrôle pixel par pixel |
+| `frange-profil.svg` | Couverture du front de profil sur A et B et localisation des cinq nouveaux jours |
 | `frange-racines.svg` | Projection des bords des trois grandes mèches A et B, vues du dessus |
 
 ## sources/astra/0-dossier-V12
