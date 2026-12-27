@@ -38,9 +38,11 @@ CE QUI VIENT DU DESSIN
 CE QUI RESTE UNE HYPOTHÈSE
 
 [Inference] OCCUPATION ci-dessous : quelle fraction de la place disponible la
-    mèche prend à chaque station. Le dessin ne la donne pas — il n'a ni vue de
-    dessus ni coupe. C'est le seul réglage artistique du script, et il est isolé
-    dans une seule constante pour que Louis puisse le discuter.
+    mèche prend à chaque station. Le dessin ne la donne pas. C'est le seul
+    réglage artistique du script, et il est isolé dans une seule constante pour
+    que Louis puisse le discuter. (Dit ici le 27 décembre : « le dessin n'a ni
+    vue de dessus ni coupe ». Faux pour le dessus — voir
+    sources/astra/8-raie-dessus/ et atelier/CATALOGUE-VUES.md.)
 [Inference] L'épaisseur, prise à 0,34 fois la largeur (guide ch. 11.3).
 [Inference] La torsion, laissée nulle pour ce premier essai.
 """

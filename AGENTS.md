@@ -11,7 +11,11 @@
 - Ensuite : corps de profil, tenue qui suit, mains, squelette, moteur Odin.
 
 ## Que lire
-Ne pas tout lire. Commencer par cette page. **Avant toute étape, lire dans `syntheses/Mira-reference.md` les fiches qui la concernent** : chaque erreur déjà faite y est décrite avec sa cause et sa solution. Puis :
+Ne pas tout lire. Commencer par cette page. **Avant toute étape, lire dans `syntheses/Mira-reference.md` les fiches qui la concernent** : chaque erreur déjà faite y est décrite avec sa cause et sa solution.
+
+**Et avant tout relevé, ouvrir `atelier/CATALOGUE-VUES.md`** pour voir ce qu'on a déjà sur l'angle qu'on travaille. `INDEX.md` range les fichiers par leur rôle ; le catalogue les range **par angle**, ce qui n'est pas la même chose. Une image classée « référence du corps » peut être la seule à montrer la tête d'un côté qu'on n'a nulle part ailleurs. C'est arrivé deux fois : `sources/dessins/corps-profil-droit.png` est le seul dessin du profil droit, et `sources/astra/8-raie-dessus/raie-dessus-dessin.png` la seule vue de dessus — les deux ont été déclarées inexistantes pendant trois jours de travail sur les cheveux. `python3 outils/vues.py --angle dessus` répond en une ligne.
+
+Puis :
 
 | Tâche | Lire |
 |---|---|
@@ -86,6 +90,7 @@ Louis ne doit pas avoir à repérer les défauts à votre place. Tout ce qu'il f
 
 ## Mesurer : règles absolues
 Ces règles viennent d'erreurs réelles (guide 4.7 et 15). Ne pas les discuter.
+0. **Chercher ses sources avant de mesurer.** Ouvrir `atelier/CATALOGUE-VUES.md` et vérifier ce qu'on a pour l'angle travaillé. Ne jamais écrire « aucun dessin pour cet angle » sans l'avoir consulté. Une image ajoutée se décrit là aussi, sinon `python3 outils/vues.py --verifier` échoue.
 1. **Mesurer avant de construire.** Aucune forme sans relevé sur la planche.
 2. **Ne jamais inventer une valeur.** Si la séparation automatique échoue, tracer un polygone à la main sur la grille. Sinon, s'arrêter et le dire.
 3. **Regarder chaque étape en image** avant de s'en servir : masque en couleur sur le dessin, polygone, recalage.

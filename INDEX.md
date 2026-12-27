@@ -54,6 +54,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `ARBITRAGES.md` | Exceptions aux contrôles : seul Louis y écrit |
 | `ARBRE.md` | L'arbre en version lisible (fabriqué) |
+| `CATALOGUE-VUES.md` | Quelle image montre quel angle : à ouvrir avant tout relevé |
 | `ETUDE-IA.md` | Étude du code de TripoSG, entraînement d'une IA, ROCm, plan du cours |
 | `LISEZ-MOI.md` | L'atelier, second projet : ce qu'il vise, ses fichiers |
 | `REFERENCES-DIFF.md` | Chaque référence comparée à la méthode, comme un diff |
@@ -153,6 +154,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `mesurer_glb.py` | Mesure un modèle : triangles, pièces, défauts |
 | `pdf.css` | Apparence des PDF |
 | `pdf.sh` | Refait les deux PDF |
+| `vues.py` | Vérifie le catalogue des vues et refait la table « quelle image montre cet angle ? » |
 
 ## outils/atelier
 
@@ -285,6 +287,14 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `raie-dessus-planche.png` | Astra : la même vue comparée au modèle de l'essai 12 |
 | `reponse-raie-dessus.md` | Astra : les mèches naissent le long d'une raie décalée, pas d'un point |
 
+## sources/astra/9-vues-manquantes
+
+| Fichier | Contenu |
+|---|---|
+| `LISEZ-MOI.md` | Astra : ce que montrent les deux vues générées du profil droit, laquelle Louis a retenue, et ce qui reste à comparer au dessin d'origine |
+| `profil-droit-et-trois-quarts-arriere-1.png` | Astra, image générée : profil droit (côté sans barrette) et trois quarts arrière droit, mèche de joue descendant jusqu'à la bouche — version retenue par Louis |
+| `profil-droit-et-trois-quarts-arriere-2-frange-courte.png` | Astra, image générée : le même profil droit et trois quarts arrière droit, mais la mèche de joue s'arrête vers le nez |
+
 ## sources/dessins
 
 | Fichier | Contenu |
@@ -292,9 +302,9 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `corps-dos-corrige.png` | RÉFÉRENCE du corps, dos remis à l'endroit |
 | `corps-dos-original-INVERSE.png` | Dos d'origine, queue et foulard du mauvais côté : ne pas utiliser |
 | `corps-face.png` | RÉFÉRENCE du corps, face |
-| `corps-profil-droit.png` | RÉFÉRENCE du corps, profil droit |
+| `corps-profil-droit.png` | RÉFÉRENCE du corps, profil droit — et le SEUL dessin du côté droit de la TÊTE, celui sans barrette |
 | `corps-profil-gauche.png` | RÉFÉRENCE du corps, profil gauche |
-| `planche-armure.png` | RÉFÉRENCE de la tenue et de la pose |
+| `planche-armure.png` | RÉFÉRENCE de la tenue et de la pose — son panneau gauche montre aussi les CHEVEUX EN MOUVEMENT et le dessus-avant du crâne |
 | `planche-combinaison.png` | Première piste de costume, non retenue |
 | `planche-tete.png` | RÉFÉRENCE de la tête : quatre vues, avec et sans cheveux |
 
@@ -370,6 +380,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `40-trois-quarts-meche-dessous.png` | Louis, la mèche D au trois-quarts : elle file vers l'arrière et une partie descend devant l'oreille |
 | `41-dos-lignes-des-meches.png` | Louis, de dos : six arcs redessinés sur les lignes claires du dessin, et centre de l'élastique ramené à droite |
 | `42-profil-la-raie.png` | Louis, de profil : la raie, courte, du sommet au milieu du crâne avant ; ma version trop longue rayée en jaune |
+| `43-essai15-pointe-coupee.png` | Louis, l'essai 15 de profil, cheveux à gauche et crâne nu à droite : un rond rouge entoure une pointe de mèche coupée net devant l'oreille |
+| `44-sillons-incompris.png` | Louis, trois vues empilées de la masse de cheveux (rendu gris, puis deux en fausses couleurs) : des sillons tracés en jaune et des points d'interrogation, il ne comprend pas d'où ils viennent |
 
 ## sources/lourds
 
@@ -428,6 +440,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | Fichier | Contenu |
 |---|---|
 | `*` | Mèches de devant refaites en courbes de Bézier : section en croissant, pointe en un sommet, 78 min contre 6 h 30 |
+| `fil.md` | Texte intégral du fil sur les mèches en courbes de Bézier, tel que transmis par Louis |
 
 ## sources/references-externes/character-3d
 
@@ -485,6 +498,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | Fichier | Contenu |
 |---|---|
 | `*` | Topologie d'une chevelure anime sous huit angles, dont la première vue du dessus du dépôt |
+| `expressions-tournant.mp4` | Vidéo du fil : la tête tourne en montrant les expressions faciales et les cheveux posés sur le maillage |
+| `fils.md` | Textes intégraux des deux fils d'origine (L_ARCH_01 et zenmai_lab555), avec leurs adresses |
 
 ## sources/references-externes/topologie-boucles
 

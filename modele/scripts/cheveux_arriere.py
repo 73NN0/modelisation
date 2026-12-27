@@ -31,9 +31,11 @@ CE QUI VIENT DU DESSIN, ET CE QUI N'EN VIENT PAS
 [Mesuré] Le bord bas festonné : onze dents de 4,9 à 22,9 mm, médiane 15,5
          (sources/essais/carte/largeurs.tsv).
 [Mesuré] Le crâne V21, qui donne le rayon sous la nappe.
-[Inference] L'épaisseur de la nappe et la profondeur des sillons. Le dessin ne
-         les donne pas : il n'a ni vue de dessus ni coupe. Réglages EP et
-         CREUX ci-dessous, à montrer à Louis plutôt qu'à cacher.
+[Inference] L'épaisseur de la nappe et la profondeur des sillons. Réglages EP et
+         CREUX ci-dessous, à montrer à Louis plutôt qu'à cacher. Dit ici le
+         25 décembre : « le dessin n'a ni vue de dessus ni coupe ». C'était
+         faux pour la vue de dessus — sources/astra/8-raie-dessus/ en contient
+         une, et c'est le contrôle qui manquait à ces deux réglages.
 
 LA FORME D'UN SILLON. Entre deux sillons voisins, la surface se bombe. Le profil
 est celui de character-3d, 4u(1−u) : nul sur les deux bords, maximal au milieu.

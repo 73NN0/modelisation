@@ -15,9 +15,15 @@ La forme vient de la planche trouvée par Louis
 version.
 
 Les colonnes sont les six vues de cheveux_rendu.py. Les quatre premières sont
-dessinées ; les deux dernières, profil droit et trois quarts arrière, n'ont
-AUCUN dessin — AGENTS.md demande de les regarder quand même, c'est là que les
-murs droits et les plis se cachent.
+dessinées dans sources/dessins/planche-tete.png. Les deux dernières n'y sont
+pas, mais elles ne sont PAS sans référence pour autant — c'était une erreur
+répétée pendant trois jours, corrigée le 27 décembre :
+  - profil droit : sources/dessins/corps-profil-droit.png, un dessin d'origine
+    (petit, tête d'environ 110 px), plus les deux vues générées d'Astra dans
+    sources/astra/9-vues-manquantes/ ;
+  - trois quarts arrière : aucun dessin, seulement les vues générées d'Astra.
+Avant d'écrire qu'un angle n'a pas de source, ouvrir atelier/CATALOGUE-VUES.md
+ou lancer python3 outils/vues.py --angle <angle>.
 
 Les deux dernières lignes sont les contrôles de profondeur (cheveux_passes.py) :
 normales et profondeur en fausses couleurs. Un pan plat devient un aplat de
@@ -137,7 +143,7 @@ def planche(sortie, etats):
         tete = [np.full((44, larg, 3), 252, np.uint8)]
         for nom, dessin, _ in COLONNES:
             c = np.full((44, CASE, 3), 252, np.uint8)
-            t = nom + ("" if dessin else "  (aucun dessin)")
+            t = nom + ("" if dessin else "  (hors planche de tete)")
             cv2.putText(c, t, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, .62, (30, 30, 30), 2, cv2.LINE_AA)
             tete.append(c)
         rangees.append(np.hstack(tete))

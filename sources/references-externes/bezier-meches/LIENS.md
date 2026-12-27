@@ -6,6 +6,8 @@ travaillant avec Opus 5.6 sur un personnage de style anime. `procedure.mp4`
 panneaux illustrés. Le texte traduit est dans `tmp/tweet-cheveux-bezier.md`
 au moment de la copie ; l'essentiel est reproduit ici.
 
+Le **texte intégral du fil** est désormais rangé à côté, dans `fil.md`.
+
 ## Ce que l'auteur raconte
 
 Quatre reprises et **5 h à 6 h 30** passées à corriger les mèches de devant,

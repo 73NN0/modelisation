@@ -2,6 +2,18 @@
 
 # Repris d'astra/frange-flux le 26 décembre : essais 5 à 13, sources et planches.
 # Les scripts et les scènes .blend de ces essais restent sur astra/frange-flux.
+
+# Rangé le 27 décembre : retours de Louis 43-44, vues manquantes d'Astra,
+# et les textes intégraux des deux fils extérieurs.
+sources/louis/43-essai15-pointe-coupee.png	Louis, l'essai 15 de profil, cheveux à gauche et crâne nu à droite : un rond rouge entoure une pointe de mèche coupée net devant l'oreille
+sources/louis/44-sillons-incompris.png	Louis, trois vues empilées de la masse de cheveux (rendu gris, puis deux en fausses couleurs) : des sillons tracés en jaune et des points d'interrogation, il ne comprend pas d'où ils viennent
+sources/astra/9-vues-manquantes/LISEZ-MOI.md	Astra : ce que montrent les deux vues générées du profil droit, laquelle Louis a retenue, et ce qui reste à comparer au dessin d'origine
+sources/astra/9-vues-manquantes/profil-droit-et-trois-quarts-arriere-1.png	Astra, image générée : profil droit (côté sans barrette) et trois quarts arrière droit, mèche de joue descendant jusqu'à la bouche — version retenue par Louis
+sources/astra/9-vues-manquantes/profil-droit-et-trois-quarts-arriere-2-frange-courte.png	Astra, image générée : le même profil droit et trois quarts arrière droit, mais la mèche de joue s'arrête vers le nez
+sources/references-externes/bezier-meches/fil.md	Texte intégral du fil sur les mèches en courbes de Bézier, tel que transmis par Louis
+sources/references-externes/topologie-8-vues/fils.md	Textes intégraux des deux fils d'origine (L_ARCH_01 et zenmai_lab555), avec leurs adresses
+sources/references-externes/topologie-8-vues/expressions-tournant.mp4	Vidéo du fil : la tête tourne en montrant les expressions faciales et les cheveux posés sur le maillage
+
 sources/references-externes/bezier-meches/*	Mèches de devant refaites en courbes de Bézier : section en croissant, pointe en un sommet, 78 min contre 6 h 30
 sources/references-externes/topologie-8-vues/*	Topologie d'une chevelure anime sous huit angles, dont la première vue du dessus du dépôt
 sources/references-externes/topologie-boucles/rubans-cheveux-longs.png	Topologie de cheveux longs en rubans de quadrilatères, trouvée par Louis
@@ -14,6 +26,7 @@ sources/louis/35-profil-meche-qui-passe-dessous.png	Louis, la mèche de tempe qu
 sources/louis/36-face-meches-du-haut-et-du-milieu.png	Louis, de face : les mèches passent par le haut du crâne, et une mèche descend au milieu du front
 sources/louis/37-profil-meche-devant-oreille.png	Louis, de profil : la mèche fait le tour par le haut avant de tomber droit devant l'oreille ; croix sur l'attache
 sources/louis/38-dos-meches-en-arcs.png	Louis, de dos : six arcs qui redescendent verticalement, à la place de rayons droits
+atelier/CATALOGUE-VUES.md	Quelle image montre quel angle : à ouvrir avant tout relevé
 atelier/carte-cheveux.md	La carte de la coiffure : neuf pièces, leurs trajets, leurs largeurs mesurées, et ce qui reste à trancher
 modele/scripts/cheveux_largeurs.py	Relevé des largeurs : dents du bord bas et écartement des trajets, sans rien construire
 planches/Mira-largeurs.png	Les largeurs mesurées sur le dessin : place disponible entre pièces, et dents du bord bas
@@ -150,6 +163,7 @@ outils/descriptions.tsv	Les descriptions de cet index
 outils/pdf.sh	Refait les deux PDF
 outils/pdf.css	Apparence des PDF
 outils/arbre.py	Vérifie l'arbre de décision et fabrique atelier/ARBRE.md
+outils/vues.py	Vérifie le catalogue des vues et refait la table « quelle image montre cet angle ? »
 planches/V03.jpg	V3, premiers essais d'Astra
 planches/V04-V05.jpg	V4 et V5, études de tête
 planches/V05-V06-coiffure.jpg	V5 et V6, coiffure
@@ -175,10 +189,10 @@ planches/cheveux-meches-essai3.png	Cheveux, essai 3 : frange plaquée (le trois 
 planches/cheveux-fondus-essai4.png	Cheveux, essai 4 : les mêmes guides fondus en un volume (union douce)
 planches/V21-regard.png	V21 : le regard sous tous les angles
 sources/dessins/planche-tete.png	RÉFÉRENCE de la tête : quatre vues, avec et sans cheveux
-sources/dessins/planche-armure.png	RÉFÉRENCE de la tenue et de la pose
+sources/dessins/planche-armure.png	RÉFÉRENCE de la tenue et de la pose — son panneau gauche montre aussi les CHEVEUX EN MOUVEMENT et le dessus-avant du crâne
 sources/dessins/planche-combinaison.png	Première piste de costume, non retenue
 sources/dessins/corps-face.png	RÉFÉRENCE du corps, face
-sources/dessins/corps-profil-droit.png	RÉFÉRENCE du corps, profil droit
+sources/dessins/corps-profil-droit.png	RÉFÉRENCE du corps, profil droit — et le SEUL dessin du côté droit de la TÊTE, celui sans barrette
 sources/dessins/corps-profil-gauche.png	RÉFÉRENCE du corps, profil gauche
 sources/dessins/corps-dos-corrige.png	RÉFÉRENCE du corps, dos remis à l'endroit
 sources/dessins/corps-dos-original-INVERSE.png	Dos d'origine, queue et foulard du mauvais côté : ne pas utiliser

@@ -61,6 +61,12 @@ Les flèches donnent le SENS des mèches (précision de Louis). Les petites mèc
 de bord ne sont pas tracées, et Louis signale qu'il en reste d'autres en
 pointillé : la carte est incomplète par le bas, pas par le haut.
 
+Les relevés sont faits sur sources/dessins/planche-tete.png, où la tête fait
+400 px. Les mêmes dessins existent recadrés bien plus grand dans
+sources/astra/2-sculpture/visage.png et sources/astra/5-frange/Mira-frange.png :
+c'est là qu'il faut reprendre un trajet quand on veut mieux que dix pixels. Voir
+atelier/CATALOGUE-VUES.md avant tout relevé.
+
 Les coordonnées sont RELEVÉES À L'OEIL sur une grille posée sur la planche, à
 une dizaine de pixels près. [Inference] Elles disent « cette pièce naît ici,
 passe par là et finit là », pas où elle passe au pixel. Le relevé précis ne

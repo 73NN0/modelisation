@@ -1,0 +1,100 @@
+# Catalogue des vues
+
+**À lire avant tout relevé.** Il répond à une question que `INDEX.md` ne sait pas
+traiter : *qu'est-ce qui me montre cet angle ?*
+
+`INDEX.md` et `outils/descriptions.tsv` classent les fichiers par leur **rôle**.
+Une image rangée « référence du corps » peut très bien montrer la tête sous un
+angle qu'on a nulle part ailleurs — et personne ne la trouvera jamais en
+cherchant des cheveux. C'est arrivé deux fois, et cher :
+
+- **`sources/dessins/corps-profil-droit.png`** est le seul dessin d'origine du
+  **profil droit** de Mira, le côté sans barrette. Il était décrit comme
+  « RÉFÉRENCE du corps, profil droit ». Pendant trois jours, les planches de
+  cheveux ont porté la mention « profil droit : aucun dessin ».
+- **`sources/astra/8-raie-dessus/raie-dessus-dessin.png`** montre la coiffure
+  **vue de dessus**. Sa description était pourtant exacte. Opus l'avait rangée
+  lui-même, puis a répété pendant trois jours qu'aucune vue du dessus n'existait.
+
+La leçon n'est pas « mieux décrire » : la deuxième description était bonne. C'est
+qu'une information rangée par fichier ne se retrouve pas quand on la cherche par
+angle.
+
+`outils/vues.py --verifier` refuse toute image de `sources/` ou `planches/` qui
+n'apparaît pas ici. On ne peut donc pas en ajouter une sans dire ce qu'elle
+montre.
+
+## Ce qui couvre chaque angle
+
+<!-- DEBUT TABLE ANGLES : fabriquée par outils/vues.py, ne pas modifier à la main -->
+
+| Angle | Ce qui le montre |
+|---|---|
+| **face** | `sources/astra/2-sculpture/visage.png` (dessin) ; `sources/astra/5-frange/Mira-frange.png` (dessin) ; `sources/dessins/corps-face.png` (dessin) ; `sources/dessins/planche-armure.png` (dessin) ; `sources/dessins/planche-combinaison.png` (dessin) ; `sources/dessins/planche-tete.png` (dessin) ; `planches/*` (rendu) ; `planches/*controles*.png` (rendu) ; `planches/Mira-carte-pieces.png` (annote) ; `planches/Mira-detail-raie.png` (rendu) ; `planches/Mira-largeurs.png` (annote) ; `sources/astra/2-sculpture/corps.png` (rendu) ; `sources/astra/3-smart-mesh/*` (rendu) ; `sources/essais/*` (rendu) ; `sources/louis/1[2-6]-*.png` (annote) ; `sources/louis/1[7-9]-*.webp` (annote) ; `sources/louis/2*-*.webp` (annote) ; `sources/louis/3[5-9]-*.png` (annote) ; `sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg` (externe) ; `sources/references-externes/topologie-boucles/rubans-cheveux-longs.png` (externe) |
+| **trois-quarts** | `sources/astra/2-sculpture/visage.png` (dessin) ; `sources/astra/5-frange/Mira-frange.png` (dessin) ; `sources/dessins/planche-armure.png` (dessin) ; `sources/dessins/planche-combinaison.png` (dessin) ; `sources/dessins/planche-tete.png` (dessin) ; `planches/*` (rendu) ; `planches/*controles*.png` (rendu) ; `planches/Mira-carte-pieces.png` (annote) ; `planches/Mira-largeurs.png` (annote) ; `planches/Mira-profil-Tripo.png` (rendu) ; `sources/astra/3-smart-mesh/*` (rendu) ; `sources/essais/*` (rendu) ; `sources/louis/06-*.png` (annote) ; `sources/louis/1[2-6]-*.png` (annote) ; `sources/louis/1[7-9]-*.webp` (annote) ; `sources/louis/2*-*.webp` (annote) ; `sources/louis/3[0-4]-*.webp` (annote) ; `sources/louis/3[5-9]-*.png` (annote) ; `sources/louis/4[0-2]-*.png` (annote) ; `sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg` (externe) |
+| **profil-gauche** | `sources/astra/2-sculpture/visage.png` (dessin) ; `sources/astra/5-frange/Mira-frange.png` (dessin) ; `sources/dessins/corps-profil-gauche.png` (dessin) ; `sources/dessins/planche-tete.png` (dessin) ; `planches/*` (rendu) ; `planches/*controles*.png` (rendu) ; `planches/Mira-carte-pieces.png` (annote) ; `planches/Mira-largeurs.png` (annote) ; `planches/Mira-profil-Tripo.png` (rendu) ; `sources/astra/3-smart-mesh/*` (rendu) ; `sources/essais/*` (rendu) ; `sources/louis/07-*.png` (annote) ; `sources/louis/1[2-6]-*.png` (annote) ; `sources/louis/1[7-9]-*.webp` (annote) ; `sources/louis/2*-*.webp` (annote) ; `sources/louis/3[0-4]-*.webp` (annote) ; `sources/louis/3[5-9]-*.png` (annote) ; `sources/louis/4[0-2]-*.png` (annote) ; `sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg` (externe) |
+| **profil-droit** | `sources/dessins/corps-profil-droit.png` (dessin) ; `planches/*controles*.png` (rendu) ; `sources/astra/9-vues-manquantes/*-1.png` (genere) ; `sources/astra/9-vues-manquantes/*-2-*.png` (genere) ; `sources/louis/43-*.png` (annote) ; `sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg` (externe) |
+| **dos** | `sources/dessins/corps-dos-corrige.png` (dessin) ; `sources/dessins/planche-armure.png` (dessin) ; `sources/dessins/planche-combinaison.png` (dessin) ; `sources/dessins/planche-tete.png` (dessin) ; `sources/louis/03-*.png` (dessin) ; `sources/louis/05-*.png` (dessin) ; `planches/*` (rendu) ; `planches/*controles*.png` (rendu) ; `planches/Mira-carte-pieces.png` (annote) ; `planches/Mira-largeurs.png` (annote) ; `sources/astra/2-sculpture/corps.png` (rendu) ; `sources/essais/*` (rendu) ; `sources/louis/1[2-6]-*.png` (annote) ; `sources/louis/3[5-9]-*.png` (annote) ; `sources/louis/4[0-2]-*.png` (annote) ; `sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg` (externe) |
+| **trois-quarts-arriere** | `planches/*controles*.png` (rendu) ; `planches/Mira-profil-Tripo.png` (rendu) ; `sources/astra/2-sculpture/corps.png` (rendu) ; `sources/astra/9-vues-manquantes/*-1.png` (genere) ; `sources/astra/9-vues-manquantes/*-2-*.png` (genere) ; `sources/louis/02-*.png` (rendu) ; `sources/louis/44-*.png` (annote) |
+| **dessus** | `sources/dessins/planche-armure.png` (dessin) ; `sources/astra/8-raie-dessus/raie-dessus-dessin.png` (genere) ; `sources/astra/8-raie-dessus/raie-dessus-planche.png` (genere) ; `sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg` (externe) |
+<!-- FIN TABLE ANGLES -->
+
+## Comment lire les colonnes
+
+- **Image** : un chemin, ou un motif avec `*` quand tout un dossier se résume en
+  une ligne. La première ligne qui convient gagne, comme dans `descriptions.tsv`.
+- **Angle** : `face`, `trois-quarts`, `profil-gauche`, `profil-droit`, `dos`,
+  `trois-quarts-arriere`, `dessus`, plusieurs angles separes par des virgules si l'image en montre plusieurs,
+  `aucun` (elle ne montre pas Mira : schéma, réglages, gros plan de maillage).
+- **Nature** : `dessin` (de la main de l'auteur, fait foi), `genere` (une
+  supposition, jamais contre un dessin), `rendu` (notre modèle), `externe` (un
+  autre personnage), `annote` (une capture commentée par Louis).
+- **Netteté** : hauteur approximative de la tête, en pixels. C'est ce qui décide
+  si on peut relever dessus.
+
+## Les sources, une ligne par chose montrée
+
+| Image | Sujet | Angle | Nature | Netteté | Ce qu'on y voit |
+|---|---|---|---|---|---|
+| `sources/dessins/planche-tete.png` | tete | face, trois-quarts, profil-gauche, dos | dessin | 400 px | **La référence de la tête.** Rangée du haut : face, trois-quarts, profil gauche, dos, avec les cheveux. Rangée du bas : les mêmes, crâne nu. La barrette est visible sur les trois premières, donc c'est toujours le côté gauche de Mira. |
+| `sources/dessins/corps-profil-droit.png` | tete | profil-droit | dessin | 110 px | **Le seul dessin du côté sans barrette.** Mira tournée dans l'autre sens : mèche courte devant l'œil, pas de pan de tempe long, nuque dégagée devant la queue. Petit, donc à ne pas relever au pixel, mais c'est un dessin d'origine. |
+| `sources/dessins/corps-profil-gauche.png` | corps | profil-gauche | dessin | 110 px | Même côté que la planche de tête. Donne la hauteur et l'inclinaison de l'attache par rapport à la ligne d'épaule, ce que la planche de tête, coupée au cou, ne donne pas. |
+| `sources/dessins/corps-face.png` | corps | face | dessin | 110 px | Corps entier de face. Montre la longueur réelle de la queue, qui descend jusqu'au milieu du dos. |
+| `sources/dessins/corps-dos-corrige.png` | corps | dos | dessin | 110 px | **La queue entière vue de dos**, avec sa courbure en S et sa pointe recourbée — la planche de tête la coupe. Nuque dégagée, carré de mèches en dents au-dessus du col. |
+| `sources/dessins/corps-dos-original-INVERSE.png` | corps | aucun | dessin | 110 px | Le même en miroir : queue et foulard du mauvais côté. **Ne pas utiliser.** |
+| `sources/dessins/planche-armure.png` | tenue | trois-quarts, dessus, face, dos | dessin | 300 px | La tenue retenue. Son panneau de gauche est une grande tête en trois-quarts avec les **cheveux en mouvement** : queue soufflée vers l'arrière, mèches de tempe en éventail, et le dessus-avant du crâne mieux visible que sur la planche de tête. |
+| `sources/dessins/planche-combinaison.png` | tenue | trois-quarts, face, dos | dessin | 300 px | Première piste de costume, non retenue. Mêmes cheveux que la planche d'armure. |
+| `sources/astra/8-raie-dessus/raie-dessus-dessin.png` | cheveux | dessus | genere | 500 px | **La vue de dessus de la coiffure**, deux fois : sans la queue, puis avec. On y lit la raie décalée, les deux nappes de part et d'autre, le point de convergence en arrière du sommet, la barrette dans le plan horizontal, et le départ de la queue. Aucune autre image du dépôt ne donne cela. |
+| `sources/astra/8-raie-dessus/raie-dessus-planche.png` | cheveux | dessus | genere | 500 px | La même paire, plus le modèle de l'essai 12 vu de dessus en dessous. Document de travail à ouvrir en premier pour tout ce qui touche à la raie. |
+| `sources/astra/9-vues-manquantes/*-1.png` | cheveux | profil-droit, trois-quarts-arriere | genere | 400 px | **Profil droit et trois-quarts arrière droit**, les deux angles sans dessin dans la planche de tête. Mèche de joue longue, jusqu'à la bouche — version retenue par Louis. Générée : à contrôler contre `corps-profil-droit.png` avant de servir de relevé. |
+| `sources/astra/9-vues-manquantes/*-2-*.png` | cheveux | profil-droit, trois-quarts-arriere | genere | 400 px | La même paire d'angles, mèche de joue courte, jusqu'au nez. Variante écartée, gardée comme trace. |
+| `sources/astra/2-sculpture/visage.png` | tete | face, trois-quarts, profil-gauche | dessin | 900 px | **Le plus gros grossissement des dessins** : face, trois-quarts à 38°, profil, recadrés serré. La frange et le pan de tempe s'y lisent mèche par mèche. C'est l'échelle à laquelle relever. En dessous, le relief Tripo correspondant. |
+| `sources/astra/5-frange/Mira-frange.png` | cheveux | face, trois-quarts, profil-gauche | dessin | 700 px | Les trois mêmes vues recadrées grand, avec les guides A, B et C de la frange tracés par Astra. Porte une mesure : à 38°, les deux abscisses diffèrent de 54 px. |
+| `sources/astra/2-sculpture/corps.png` | corps | face, dos, trois-quarts-arriere | rendu | 200 px | Dessin de face et dessin de dos aux deux bouts ; entre eux six vues 3D en pied dont un **trois-quarts dos**, le seul sur un corps entier. |
+| `sources/astra/3-smart-mesh/*` | corps | face, trois-quarts, profil-gauche | rendu | 200 px | Silhouettes et têtes Tripo en 10 000 et 25 000 faces, pour comparer les volumes. La queue y est une pièce séparée, bien lisible de profil. Pas de mèche. |
+| `sources/astra/4-relief/*` | corps | aucun | rendu | — | Relief du ventre et des bras. Rien sur les cheveux. |
+| `sources/louis/02-*.png` | cheveux | trois-quarts-arriere | rendu | 300 px | Rendu gris de la V14 vu de trois-quarts arrière : grosses mèches-pétales séparées, nuque, départ de la queue. Un des rares cadrages de cet angle. |
+| `sources/louis/03-*.png` | cheveux | dos | dessin | 250 px | En haut, deux dessins encrés dont un **dos / trois-quarts dos** absent de la planche de tête : nuque, masse arrière avec ses reflets en bandes verticales, dégradé vers le clair, base de la queue. En bas, les rendus V14 correspondants. |
+| `sources/louis/05-*.png` | cheveux | dos | dessin | 200 px | Gros plan du dos de la tête : nuque, pointes en dents sur le col, attache et premier coude de la queue. Recadrage de `corps-dos`, peu net. |
+| `sources/louis/06-*.png` | tete | trois-quarts | annote | 300 px | Crâne **nu** annoté en rouge. Aucun cheveu. |
+| `sources/louis/07-*.png` | tete | profil-gauche | annote | 300 px | Crâne **nu** annoté en rouge. Aucun cheveu. |
+| `sources/louis/1[2-6]-*.png` | cheveux | face, trois-quarts, profil-gauche, dos | annote | 300 px | Les quatre défauts de la coque, entourés en rouge sur des recadrages de la planche de tête : largeur de dos, bord arrière droit, oreille au trois-quarts, ligne de front. |
+| `sources/louis/1[7-9]-*.webp` | cheveux | face, trois-quarts, profil-gauche | annote | 300 px | Retours sur les essais 6 et 7 : tracé de la raie, profil annoté, trois-quarts contre Tripo. |
+| `sources/louis/2*-*.webp` | cheveux | face, trois-quarts, profil-gauche | annote | 300 px | Retours sur les essais 7 à 10 : départs, tempe, intention de direction, frange encrée. |
+| `sources/louis/3[0-4]-*.webp` | cheveux | trois-quarts, profil-gauche | annote | 300 px | Retours sur les essais 11 et 12 : superposition devant l'oreille, coupe des rubans, planche de volumes de repli. |
+| `sources/louis/3[5-9]-*.png` | cheveux | face, trois-quarts, profil-gauche, dos | annote | 400 px | Corrections de la carte des pièces, 26 et 27 décembre : mèche qui passe dessous, mèches du haut, mèche devant l'oreille, arcs du dos, attache recalée. |
+| `sources/louis/4[0-2]-*.png` | cheveux | trois-quarts, profil-gauche, dos | annote | 400 px | Suite des corrections : mèche D au trois-quarts, lignes des mèches de dos, la raie tracée et nommée. |
+| `sources/louis/43-*.png` | cheveux | profil-droit | annote | 300 px | Retour sur l'essai 15 : la pointe de la mèche A3 ne se referme pas, entourée en rouge. |
+| `sources/louis/44-*.png` | cheveux | trois-quarts-arriere | annote | 200 px | Retour sur l'essai 14 : les sillons tracés en jaune, avec des points d'interrogation. Le centre corrigé en rouge. |
+| `sources/louis/*` | — | aucun | annote | — | Les autres retours de Louis : bikini déchiré, visage souhaité, yeux de travers, schéma de machine, réglages Tripo. Rien sur les cheveux. |
+| `sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg` | externe | face, trois-quarts, profil-gauche, profil-droit, dos, dessus | externe | 300 px | **Un maillage de chevelure sous huit angles, dont le dessus et le dessous-arrière.** La seule référence montrant qu'une nappe arrière continue est la pratique courante, et que son dessous est ouvert. |
+| `sources/references-externes/planche-controles-vrm/*` | externe | aucun | externe | — | Une planche de **contrôles** d'un autre personnage : normales en fausses couleurs, carte de distance, grille versions × angles, masques. Référence de méthode, pas de forme. |
+| `sources/references-externes/topologie-boucles/rubans-cheveux-longs.png` | externe | face | externe | 400 px | Cheveux longs en rubans de quadrilatères séparés, larges et peu nombreux, posés sur une calotte continue visible au sommet. |
+| `sources/references-externes/*` | externe | aucun | externe | — | Autres références : topologie du corps, visage de saruda_ken, religieuse, Conxel, character-3d, captures à trier. Aucune ne montre Mira. |
+| `sources/essais/*` | cheveux | face, trois-quarts, profil-gauche, dos | rendu | 300 px | Vues et coulisses des essais 5 à 13 : passes écartées, contrôles par angle, recadrages. Historique, pas référence. |
+| `planches/Mira-profil-Tripo.png` | cheveux | profil-gauche, trois-quarts, trois-quarts-arriere | rendu | 400 px | Profil, trois-quarts avant et arrière de l'essai 7 et de Tripo, avec les dessins recadrés grands en colonne de droite. Sa dernière ligne pose explicitement le trois-quarts arrière. |
+| `planches/Mira-detail-raie.png` | cheveux | face | rendu | 500 px | Gros plan du départ de la frange, avec la carte des pièces en couleurs : carré, frange, mèche « Raie », tempe, sous-couche. |
+| `planches/Mira-carte-pieces.png` | cheveux | face, trois-quarts, profil-gauche, dos | annote | 400 px | La carte de lecture : les neuf pièces, leurs trajets en arcs, leur rang de recouvrement, sur les quatre vues dessinées. |
+| `planches/Mira-largeurs.png` | cheveux | face, trois-quarts, profil-gauche, dos | annote | 400 px | Les largeurs mesurées : écartement des trajets, et les dents du bord bas relevées sur le contour. |
+| `planches/*controles*.png` | cheveux | face, trois-quarts, profil-gauche, profil-droit, dos, trois-quarts-arriere | rendu | 200 px | Rangées de contrôle d'un essai sur huit à dix angles, dont le profil droit et le trois-quarts arrière que ne mesure aucun chiffre. |
+| `planches/*` | cheveux | face, trois-quarts, profil-gauche, dos | rendu | 300 px | Planches des versions et des essais, V03 à V21 puis essais 1 à 15. Historique du modèle : utile pour comparer deux états, jamais comme source. |
