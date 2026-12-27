@@ -54,13 +54,23 @@ GLB = R / "modele/mira.glb"
 # Les six vues de cheveux_rendu.py, et l'axe de chaque vue dessinée sur la
 # rangée du haut de la planche. None = pas de dessin pour cet angle.
 COLONNES = [("face", "face", AX), ("q", "q", AXQ), ("profil", "profil", PX),
-            ("dos", "dos", AXD), ("profil_d", None, None), ("arriere_d", None, None),
-            ("dessus", "dessus", None)]
+            ("dos", "dos", AXD), ("profil_d", "profil_d", None),
+            ("arriere_d", "arriere_d", None), ("dessus", "dessus", None)]
 
-# La vue de dessus n'a pas de repère de recalage : on ne peut pas la cadrer
-# comme les quatre autres. On montre donc la moitié droite du dessin d'Astra
-# (celle avec la queue) telle quelle, redimensionnée, et la planche le dit.
-DESSUS = R / "sources/astra/8-raie-dessus/raie-dessus-dessin.png"
+# Les trois dernières colonnes ne sont pas sur la planche de tête, mais elles
+# ONT des sources — c'est tout l'objet de atelier/CATALOGUE-VUES.md. Laisser
+# leurs cases vides revenait à répéter l'erreur que ce catalogue corrige.
+# Aucune de ces trois images ne porte de repère de recalage : on les montre
+# telles quelles, recadrées à la main, et la planche le dit en toutes lettres.
+#   (chemin, part de l'image, ce que c'est)
+AUTRES = {
+    "profil_d": (R / "sources/dessins/corps-profil-droit.png", "tete",
+                 "dessin, non recale"),
+    "arriere_d": (R / "sources/astra/9-vues-manquantes/profil-droit-et-trois-quarts-arriere-1.png",
+                  "droite", "genere, non recale"),
+    "dessus": (R / "sources/astra/8-raie-dessus/raie-dessus-dessin.png",
+               "droite", "genere, non recale"),
+}
 CASE = 300          # côté d'une case dans la planche finie
 
 
@@ -71,12 +81,22 @@ def cadre_du_dessin(vue, axe):
     La planche est en pixels de la rangée du haut. On passe de l'un à l'autre par
     la similitude de cheveux_releve (rangée haute → rangée basse) et par S_, qui
     donne les mètres par pixel de la rangée basse."""
-    if vue == "dessus":
-        d = cv2.imread(str(DESSUS))
+    if vue in AUTRES:
+        chemin, part, _quoi = AUTRES[vue]
+        d = cv2.imread(str(chemin))
         if d is None:
             return None
         h, w = d.shape[:2]
-        return cv2.resize(d[:, w // 2:], (CASE, CASE), interpolation=cv2.INTER_AREA)
+        if part == "droite":
+            d = d[:, w // 2:]
+        elif part == "tete":
+            # corps entier : la tête occupe le haut. Carré centré sur elle,
+            # mesuré à l'œil sur corps-profil-droit.png (576 x 1408).
+            d = d[0:int(h * .16), :]
+            c = d.shape[1] // 2
+            k = d.shape[0] // 2
+            d = d[:, max(0, c - k):c + k]
+        return cv2.resize(d, (CASE, CASE), interpolation=cv2.INTER_AREA)
     im = cv2.imread(str(PLANCHE))[:443]
     s, t, _ = similitude(REP["face" if vue == "dos" else vue])
     # centre de la caméra, en pixels de la rangée du bas : x = axe, Y par vers_px
@@ -155,9 +175,7 @@ def planche(sortie, etats):
         tete = [np.full((44, larg, 3), 252, np.uint8)]
         for nom, dessin, _ in COLONNES:
             c = np.full((44, CASE, 3), 252, np.uint8)
-            t = nom + ("" if dessin else "  (hors planche de tete)")
-            if nom == "dessus":
-                t = "dessus  (dessin non recale)"
+            t = nom if nom not in AUTRES else f"{nom}  ({AUTRES[nom][2]})"
             cv2.putText(c, t, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, .62, (30, 30, 30), 2, cv2.LINE_AA)
             tete.append(c)
         rangees.append(np.hstack(tete))
