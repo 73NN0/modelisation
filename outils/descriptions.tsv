@@ -309,3 +309,7 @@ planches/Mira-Frange-B.png	Racines A et B de profil et du dessus, puis en contex
 atelier/pans-et-mesures.md	Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel
 modele/scripts/frange/lecture_profil.py	Première surface de profil avant et après masquage des deux petites mèches, sans sauvegarde de la scène
 planches/frange-profil.svg	Couverture du front de profil sur A et B et localisation des cinq nouveaux jours
+atelier/frange-c.md	Frange C, raccord du pan A2 guidé par huit coupes de Tripo 25K
+modele/scripts/frange/raccord_c.py	Construire la scène C à partir de B, sans déplacer les racines ni les pointes
+modele/scripts/frange/coupes_c.py	Mesurer le relief du raccord sur Tripo 25K, B et C
+planches/frange-coupes.svg	Relief à 40 mm du milieu, côté frange, pour Tripo 25K, B et C
