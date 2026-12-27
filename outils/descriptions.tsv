@@ -313,3 +313,7 @@ atelier/frange-c.md	Frange C, raccord du pan A2 guidé par huit coupes de Tripo 
 modele/scripts/frange/raccord_c.py	Construire la scène C à partir de B, sans déplacer les racines ni les pointes
 modele/scripts/frange/coupes_c.py	Mesurer le relief du raccord sur Tripo 25K, B et C
 planches/frange-coupes.svg	Relief à 40 mm du milieu, côté frange, pour Tripo 25K, B et C
+atelier/frange-d.md	Frange D, continuité au profil et limites à 80°
+modele/scripts/frange/raccord_d.py	Construire la copie D et régler les sections de A3 et Voile dans Blender
+modele/scripts/frange/profil_d.py	Comparer les ouvertures entre 80° et 100° sur les scènes C et D
+planches/frange-profil-d.svg	Première surface de profil avant et après correction de A3 et Voile

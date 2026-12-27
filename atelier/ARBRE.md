@@ -229,3 +229,4 @@ Vient de : `entree`
 | frange-astra-a | cheveux/sous_couche_et_rubans | partiel | Plus propre. Racines en pointe et grand front de profil. | Trois rubans indépendants, 211 points jaunes sur 343 visibles à −38°. La racine de 0,78 mm donne une arche au départ. |
 | frange-astra-b | cheveux/sous_couche_et_rubans | partiel | En attente | Trois départs larges et deux mèches sous la frange réduisent le vide de profil. Raccord trop rectiligne à la raie et jours entre les pans. |
 | frange-astra-c | cheveux/sous_couche_et_rubans | partiel | En attente | Le relief du 25K suggère de relever le milieu de A2. La grande fente à +38° se réduit. Deux jours restent de profil. A2 rencontre encore la sous-couche. |
+| frange-astra-d | cheveux/sous_couche_et_rubans | partiel | En attente | Le dos de A3 et le retour intérieur de Voile ferment les ouvertures de profil à 90°. Une fente persiste à 80°. Les rayons entourés doivent être distingués du fond ouvert sur le bord. |

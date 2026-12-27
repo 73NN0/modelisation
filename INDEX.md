@@ -74,6 +74,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `frange-a.md` | Retour de Louis sur la frange A et reproduction du témoin |
 | `frange-b.md` | Comparaison des racines, avis sur les deux références japonaises et limites de l’étude B |
 | `frange-c.md` | Frange C, raccord du pan A2 guidé par huit coupes de Tripo 25K |
+| `frange-d.md` | Frange D, continuité au profil et limites à 80° |
 | `galerie-cheveux.html` | Galerie locale des planches, références, passes et vues de diagnostic de la coiffure |
 | `pans-et-mesures.md` | Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel |
 | `profil-tripo.md` | Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K |
@@ -154,7 +155,9 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `notice_a.txt` | Notice embarquée de la scène A |
 | `notice_b.txt` | Notice embarquée de la scène B |
 | `planche.py` | Assemblage des deux séries de vues à cadrage constant |
+| `profil_d.py` | Comparer les ouvertures entre 80° et 100° sur les scènes C et D |
 | `raccord_c.py` | Construire la scène C à partir de B, sans déplacer les racines ni les pointes |
+| `raccord_d.py` | Construire la copie D et régler les sections de A3 et Voile dans Blender |
 | `rubans_a.py` | Reconstruction des trois mèches A depuis leurs courbes |
 | `rubans_b.py` | Projection des racines et reconstruction des cinq mèches B |
 
@@ -237,6 +240,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `cheveux-meches-essai2.png` | Cheveux, essai 2 : sans coque visible, couche fine et 61 mèches |
 | `cheveux-meches-essai3.png` | Cheveux, essai 3 : frange plaquée (le trois quarts fait foi), contrôle pixel par pixel |
 | `frange-coupes.svg` | Relief à 40 mm du milieu, côté frange, pour Tripo 25K, B et C |
+| `frange-profil-d.svg` | Première surface de profil avant et après correction de A3 et Voile |
 | `frange-profil.svg` | Couverture du front de profil sur A et B et localisation des cinq nouveaux jours |
 | `frange-racines.svg` | Projection des bords des trois grandes mèches A et B, vues du dessus |
 
