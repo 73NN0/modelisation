@@ -94,6 +94,22 @@ def effilement(hw, nom):
     return o, m
 
 
+def rond():
+    """Section ronde, pour la queue de cheval : c'est un volume, pas un ruban."""
+    c = bpy.data.curves.new("rond", "CURVE")
+    c.dimensions = "2D"
+    s = c.splines.new("POLY")
+    n = 14
+    s.points.add(n - 1)
+    for i, p in enumerate(s.points):
+        a = 2 * math.pi * i / n
+        p.co = (math.cos(a), math.sin(a), 0, 1)
+    s.use_cyclic_u = True
+    o = bpy.data.objects.new("rond", c)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
 def meche(nom, d, section):
     c = bpy.data.curves.new(nom, "CURVE")
     c.dimensions = "3D"
@@ -125,16 +141,17 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     g = json.load(open(GUIDES))
     noms = CHOIX or list(g["meches"])
-    sec = croissant()
+    sec, cyl = croissant(), rond()
     faits = []
     for n in noms:
         if n in g["meches"]:
-            faits.append(meche(n, g["meches"][n], sec))
+            faits.append(meche(n, g["meches"][n], cyl if n == "Queue" else sec))
     for o in faits:
         o.select_set(True)
     bpy.context.view_layer.objects.active = faits[0]
     bpy.ops.object.convert(target="MESH")
-    sec.select_set(False)
+    for x in (sec, cyl):
+        x.select_set(False)
     for o in bpy.data.objects:
         if o.type == "CURVE":
             bpy.data.objects.remove(o)

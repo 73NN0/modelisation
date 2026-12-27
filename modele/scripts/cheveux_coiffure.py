@@ -133,6 +133,50 @@ AVANT = [
 ]
 
 
+# ─── la queue de cheval ──────────────────────────────────────────────────────
+# Relevée à la loupe sur la rangée du haut, grille de 20 px. C'est la moitié de
+# la silhouette de Mira, et aucun des dix-sept essais ne l'avait construite :
+# « ça ressemble à rien » tant qu'elle manque, quoi qu'on règle sur la calotte.
+# De profil elle donne la profondeur et la hauteur ; de dos, l'abscisse. Ici le
+# croisement des deux vues est légitime — contrairement à une mèche plaquée, la
+# queue est un volume isolé dont les deux vues montrent le même objet.
+QUEUE_PROFIL = [(1150, 60), (1167, 32), (1192, 30), (1217, 71), (1233, 117),
+                (1244, 175), (1250, 233), (1252, 292), (1258, 342), (1267, 378),
+                (1272, 400)]
+QUEUE_DOS = [(1520, 104), (1489, 120), (1455, 150), (1432, 200), (1420, 260),
+             (1416, 310), (1422, 355), (1434, 385), (1446, 400)]
+# demi-largeur le long de la queue, en px de tête : grosse à l'attache, elle
+# s'affine et se termine en pointe. Relevée sur l'épaisseur du tracé de profil.
+QUEUE_LARGEUR = [16, 26, 30, 30, 28, 25, 22, 19, 15, 9, 0]
+
+
+def queue(V, T):
+    """La queue de cheval : un guide, une largeur, une pointe."""
+    dp, Yp = recale("profil", *np.array(QUEUE_PROFIL, float).T)
+    xd, Yd = recale("dos", *np.array(QUEUE_DOS, float).T)
+
+    def par_longueur(a, b, n):
+        """Rééchantillonne un tracé à n points également espacés le long de lui.
+
+        Apparier les deux vues par la HAUTEUR ne marche pas ici : la queue monte
+        au-dessus de l'attache avant de redescendre, donc Y n'est pas monotone,
+        et l'interpolation repliait la partie montante. Les deux relevés partent
+        de l'attache et finissent à la pointe : on les parcourt donc par leur
+        longueur, de 0 à 1."""
+        q = np.stack([a, b], 1)
+        L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
+        t = np.linspace(0, L[-1], n)
+        return np.interp(t, L, a), np.interp(t, L, b)
+
+    d, Yv = par_longueur(dp, Yp, N_ST)
+    x, _ = par_longueur(xd, Yd, N_ST)
+    C = np.stack([x, d, Yv], 1)
+    u = np.linspace(0, 1, N_ST)
+    hw = np.interp(u, np.linspace(0, 1, len(QUEUE_LARGEUR)), QUEUE_LARGEUR)
+    hw[-1] = 0.
+    return {"Queue": (C, hw, hw * .80)}      # la queue est ronde, pas plate
+
+
 def crane():
     return lire_glb(str(GLB), "Tete")
 
@@ -461,6 +505,11 @@ def ecrire_guides(chemin):
     V, T = crane()
     g = {"unite": "metres", "meches": {}}
     for n, (C, hw, ht) in meches_arriere(V, T).items():
+        g["meches"][n] = {"centres": metres(C).tolist(),
+                          "demi_largeurs": (np.asarray(hw) * S_).tolist(),
+                          "demi_epaisseurs": (np.asarray(ht) * S_).tolist(),
+                          "vers_avant": False}
+    for n, (C, hw, ht) in queue(V, T).items():
         g["meches"][n] = {"centres": metres(C).tolist(),
                           "demi_largeurs": (np.asarray(hw) * S_).tolist(),
                           "demi_epaisseurs": (np.asarray(ht) * S_).tolist(),
