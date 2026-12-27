@@ -71,6 +71,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `essai-8.md` | Frange, étude des recouvrements et résultats des trois passes sur l’avant |
 | `essai-9.md` | Tempe bifurquée, trois passes, test de brise et limites |
 | `essais.jsonl` | Le journal des essais, un par ligne, jamais effacé |
+| `frange-a.md` | Retour de Louis sur la frange A et reproduction du témoin |
 | `galerie-cheveux.html` | Galerie locale des planches, références, passes et vues de diagnostic de la coiffure |
 | `profil-tripo.md` | Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K |
 
@@ -138,6 +139,14 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `v20.pkl` | Géométrie de la V20, pour comparer |
 | `verif21.py` | Contrôle les fichiers exportés |
 | `yeux.py` | Yeux, cils et sourcils, tracés pour chaque vue |
+
+## modele/scripts/frange
+
+| Fichier | Contenu |
+|---|---|
+| `etude_a.py` | Scène Blender de la frange A à partir de la tête V21 ou de l’essai 12 |
+| `notice_a.txt` | Notice embarquée de la scène A |
+| `rubans_a.py` | Reconstruction des trois mèches A depuis leurs courbes |
 
 ## modele/scripts/sources
 

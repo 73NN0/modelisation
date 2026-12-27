@@ -1,0 +1,25 @@
+MIRA   /   ÉTUDE A     •     TROIS MÈCHES
+
+Expérience indépendante sur copie de la scène de l’essai 12.
+Modèle V21. Les lettres A2, A3 et A4 suivent les rôles décrits par Opus.
+Tracés 3D proposés pour cette étude. Les autres pièces visibles
+proviennent de la scène 12. La frange d’origine et plusieurs mèches
+voisines ont été retirées. Queue et barrette hors du périmètre.
+
+Cinq cadrages, à consulter image par image. Appuyer sur F12.
+1 face   2 trois quarts   3 profil   4 opposé   5 dessus.
+Les clés du regard suivent ces vues. Le pan D de la tempe garde
+sa clé de forme Soulever pour l’inspection.
+
+Pour modifier les courbes, afficher la collection 04 et rendre le guide
+voulu visible dans l’Outliner. Modifier ses points en mode Édition.
+Alt-S ajuste les rayons, Ctrl-T la torsion. Revenir en mode Objet.
+Dans l’éditeur de texte, ouvrir Rubans.py et l’exécuter avec Alt-P.
+Cela reconstruit uniquement A2, A3, A4. Les retouches faites directement
+sur leurs maillages seront remplacées. Aucun script ne tourne au chargement.
+Masquer 03 pour examiner les nouvelles pièces seules.
+
+Une seule pointe par pièce, racine fermée, sections en croissant.
+Vérifications limitées aux cinq vues enregistrées. A2 et A4 pénètrent
+la sous-couche de cheveux aux raccords. Coiffure complète et animation
+à reprendre séparément. La vue de dessus montre encore le fond du carré.

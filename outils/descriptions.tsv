@@ -290,3 +290,7 @@ sources/notes/Mira-V21-regard.md	Note de la V21, avec les formules pour le moteu
 sources/notes/Corps-planches-4-vues.md	Lecture des quatre planches du corps
 sources/notes/Tripo-reference-revue.md	Première lecture de la sculpture Tripo
 sources/notes/Video-Manaimovie-lecons.md	Leçons de la vidéo de Manaimovie
+atelier/frange-a.md	Retour de Louis sur la frange A et reproduction du témoin
+modele/scripts/frange/etude_a.py	Scène Blender de la frange A à partir de la tête V21 ou de l’essai 12
+modele/scripts/frange/rubans_a.py	Reconstruction des trois mèches A depuis leurs courbes
+modele/scripts/frange/notice_a.txt	Notice embarquée de la scène A
