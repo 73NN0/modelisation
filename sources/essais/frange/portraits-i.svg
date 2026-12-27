@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1980" height="1420"><rect width="100%" height="100%" fill="#fcf7ed"/><g font-family="DejaVu Sans" fill="#103332">
+<rect x="0" y="0" width="1980" height="120" fill="#0d302f"/>
+<text x="45" y="82" font-size="60" fill="#fcf7ed" font-family="DejaVu Serif">Mira</text>
+<text x="1934" y="77" font-size="30" fill="#9ae3ce" text-anchor="end">COIFFURE    /    I</text>
+<clipPath id="panel6"><rect x="10" y="130" width="1240" height="1270" fill="white"/>
+</clipPath><g clip-path="url(#panel6)"><image x="-5" y="130" width="1270" height="1270" xlink:href="I/vue2.png"/></g>
+<clipPath id="panel7"><rect x="1280" y="142" width="651" height="611" fill="white"/>
+</clipPath><g clip-path="url(#panel7)"><image x="1294" y="137" width="622" height="622" xlink:href="I/vue3.png"/></g>
+<clipPath id="panel8"><rect x="1280" y="782" width="651" height="611" fill="white"/>
+</clipPath><g clip-path="url(#panel8)"><image x="1301" y="782" width="608" height="608" xlink:href="I/vue4.png"/></g>
+<rect x="1263" y="156" width="2" height="1200" fill="#ccdad1"/>
+<rect x="1298" y="765" width="610" height="2" fill="#ccdad1"/>
+</g></svg>

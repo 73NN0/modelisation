@@ -8,7 +8,7 @@ Légende : ✔ choisie · ? candidate · … à essayer · ✘ échouée · ⛔ 
 
 - `python3 outils/arbre.py --ouvrir tete` · Protéger la V21. Comparer les expressions dans plusieurs poses et contrôler la visibilité des yeux.
 - `python3 outils/arbre.py --ouvrir corps` · Le corps V16 est repris dans V21. Relever les profondeurs de profil et préserver la face avant de reprendre la tenue.
-- `python3 outils/arbre.py --ouvrir cheveux` · Ouvrir H et comparer le dessus à G, puis inspecter la jonction côté frange. Préserver la boucle sous le pan et le dégagement des yeux.
+- `python3 outils/arbre.py --ouvrir cheveux` · Comparer I à la référence 42 et au profil annoté 47. Suivre la longue mèche orange. Préserver la boucle sous le pan et le dégagement des yeux.
 
 ## Branches Git
 
@@ -157,7 +157,7 @@ Vient de : `corps`
   - Essais : cheveux-casque (echec), cheveux-champignon (echec), cheveux-coque-1 (partiel), cheveux-coque-2 (echec), cheveux-arriere-14 (echec)
 - ? **Couche fine sur le crâne, mèches plaquées dessous, mèches qui remplissent le volume dessus** — opérateurs : volume_cible, rubans_bezier — contrôles : decomposition, meche_soulevee, silhouette_visible
   - Note : Sorin : 26 mèches plaquées dessous, 28 mèches-rubans dessus, aucune coque. Louis (25 décembre) : la coque ne doit plus exister comme pièce ; elle donne seulement le volume à couvrir, rempli par les mèches, sur une couche fine.
-  - Essais : cheveux-meches-1 (partiel), cheveux-meches-2 (partiel), cheveux-meches-3 (partiel), cheveux-flux-5 (partiel), cheveux-encre-6 (partiel), cheveux-raie-7 (partiel), cheveux-avant-8 (partiel), cheveux-tempe-9 (partiel), cheveux-traits-10 (partiel), cheveux-virgule-11 (partiel), cheveux-dessous-12 (partiel), cheveux-plis-13 (partiel), cheveux-coiffure-16 (partiel), cheveux-calotte-17 (partiel), frange-astra-a (partiel), frange-astra-b (partiel), frange-astra-c (partiel), frange-astra-d (partiel), frange-astra-e (partiel), frange-astra-f (partiel), frange-astra-g (partiel), frange-astra-h (partiel)
+  - Essais : cheveux-meches-1 (partiel), cheveux-meches-2 (partiel), cheveux-meches-3 (partiel), cheveux-flux-5 (partiel), cheveux-encre-6 (partiel), cheveux-raie-7 (partiel), cheveux-avant-8 (partiel), cheveux-tempe-9 (partiel), cheveux-traits-10 (partiel), cheveux-virgule-11 (partiel), cheveux-dessous-12 (partiel), cheveux-plis-13 (partiel), cheveux-coiffure-16 (partiel), cheveux-calotte-17 (partiel), frange-astra-a (partiel), frange-astra-b (partiel), frange-astra-c (partiel), frange-astra-d (partiel), frange-astra-e (partiel), frange-astra-f (partiel), frange-astra-g (partiel), frange-astra-h (partiel), frange-astra-i (partiel)
 - ? **Courbes guides avec largeur, épaisseur et torsion par point** — opérateurs : rubans_bezier — contrôles : decomposition, meche_soulevee, bords_partages
   - Note : Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange.
   - Essais : cheveux-meche-a3-15 (partiel)
@@ -252,4 +252,5 @@ Vient de : `entree`
 | frange-astra-e | cheveux/sous_couche_et_rubans | partiel | « le jour et la nuit ». Très nette amélioration, finition et lisibilité des mèches encore à travailler. | La raie décentrée couvre le disque de sous-couche. Queue et barrette sont posées à gauche. Les contacts entre les pièces et la régularité de la nuque restent à revoir. |
 | frange-astra-f | cheveux/sous_couche_et_rubans | partiel | Gain incertain, les mèches paraissent encore cylindriques. Queue appréciée. | À maillage constant, les ombres de proximité révèlent les superpositions et le galbe trop régulier des pans du sommet. Garder E comme témoin. |
 | frange-astra-g | cheveux/sous_couche_et_rubans | partiel | Louis relève la succession de boudins autour de la raie sur le filaire et demande la continuité avec les pans du dessous. | La lumière commune réduit l’effet de tube des 39 pièces traitées. Le sommet reste festonné et la nuque régulière. Garder la queue et contrôler les sections sous ombrage neutre. |
-| frange-astra-h | cheveux/sous_couche_et_rubans | partiel | À voir | Courber les dix rubans sur le même volume réduit les creux du sommet. Conserver leurs racines larges. Les limites des pans restent visibles en plongée et la nuque reste régulière. |
+| frange-astra-h | cheveux/sous_couche_et_rubans | partiel | Mieux, mais la raie paraît déplacée et les petits pans ressemblent à des tuiles. | Courber les dix rubans sur le même volume réduit les creux du sommet. Conserver leurs racines larges. Les limites des pans restent visibles en plongée et la nuque reste régulière. |
+| frange-astra-i | cheveux/sous_couche_et_rubans | partiel | À voir | Retirer les dix pans seuls expose la sous-couche. Refaire les départs sur les vingt longueurs suffit à couvrir la fenêtre centrale. La raie visible se limite à l’avant du sommet. |

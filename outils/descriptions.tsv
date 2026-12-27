@@ -303,7 +303,7 @@ planches/frange-racines.svg	Projection des bords des trois grandes mèches A et 
 sources/louis/45-racines-front.webp	Profil A annoté par Louis, racines et vide devant le front
 sources/louis/46-dessus-racines.webp	Maillage en huit vues indiqué par Louis pour le départ des mèches
 sources/essais/dessous/Mira-dessous-essai12.blend	Scène de départ de la frange, essai 12 de l’archive Astra
-sources/essais/frange/*	Scènes A à H, rendus, rotations et variantes de géométrie et de matériau
+sources/essais/frange/*	Scènes A à I, rendus, rotations et variantes de géométrie et de matériau
 planches/Mira-Frange-A.png	Frange A, essai 12 et décomposition
 planches/Mira-Frange-B.png	Racines A et B de profil et du dessus, puis en contexte
 atelier/pans-et-mesures.md	Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel
@@ -343,3 +343,10 @@ modele/scripts/frange/raie_h.py	Reconstruire les dix rubans supérieurs sur la c
 planches/Mira-Raie-G-H.png	Raie en filaire et profil droit en couleur sous les mêmes angles, G et H
 planches/Mira-Coiffure-H.png	Trois portraits de Mira avec les racines reprises
 atelier/frange-h.md	Méthode, contrôles et limites du sommet H
+sources/louis/47-profil-aplomb.webp	Louis repère la verticale au-dessus du bord antérieur de l’oreille
+sources/louis/48-retour-raie-h.webp	Louis décrit les petits pans de la raie de H comme des tuiles
+modele/scripts/frange/racines_i.py	Adaptateur Blender de H vers I. Reprendre les racines des vingt mèches et retirer les dix pans
+modele/scripts/frange/controle_i.py	Contrôle de continuité, exposition de la sous-couche, contacts et soulèvement de la mèche longue
+planches/Mira-Raie-H-I.png	Référence, retrait des pans, reconstruction et soulèvement dans I
+planches/Mira-Coiffure-I.png	I sous trois angles avec le dessin de lumière mis à jour
+atelier/frange-i.md	Retour au profil de Louis et comparaison au témoin sans les dix pans

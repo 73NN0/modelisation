@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1880" height="2420"><rect width="100%" height="100%" fill="#fcf7ed"/><g font-family="DejaVu Sans" fill="#103332">
+<rect x="0" y="0" width="1880" height="125" fill="#0d302f"/>
+<text x="42" y="83" font-size="56" fill="#fcf7ed" font-family="DejaVu Serif">Mira  /  De la raie à la pointe</text>
+<text x="1838" y="78" font-size="27" fill="#9ae3ce" text-anchor="end">ÉTUDE I    •    RACINES</text>
+<rect x="35" y="154" width="590" height="65" fill="#e6e9df"/>
+<text x="53" y="198" font-size="27" fill="#123b35" font-weight="bold">Dessin annoté par Louis</text>
+<clipPath id="panel0"><rect x="35" y="226" width="590" height="540" fill="white"/>
+</clipPath><g clip-path="url(#panel0)"><image x="35" y="204" width="590" height="590" xlink:href="../../louis/42-profil-la-raie.png"/></g>
+<rect x="645" y="154" width="590" height="65" fill="#e6e9df"/>
+<text x="663" y="198" font-size="27" fill="#123b35" font-weight="bold">H   /   Profil gauche</text>
+<clipPath id="panel1"><rect x="645" y="226" width="590" height="540" fill="white"/>
+</clipPath><g clip-path="url(#panel1)"><image x="652" y="211" width="577" height="577" xlink:href="H/vue3.png"/></g>
+<rect x="1255" y="154" width="590" height="65" fill="#bcebdc"/>
+<text x="1273" y="198" font-size="27" fill="#123b35" font-weight="bold">I   /   Profil gauche</text>
+<clipPath id="panel2"><rect x="1255" y="226" width="590" height="540" fill="white"/>
+</clipPath><g clip-path="url(#panel2)"><image x="1262" y="211" width="577" height="577" xlink:href="I/vue3.png"/></g>
+<rect x="35" y="784" width="590" height="65" fill="#e6e9df"/>
+<text x="53" y="828" font-size="27" fill="#123b35" font-weight="bold">H   /   Dessus</text>
+<clipPath id="panel3"><rect x="35" y="856" width="590" height="432" fill="white"/>
+</clipPath><g clip-path="url(#panel3)"><image x="-61" y="606" width="900" height="900" xlink:href="H/fil5.png"/></g>
+<rect x="645" y="784" width="590" height="65" fill="#e6e9df"/>
+<text x="663" y="828" font-size="27" fill="#123b35" font-weight="bold">H   /   Sans les dix pans</text>
+<clipPath id="panel4"><rect x="645" y="856" width="590" height="432" fill="white"/>
+</clipPath><g clip-path="url(#panel4)"><image x="549" y="606" width="900" height="900" xlink:href="I/variantes/omit/vue5.png"/></g>
+<rect x="1255" y="784" width="590" height="65" fill="#bcebdc"/>
+<text x="1273" y="828" font-size="27" fill="#123b35" font-weight="bold">I   /   Racines prolongées</text>
+<clipPath id="panel5"><rect x="1255" y="856" width="590" height="432" fill="white"/>
+</clipPath><g clip-path="url(#panel5)"><image x="1159" y="606" width="900" height="900" xlink:href="I/fil5.png"/></g>
+<rect x="35" y="1306" width="590" height="65" fill="#e6e9df"/>
+<text x="53" y="1350" font-size="27" fill="#123b35" font-weight="bold">H   /   Deux étages</text>
+<clipPath id="panel6"><rect x="35" y="1378" width="590" height="400" fill="white"/>
+</clipPath><g clip-path="url(#panel6)"><image x="-43" y="1228" width="1090" height="1090" xlink:href="H/fil9.png"/></g>
+<rect x="645" y="1306" width="590" height="65" fill="#bcebdc"/>
+<text x="663" y="1350" font-size="27" fill="#123b35" font-weight="bold">I   /   Mèches continues</text>
+<clipPath id="panel7"><rect x="645" y="1378" width="590" height="400" fill="white"/>
+</clipPath><g clip-path="url(#panel7)"><image x="567" y="1228" width="1090" height="1090" xlink:href="I/fil9.png"/></g>
+<rect x="1255" y="1306" width="590" height="65" fill="#bcebdc"/>
+<text x="1273" y="1350" font-size="27" fill="#123b35" font-weight="bold">I   /   En couleur</text>
+<clipPath id="panel8"><rect x="1255" y="1378" width="590" height="400" fill="white"/>
+</clipPath><g clip-path="url(#panel8)"><image x="1177" y="1228" width="1090" height="1090" xlink:href="I/vue9.png"/></g>
+<rect x="35" y="1796" width="590" height="65" fill="#bcebdc"/>
+<text x="53" y="1840" font-size="27" fill="#123b35" font-weight="bold">I   /   Dessus sans accessoires</text>
+<clipPath id="panel9"><rect x="35" y="1868" width="590" height="444" fill="white"/>
+</clipPath><g clip-path="url(#panel9)"><image x="26" y="1803" width="604" height="604" xlink:href="I/controle/raie.png"/></g>
+<rect x="645" y="1796" width="590" height="65" fill="#bcebdc"/>
+<text x="663" y="1840" font-size="27" fill="#123b35" font-weight="bold">I   /   Mèche en orange</text>
+<clipPath id="panel10"><rect x="645" y="1868" width="590" height="444" fill="white"/>
+</clipPath><g clip-path="url(#panel10)"><image x="625" y="1810" width="640" height="640" xlink:href="I/controle/droite.png"/></g>
+<rect x="1255" y="1796" width="590" height="65" fill="#bcebdc"/>
+<text x="1273" y="1840" font-size="27" fill="#123b35" font-weight="bold">I   /   Même mèche soulevée</text>
+<clipPath id="panel11"><rect x="1255" y="1868" width="590" height="444" fill="white"/>
+</clipPath><g clip-path="url(#panel11)"><image x="1235" y="1810" width="640" height="640" xlink:href="I/controle/soulevee.png"/></g>
+<text x="42" y="2375" font-size="28" fill="#103332" >La variante sans les dix pans laisse voir la sous-couche sombre. Dans I, les mèches longues recouvrent la même zone.</text>
+</g></svg>

@@ -77,6 +77,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `frange-d.md` | Frange D, continuité au profil et limites à 80° |
 | `frange-e.md` | Coiffure E assemblée, lecture du dessus, neuf angles et limites de mouvement |
 | `frange-h.md` | Méthode, contrôles et limites du sommet H |
+| `frange-i.md` | Retour au profil de Louis et comparaison au témoin sans les dix pans |
 | `galerie-cheveux.html` | Galerie locale des planches, références, passes et vues de diagnostic de la coiffure |
 | `pans-et-mesures.md` | Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel |
 | `profil-tripo.md` | Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K |
@@ -154,6 +155,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `coiffure_e.py` | Construit la coiffure E, la queue et la barrette à partir de D |
 | `controle.py` | Contrôle de largeur, de vide au front, des intersections et de la boucle sous le pan |
 | `controle_h.py` | Épaisseurs, coupes, ouvertures et pièces inchangées de G à H |
+| `controle_i.py` | Contrôle de continuité, exposition de la sous-couche, contacts et soulèvement de la mèche longue |
 | `coupes_c.py` | Mesurer le relief du raccord sur Tripo 25K, B et C |
 | `encre_g.py` | Adaptateur Blender de la matière G sur les rubans de F |
 | `etude_a.py` | Scènes Blender des franges A et B à partir de la tête V21 ou de l’essai 12 |
@@ -168,6 +170,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `profil_e.py` | Recadre une copie de E pour la fenêtre de contrôle de D |
 | `raccord_c.py` | Construire la scène C à partir de B, sans déplacer les racines ni les pointes |
 | `raccord_d.py` | Construire la copie D et régler les sections de A3 et Voile dans Blender |
+| `racines_i.py` | Adaptateur Blender de H vers I. Reprendre les racines des vingt mèches et retirer les dix pans |
 | `raie_h.py` | Reconstruire les dix rubans supérieurs sur la courbure mesurée de G |
 | `relief_e.py` | Compare les coupes du sommet des coiffures Tripo, D et E |
 | `rubans_a.py` | Reconstruction des trois mèches A depuis leurs courbes |
@@ -207,6 +210,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `Mira-Coiffure-E.png` | Face, trois-quarts, profil et dos de la coiffure E |
 | `Mira-Coiffure-H.png` | Trois portraits de Mira avec les racines reprises |
+| `Mira-Coiffure-I.png` | I sous trois angles avec le dessin de lumière mis à jour |
 | `Mira-Frange-A.png` | Frange A, essai 12 et décomposition |
 | `Mira-Frange-B.png` | Racines A et B de profil et du dessus, puis en contexte |
 | `Mira-Frange-C.png` | Relief du front comparé au témoin B |
@@ -215,6 +219,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-Matieres-E-F.png` | Trois vues identiques avec deux variantes de matériau |
 | `Mira-Matieres-F-G.png` | Lumière commune et ombres individuelles, même géométrie |
 | `Mira-Raie-G-H.png` | Raie en filaire et profil droit en couleur sous les mêmes angles, G et H |
+| `Mira-Raie-H-I.png` | Référence, retrait des pans, reconstruction et soulèvement dans I |
 | `Mira-arriere-controle.png` | Contrôle de dos de l'essai 14 : rouge en trop, bleu non couvert, contour vert du masque du dessin |
 | `Mira-arriere-essai14.png` | Masse arrière, essai 14 : trois vues en gris de la nappe à six sillons |
 | `Mira-avant-controles.png` | Raccords de l’avant, trois passes, vues opposées et décomposition |
@@ -404,7 +409,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
-| `*` | Scènes A à H, rendus, rotations et variantes de géométrie et de matériau |
+| `*` | Scènes A à I, rendus, rotations et variantes de géométrie et de matériau |
 
 ## sources/essais/relief
 
@@ -464,6 +469,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `44-sillons-incompris.png` | Louis, trois vues empilées de la masse de cheveux (rendu gris, puis deux en fausses couleurs) : des sillons tracés en jaune et des points d'interrogation, il ne comprend pas d'où ils viennent |
 | `45-racines-front.webp` | Profil A annoté par Louis, racines et vide devant le front |
 | `46-dessus-racines.webp` | Maillage en huit vues indiqué par Louis pour le départ des mèches |
+| `47-profil-aplomb.webp` | Louis repère la verticale au-dessus du bord antérieur de l’oreille |
+| `48-retour-raie-h.webp` | Louis décrit les petits pans de la raie de H comme des tuiles |
 
 ## sources/lourds
 
