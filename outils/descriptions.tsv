@@ -303,7 +303,7 @@ planches/frange-racines.svg	Projection des bords des trois grandes mèches A et 
 sources/louis/45-racines-front.webp	Profil A annoté par Louis, racines et vide devant le front
 sources/louis/46-dessus-racines.webp	Maillage en huit vues indiqué par Louis pour le départ des mèches
 sources/essais/dessous/Mira-dessous-essai12.blend	Scène de départ de la frange, essai 12 de l’archive Astra
-sources/essais/frange/*	Scènes A et B, volumes isolés et rendus complets sous cinq angles
+sources/essais/frange/*	Scènes A à F, rendus, rotation de E et variantes de géométrie et de matériau
 planches/Mira-Frange-A.png	Frange A, essai 12 et décomposition
 planches/Mira-Frange-B.png	Racines A et B de profil et du dessus, puis en contexte
 atelier/pans-et-mesures.md	Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel
@@ -325,3 +325,9 @@ modele/scripts/frange/profil_e.py	Recadre une copie de E pour la fenêtre de con
 modele/scripts/frange/iris_e.py	Compte les points jaunes visibles au cadrage de D
 modele/scripts/frange/relief_e.py	Compare les coupes du sommet des coiffures Tripo, D et E
 planches/frange-sommet-e.svg	Projection du dessus sans accessoires, sous-couche visible de D et E
+modele/scripts/frange/lumiere_f.py	Étude F, ombres de contact sur la géométrie E
+planches/Mira-Coiffure-E.png	Face, trois-quarts, profil et dos de la coiffure E
+planches/Mira-Frange-C.png	Relief du front comparé au témoin B
+planches/Mira-Frange-D.png	Ouvertures de profil et raccord D
+planches/Mira-Matieres-E-F.png	Trois vues identiques avec deux variantes de matériau
+sources/astra/11-retours/*	Neuf captures transmises par Louis, diagnostic de l’essai 17, réponse à Opus et étude du pan

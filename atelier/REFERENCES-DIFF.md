@@ -1,5 +1,37 @@
 # Chaque référence comparée à notre méthode
 
+## Lecture du 27 décembre · Ce qui change pour Mira
+
+**Coiffure de travail E, variante de matériau F.** Les commandes de reprise et les impasses sont générées dans [ARBRE.md](ARBRE.md). Le [comparatif E et F](../planches/Mira-Matieres-E-F.png) montre les mêmes trois angles. Les scènes sont dans [sources/essais/frange](../sources/essais/frange). Les [neuf captures remises par Louis](../sources/astra/11-retours) et le diagnostic gardent la discussion à côté du résultat.
+
+### Deux témoignages ont été mélangés
+
+Le [texte retrouvé](../sources/references-externes/topologie-8-vues/fils.md) rassemble deux fils. Le premier, **L_ARCH_01**, décrit une orbite fabriquée à partir de vues préparées et l’intervention de plusieurs modèles. Le second, **zenmai_lab555**, privilégie la face et utilise le côté comme indice. La note historique du répertoire attribue trop vite tout le dossier au premier auteur. L’association exacte des pièces jointes aux deux fils reste à confirmer. Le délai, les capacités et les procédés rapportés sont des témoignages.
+
+- En [fil de fer](../sources/references-externes/topologie-8-vues/topologie-8-vues.jpeg), la largeur se maintient sur une bonne partie du trajet. Les divisions se précisent vers les pointes. Les traits du dessus montrent la direction des arêtes. On ne peut en déduire ni la soudure des pièces ni un unique point d’implantation.
+- Dans la [rotation](../sources/references-externes/topologie-8-vues/rendu-tournant.mp4), observer les séparations du bas du carré de dos, puis l’écart entre les pointes et la joue quand la tête s’incline. Les grandes masses restent calmes et peu contrastées. Les [expressions](../sources/references-externes/topologie-8-vues/expressions-tournant.mp4) changent les paupières et la bouche. Le [maillage](../sources/references-externes/topologie-8-vues/expressions-maillage.jpeg) sert à choisir les zones de pli à surveiller. Le film ne prouve aucun type de rig.
+- Le [fil Bézier](../sources/references-externes/bezier-meches/fil.md) fixe le profil et l’effilement libre. Le [film Sorin](../sources/references-externes/sorin/cube-to-sorin.mp4) distingue la couche plaquée, les grands rubans et les mèches intermédiaires. Pour Mira, reprendre le principe de recouvrement. Le nombre de pièces reste propre au dessin.
+- Les [captures Saruda Ken](../sources/references-externes/saruda-ken-visage/fil) montrent d’abord la face, puis le défaut au profil, puis des références ciblées, dont le profil yeux fermés. Dans son [rendu](../sources/references-externes/saruda-ken-visage/video-final-visage.mp4), suivre l’œil lointain, le nez et l’ombre de joue. Garder les clés de regard V21 pour comparer deux coiffures.
+- La [planche VRM](../sources/references-externes/planche-controles-vrm/planche-controles.jpeg) isole la tête, les cheveux et les chevauchements. Le contrôle correspondant de Mira est dans [les poses de E](../sources/essais/frange/variantes/controle). Une passe de profondeur calculée sur le modèle donne la position du premier obstacle vu par la caméra. Une normale décrit une orientation. Une carte générée à partir du dessin suggère un relief. OpenCV peut recaler les vues et mesurer des écarts. Une zone cachée demande toujours une hypothèse. Aucun générateur supplémentaire n’est nécessaire pour le test E/F.
+
+### Essai F · Ce que l’éclairage peut résoudre
+
+Les neuf angles de E et F emploient les mêmes caméras. Le script compare l’empreinte des coordonnées, des faces et des transformations des maillages avant et après le changement de matériau. Aucun déplacement de sommet. Dans Cycles, les ombres de proximité sur 11 mm assombrissent les zones recouvertes. Le bord du ruban reçoit un trait plus étroit et les tons intermédiaires remontent. La queue, la peau, le bijou et la sous-couche gardent leurs matériaux. Les [premiers réglages](../sources/essais/frange/variantes/sh1) accentuaient trop la rondeur. F est le compromis retenu pour comparer. Les arcs au-dessus de la barrette se lisent mieux, mais les lobes du sommet restent réguliers. Ne pas ajouter de mèches pour compenser une ombre trop uniforme.
+
+```sh
+blender -b -Y sources/essais/frange/Mira-Coiffure-E.blend --python-exit-code 1 -P modele/scripts/frange/lumiere_f.py -- "$(mktemp -d)"
+```
+
+Freestyle signale encore des triangles dégénérés au tracé. Le shader Cycles devra être adapté au moteur. La vidéo de la rotation montre E.
+
+### Opus et suite du travail
+
+La [planche corrigée](../sources/astra/11-retours/image(20261227-190520).webp) montre pourquoi les verdicts doivent rester séparés. Sur la révision Opus fe020c2, le garde compare largeur demandée et largeur livrée. Opus rapporte 42 pièces hors seuil sur 43, puis aucune après correction. J’ai lu la recette et le correctif sur cette branche. Je n’ai pas exécuté Odin ici. La position des guides et le raccord de queue restent un autre problème. Sur la branche Astra, éviter l’ancien exporteur cheveux_blender.py pour régénérer le 17. Le chemin de E utilise ses propres scripts. Aucun transfert de code Opus.
+
+**Corps.** Partir de la [fiche P20](../syntheses/Mira-reference.md) et des [quatre dessins](../sources/dessins). Elle signale à la taille environ 9,5 cm de profondeur sur le dessin contre 13,1 sur la base historique. Refaire le relevé à échelle égale avant toute correction. Observer les sections du bassin, de la cuisse et du genou sur le 25K. Les [boucles rouges et jaunes](../sources/references-externes/topologie-boucles) indiquent où suivre les déformations du tronc, de la hanche et du coude. Vérifier ensuite une flexion, puis la distance de la tenue à la peau. Les images du bikini servent au contrôle de la tenue. Le corps reste inchangé dans cette livraison.
+
+## Comparaisons antérieures
+
 25 décembre 2026. La « méthode actuelle » est celle du guide (`.claude/skills/modelisation-personnage-3d/references/guide.md`) et d'`AGENTS.md` : mesurer les dessins, construire en anneaux, le dessin passe avant tout, juger au trois quarts, contrôler ce qui se voit, se corriger seul.
 
 Lecture comme un diff Git :
@@ -174,22 +206,6 @@ Quatre reprises et 6 h 30 perdues, puis 78 min en fixant des valeurs précises.
 
 **Le point qui compte** : `atelier/operateurs/rubans.py` fait déjà tout cela et
 n'avait jamais servi à construire quoi que ce soit.
-
-## Topologie d'une chevelure sous huit angles, dont le DESSUS (27 décembre)
-
-`sources/references-externes/topologie-8-vues/`. Même auteur que ci-dessus.
-
-```
-= nappe continue derrière, pièces séparées devant                 → confirme l'essai 14 et la branche sous_couche_et_rubans
-+ une VUE DU DESSUS d'une chevelure, la première du dépôt         → question ouverte depuis le 25 décembre
-+ de dessus, les quadrilatères RAYONNENT d'un point du sommet     → la raie est la ligne de partage de l'éventail
-+ la nappe est OUVERTE par-dessous : c'est une surface            → notre coque, volume fermé, avait tort sur ce point
-+ bord bas festonné porté par la nappe, pas par des mèches        → confirme les dents mesurées dans carte-cheveux.md
-+ ils FABRIQUENT la vidéo tournante : planche 3 vues → MiniMAX    → piste à part : se donner plus de vues
-  Image → LoRA d'orbite 360° → le modèle. Ils ne partent pas
-  d'une vidéo, ils s'en donnent une
-− son personnage n'a ni queue, ni barrette, ni mèche de tempe     → la structure vaut, pas le détail
-```
 
 ## Planche de contrôles d'un modèle VRM (27 décembre)
 

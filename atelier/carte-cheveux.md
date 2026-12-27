@@ -97,8 +97,7 @@ longueurs trop inégales, ce n'est pas un feston.
 
 ### L'écartement des trajets [Mesuré]
 
-Distance entre une pièce et sa voisine la plus proche : la place **disponible**,
-que la mèche ne peut pas dépasser sans recouvrir sa voisine.
+Distance projetée entre trajets voisins. Cette valeur ne fixe aucune limite de diamètre. Une mèche peut recouvrir sa voisine. Les repères D de la carte et du modèle E désignent des rôles différents. Dans E, D est le pan supérieur et C la boucle du dessous.
 
 | Pièce | racine | milieu | pointe |
 |---|---:|---:|---:|
@@ -108,41 +107,12 @@ que la mèche ne peut pas dépasser sans recouvrir sa voisine.
 | `D` (profil) | 16,5 mm | 32,7 mm | 32,0 mm |
 | `C1`…`C6` (dos) | 24,5 mm | 26 à 41 mm | 26 à 42 mm |
 
-**Devant, la place disponible est multipliée par trois et demi entre la racine
-et la pointe.** Les mèches naissent serrées et s'écartent en descendant.
-
-### Ce que les deux mesures disent ensemble
-
-À la pointe, la place disponible fait 26 à 49 mm, mais la dent réelle en fait
-15,5. **Une mèche n'occupe donc qu'environ la moitié de sa place à son
-extrémité** : le reste est l'échancrure entre deux pointes. C'est ça, le
-feston.
-
-Et à la racine, la place est de 9 à 13 mm devant : la mèche y est forcément
-étroite, le dessin ne lui laisse pas le choix.
-
-On retrouve donc, **par la mesure**, ce que le guide énonce au ch. 11.3 :
-
-> « racine étroite, milieu large, pointe fine.
->  Une mèche de largeur constante fait saucisse. »
-
-C'est la réponse à la crainte de Louis : « avec 6 mèches on retrouve le côté
-PS2 et boudin aplati ». **Le boudin ne vient pas du nombre de mèches, il vient
-de la largeur constante.** Les essais 3 à 13 posaient des rubans de largeur
-fixe, tous de la même largeur entre eux : deux erreurs, aucune liée au nombre.
+**Les trajets se rapprochent vers la raie.** Le dessin ne donne pas directement la largeur des racines. Vérifier les sections et masquer les couches pour lire le recouvrement. Apparier un repère physique entre deux vues, jamais deux bords apparents par leur seule hauteur.
 
 ## Ce qui reste à trancher
 
-1. **Quelle fraction de la place disponible chaque mèche occupe**, le long de
-   son trajet. La mesure borne et oriente, elle ne décide pas. [Inference]
-2. **Comment la masse arrière est faite.** Louis pose les deux termes du
-   problème : un bloc n'est pas déformable et fait cache-misère, six mèches
-   séparées refont le boudin. La troisième voie vient de `character-3d`
-   (`REFERENCES-DIFF.md:85`), qui classe chaque paire de bords voisins en
-   **contact**, **recouvrement** ou **fente**. Six mèches dont les bords sont en
-   contact forment **une nappe creusée de six sillons** : ni un bloc lisse, ni
-   six boudins. Le raccord sans arête vient de la ligne de bombé en `4u(1−u)`
-   de `character-3d` : nulle sur les bords, maximale au milieu.
+1. L’ordre et la profondeur des recouvrements à la nuque.
+2. La mobilité du carré. L’essai 14 à sillons est écarté. La coque sert uniquement de cible invisible.
 3. **Les petites mèches de bord**, non relevées.
 
 ## Deux contrôles à ajouter avant le prochain essai

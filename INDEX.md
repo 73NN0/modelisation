@@ -156,6 +156,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `etude_a.py` | Scènes Blender des franges A et B à partir de la tête V21 ou de l’essai 12 |
 | `iris_e.py` | Compte les points jaunes visibles au cadrage de D |
 | `lecture_profil.py` | Première surface de profil avant et après masquage des deux petites mèches, sans sauvegarde de la scène |
+| `lumiere_f.py` | Étude F, ombres de contact sur la géométrie E |
 | `notice_a.txt` | Notice embarquée de la scène A |
 | `notice_b.txt` | Notice embarquée de la scène B |
 | `planche.py` | Assemblage des deux séries de vues à cadrage constant |
@@ -181,10 +182,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `arbre.py` | Vérifie l'arbre de décision et fabrique atelier/ARBRE.md |
 | `descriptions.tsv` | Les descriptions de cet index |
+| `entree.py` | Lecture du graphe par tâche et vérification des octets contre les pointeurs Git LFS |
 | `indexer.py` | Fabrique cet index |
 | `mesurer_glb.py` | Mesure un modèle : triangles, pièces, défauts |
 | `pdf.css` | Apparence des PDF |
 | `pdf.sh` | Refait les deux PDF |
+| `test_entree.py` | Recette hors ligne du graphe et des erreurs LFS |
 | `vues.py` | Vérifie le catalogue des vues et refait la table « quelle image montre cet angle ? » |
 
 ## outils/atelier
@@ -197,6 +200,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
+| `Mira-Coiffure-E.png` | Face, trois-quarts, profil et dos de la coiffure E |
+| `Mira-Frange-A.png` | Frange A, essai 12 et décomposition |
+| `Mira-Frange-B.png` | Racines A et B de profil et du dessus, puis en contexte |
+| `Mira-Frange-C.png` | Relief du front comparé au témoin B |
+| `Mira-Frange-D.png` | Ouvertures de profil et raccord D |
+| `Mira-Matieres-E-F.png` | Trois vues identiques avec deux variantes de matériau |
 | `Mira-arriere-controle.png` | Contrôle de dos de l'essai 14 : rouge en trop, bleu non couvert, contour vert du masque du dessin |
 | `Mira-arriere-essai14.png` | Masse arrière, essai 14 : trois vues en gris de la nappe à six sillons |
 | `Mira-avant-controles.png` | Raccords de l’avant, trois passes, vues opposées et décomposition |
@@ -271,6 +280,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | Fichier | Contenu |
 |---|---|
 | `*` | Mira en rotation 360 degres, corps entier, generee par Astra : la coiffure sous tous les angles d'un seul tenant |
+
+## sources/astra/11-retours
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Neuf captures transmises par Louis, diagnostic de l’essai 17, réponse à Opus et étude du pan |
 
 ## sources/astra/2-sculpture
 
@@ -370,6 +385,18 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 |---|---|
 | `*` | Coque des cheveux, étape 1, en .obj (mètres, Z vers le haut) |
 
+## sources/essais/dessous
+
+| Fichier | Contenu |
+|---|---|
+| `Mira-dessous-essai12.blend` | Scène de départ de la frange, essai 12 de l’archive Astra |
+
+## sources/essais/frange
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Scènes A à F, rendus, rotation de E et variantes de géométrie et de matériau |
+
 ## sources/essais/relief
 
 | Fichier | Contenu |
@@ -426,6 +453,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `42-profil-la-raie.png` | Louis, de profil : la raie, courte, du sommet au milieu du crâne avant ; ma version trop longue rayée en jaune |
 | `43-essai15-pointe-coupee.png` | Louis, l'essai 15 de profil, cheveux à gauche et crâne nu à droite : un rond rouge entoure une pointe de mèche coupée net devant l'oreille |
 | `44-sillons-incompris.png` | Louis, trois vues empilées de la masse de cheveux (rendu gris, puis deux en fausses couleurs) : des sillons tracés en jaune et des points d'interrogation, il ne comprend pas d'où ils viennent |
+| `45-racines-front.webp` | Profil A annoté par Louis, racines et vide devant le front |
+| `46-dessus-racines.webp` | Maillage en huit vues indiqué par Louis pour le départ des mèches |
 
 ## sources/lourds
 
