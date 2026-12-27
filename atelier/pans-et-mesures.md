@@ -68,4 +68,22 @@ Je garderais la priorité donnée au départ des mèches sur B. Régler la courb
 
 Le contrôle actuel exige seize triangles réunis au sommet final de chaque ruban. Il reste pertinent pour reproduire A et B. Une future pièce à plusieurs pointes aura besoin de son propre test de bord et de continuité. Compter les composantes d’un maillage ne suffit pas à compter les mèches dessinées. Pour C sous D, garder le contrôle du soulèvement.
 
-Liens transmis par Louis le 27 décembre, [aigamedev916](https://x.com/aigamedev916/status/2137181867409596767) et [o_k80_](https://x.com/o_k80_/status/2136993608427536526). Contenu exact non vérifié. Je ne leur attribue pas la vidéo. Dans un [autre fil, les 20 et 21 décembre](https://teapawt.net/o_k80_/status/2134564406067667428), o_k80_ décrit une revue manuelle du visage sous plusieurs angles, avec retours localisés sur le nez, le menton et les pommettes. Pour Mira, le croquis « la boucle passe dessous » est précisément ce type de retour. Le test de soulèvement permet de s’en souvenir.
+## Ce qu’apporte la capture de Louis
+
+Dans sa [publication du 27 décembre](https://x.com/o_k80_/status/2136993608427536526), d’après la traduction française visible sur la capture, o_k80_ dit avoir obtenu de meilleures cartes de profondeur et de normales avec Nano Banana 3 et attribue à Tripo la complétion des volumes autour des yeux. Le corps en T visible dans le visualiseur est sans coiffure. On ignore le format transmis à Tripo, le nombre de vues et les retouches. On ne peut pas en déduire une recette exacte ni juger la déformation en mouvement. Capture conservée séparément dans les fichiers de Louis, `image(20261227-173216).webp`.
+
+Ce témoignage complète le [fil des 20 et 21 décembre](https://teapawt.net/o_k80_/status/2134564406067667428) où la même personne évoquait un essai sans Tripo et une correction manuelle des profils. Il s’agit de deux expériences différentes. Le [message d’aigamedev916](https://x.com/aigamedev916/status/2137181867409596767) reste non vérifié. La lecture d’anime-body provient du code. L’auteur de la vidéo de frange reste à identifier.
+
+Les cartes évoquées ici interviennent en amont de la reconstruction. Nos passes de normales et de profondeur de l’essai 17 sont calculées sur la géométrie déjà construite. Elles permettent d’inspecter ce qu’on a produit. Une carte générée depuis le dessin serait une hypothèse supplémentaire à comparer au profil et au dessus de Mira. Elle ne permet pas à elle seule de voir comment la boucle se prolonge sous D.
+
+## Faut-il une connexion à Blender pour avancer ?
+
+Lecture des dépôts le 27 décembre, sans installation. La scène de référence B a été contrôlée avec Blender 4.3.2 en arrière-plan.
+
+| Dépôt examiné | Usage possible pour Mira |
+|---|---|
+| [MCP for Blender](https://github.com/ahujasid/mcp-for-blender/tree/ed60f22a78d1a30e57178622092dcb6bda0fa9e6) | Un agent local peut voir la scène ouverte, lire les objets et exécuter du Python. L’outil `look` propose plusieurs angles. `generate_3d` peut déléguer le maillage à Tripo ou à d’autres services. Utile si Louis modifie lui-même les guides dans la scène et veut les montrer sans exporter. Garder la connexion sur localhost, sur une copie de travail. |
+| [Blender Skills](https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e) | Les outils fonctionnent aussi sur fichier sans MCP. Versions visées 5.2 LTS et 5.3. Revoir en priorité les contrôles de rendu stylisé, d’export et de pénétration des vêtements en mouvement. Le [guide cheveux](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-hair-grooming/SKILL.md) travaille surtout les guides, brins et cartes. La raie et la direction des pans restent à dessiner. |
+| [Open 3D Skills](https://github.com/Moh4696/open-3d-skills/tree/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e) | Outils web, Three.js et vues éclatées. Intérêt futur pour faire apparaître et masquer les couches dans un visualiseur. |
+
+**Conseil à ce stade.** Garder B comme témoin. En trois quarts, la boucle se lit devant l’oreille. En profil, des jours apparaissent encore au départ de la frange. Vu du dessus, le centre sombre et les départs radiaux du carré prennent le dessus sur la raie. Pour avancer sur le personnage, comparer le volume Tripo existant et B sous les mêmes trois angles. Conserver la tête V21 et le passage de la boucle sous D. Une seule correction à juger sur la prochaine planche, le raccord de la frange à la raie. Réserver les références de vêtements et de rendu à leurs propres comparaisons.
