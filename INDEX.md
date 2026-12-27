@@ -102,6 +102,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `LISEZMOI.md` | Comment reconstruire Mira, et les formules du regard pour le moteur |
 | `armure.py` | Toute la tenue |
 | `build.py` | Lance toute la construction : corps, mains, tête, tenue |
+| `cheveux_arriere.py` | Essai 14 : la masse arrière en une nappe creusée de six sillons, avec son contrôle de dos |
 | `cheveux_carte.py` | Carte de lecture de la coiffure : combien de pièces et qui passe devant qui, sans rien construire |
 | `cheveux_controle.py` | Cheveux : contrôle de ce qui se voit, rouge, bleu, jaune |
 | `cheveux_coque.py` | Cheveux : construction de la coque, bord bas par angle |
@@ -160,6 +161,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
+| `Mira-arriere-controle.png` | Contrôle de dos de l'essai 14 : rouge en trop, bleu non couvert, contour vert du masque du dessin |
+| `Mira-arriere-essai14.png` | Masse arrière, essai 14 : trois vues en gris de la nappe à six sillons |
 | `Mira-avant-controles.png` | Raccords de l’avant, trois passes, vues opposées et décomposition |
 | `Mira-avant-essai8.png` | Essais 7 et 8, avant et après en relief et en rendu manga |
 | `Mira-brise.mp4` | Brise de trois secondes à 24 images par seconde, sans os |

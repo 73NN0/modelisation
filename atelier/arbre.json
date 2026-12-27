@@ -383,7 +383,10 @@
             "character-3d",
             "astra-frange"
           ],
-          "note": "Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange."
+          "note": "Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange.",
+          "essais": [
+            "cheveux-arriere-14"
+          ]
         },
         {
           "id": "implicite",
