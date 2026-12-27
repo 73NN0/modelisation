@@ -111,6 +111,8 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `cheveux_lance.py` | Cheveux : refait relevé, coque, contrôle et planche en une commande |
 | `cheveux_largeurs.py` | Relevé des largeurs : dents du bord bas et écartement des trajets, sans rien construire |
 | `cheveux_meches.py` | Cheveux, essai de mèches : coque en sous-couche, frange en rubans, mèche B soulevée |
+| `cheveux_passes.py` | Contrôles de normales et de profondeur en fausses couleurs, rastérisés en numpy au cadrage de cheveux_rendu |
+| `cheveux_planche.py` | Planche de jugement : une ligne par état, une colonne par angle, avec les deux contrôles de profondeur |
 | `cheveux_releve.py` | Cheveux : relevé sur la planche (masques, queue, yeux, recalage) |
 | `cheveux_rendu.py` | Cheveux : rendu gris avec Blender, dont deux vues sans dessin |
 | `cheveux_tripo.py` | Cheveux : l'arrière caché par la queue, pris sur Tripo et recalé sur la tête V21 |

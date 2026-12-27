@@ -18,6 +18,8 @@ atelier/carte-cheveux.md	La carte de la coiffure : neuf pièces, leurs trajets, 
 modele/scripts/cheveux_largeurs.py	Relevé des largeurs : dents du bord bas et écartement des trajets, sans rien construire
 planches/Mira-largeurs.png	Les largeurs mesurées sur le dessin : place disponible entre pièces, et dents du bord bas
 sources/essais/carte/largeurs.tsv	Chiffres du relevé des largeurs, par pièce et par station
+modele/scripts/cheveux_planche.py	Planche de jugement : une ligne par état, une colonne par angle, avec les deux contrôles de profondeur
+modele/scripts/cheveux_passes.py	Contrôles de normales et de profondeur en fausses couleurs, rastérisés en numpy au cadrage de cheveux_rendu
 modele/scripts/cheveux_arriere.py	Essai 14 : la masse arrière en une nappe creusée de six sillons, avec son contrôle de dos
 planches/Mira-arriere-essai14.png	Masse arrière, essai 14 : trois vues en gris de la nappe à six sillons
 planches/Mira-arriere-controle.png	Contrôle de dos de l'essai 14 : rouge en trop, bleu non couvert, contour vert du masque du dessin
