@@ -73,6 +73,8 @@ Louis ne doit pas avoir à repérer les défauts à votre place. Tout ce qu'il f
 - Un pourcentage global cache les défauts locaux : 1 % d'une vue peut être un bord bien visible.
 - Une coque **en trop** ne s'excuse jamais par une pièce à venir. Seules la frange et la queue peuvent la couvrir.
 - Les retours de Louis sont des images annotées dans `sources/louis/`. Une consigne qui en cite une demande de l'**ouvrir** et de la regarder.
+- **Dans `tmp/`, le nom groupe les fichiers.** Quand Louis transmet un fil, il dépose le message dans `<sujet>.md` et ses pièces jointes sous le même préfixe : `<sujet>-image1.jpeg`, `<sujet>-video1.mp4`. Tout ce qui partage le préfixe va ensemble, et le `.md` donne le texte — inutile d'essayer de lire X, qui refuse la lecture automatique. Le 27 décembre, Opus a cherché à lire les liens et déclaré les fils « non lus » alors que leur contenu était là, sous ses yeux, dans `tmp/`.
+- **`tmp/` se vide.** Son `README.md` dit « les déplacer », pas les copier : après rangement il ne doit rester que ce `README.md`. Vérifier avant de rendre la main.
 
 ## Ranger son travail
 1. Travailler dans une branche à son nom : `claude/cheveux`, `astra/regard`. Ne jamais écrire dans `main` sans l'accord de Louis.

@@ -230,6 +230,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `*` | Astra : modèle de l'étude du regard |
 | `*.zip` | Astra : scripts et explication de l'étude du regard |
 
+## sources/astra/10-rotation-360
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Mira en rotation 360 degres, corps entier, generee par Astra : la coiffure sous tous les angles d'un seul tenant |
+
 ## sources/astra/2-sculpture
 
 | Fichier | Contenu |
