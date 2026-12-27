@@ -441,6 +441,7 @@
         "ouvrir": {
           "passation-k": "Lire le retour de Louis et la revue demandée à Opus",
           "dessus-k": "Directions vers le lien et reflets, illustration non recalée",
+          "matiere-cuivre": "Séparer la lecture de la peau et celle des cheveux",
           "scene-k": "K, coupe et matière",
           "film-k": "Tour de K avec plongée arrière",
           "comparatif-k": "Dessin, J, nouvelle matière et K, cinq bandes isolées",
@@ -753,6 +754,7 @@
     "scene-f": "sources/essais/frange/Mira-Coiffure-F.blend",
     "passation-k": "atelier/PASSATION-K.md",
     "dessus-k": "sources/louis/51-dessus-demi-queue.webp",
+    "matiere-cuivre": "sources/louis/52-matiere-cheveux-cuivre.webp",
     "scene-k": "sources/essais/frange/Mira-Coiffure-K.blend",
     "film-k": "sources/essais/frange/Mira-Coiffure-K.mp4",
     "comparatif-k": "planches/Mira-Soie-J-K.png",

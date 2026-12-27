@@ -34,3 +34,20 @@ La frange s’ouvre près de la barrette. Plus loin, les lignes se resserrent ve
 3. **Nuque.** Vérifier au dos et aux deux profils ce qui appartient au cou, à la sous-couche et aux mèches. Masquer successivement les groupes. Retoucher le trajet des longueurs existantes si nécessaire. Éviter de refermer le tout avec une coque ou de multiplier les petites pièces au sommet.
 
 Si une intervention est décidée, travailler sur une copie et reprendre les mêmes caméras. Préserver les images de comparaison, les clés de mouvement, les recouvrements et le regard. Les décisions de Louis priment sur les illustrations générées. Le futur outil partira du graphe, avec Python limité à la périphérie Blender. Ce sujet reste distinct de la finition de Mira.
+
+## Complément de Louis · Peau, cheveux et queue
+
+Regarder [la capture aux cheveux cuivrés](../sources/louis/52-matiere-cheveux-cuivre.webp). Louis aime cet aspect animé. La référence sert à juger la matière. Conserver la coupe et la palette jade de Mira. Sur cette petite capture de 163 × 137 px, les joues sont calmes. Sur la mèche au-dessus de l’œil, des lignes cuivrées et des ombres fines traversent une plage claire dans le sens de la coiffure. Impossible d’identifier la technique de l’auteur à cette résolution.
+
+J’ai vérifié les affectations dans la scène K et relu [le script de matière](../modele/scripts/frange/soie_k.py). Tete utilise Menthe. Le carré et la queue utilisent Soie de jade. Le lien garde son or. La peau et le carré sont donc déjà séparés. Le carré reçoit de petites oscillations périodiques et un reflet orienté. Sur les rendus, les accents les plus larges dominent et ces variations se perdent.
+
+**Essai conseillé pour le carré seul.** Garder Menthe, la caméra, l’exposition, les positions de sommets et la queue fixes. Comparer K, puis K avec le fond du carré assombri seul, puis ce même fond avec une carte de mèches. Dans cette carte, répartir plusieurs filets de largeur variable par grand pan, certains interrompus, orientés de la racine vers la pointe. Faire varier l’ombre et la position du reflet avec cette information. La texture garde le dessin des filets attaché aux mèches. Le shader règle la manière dont le reflet les traverse quand la caméra tourne. Vérifier le front à taille de portrait, le dessus et le dos en rotation. Rejeter les stries qui scintillent ou un trait régulier par ruban. Ensuite seulement comparer la queue avec son propre matériau liquide.
+
+### Sources consultées pour cette distinction
+
+- [Fiche de tête 余烬, Emao Studio](https://emaostudio.top/games/endfield/endfield-azrila/endfield-azrila-default). Sur l’aperçu « 面部细节 », regarder la frange rouge de face et les longs traits de dos. Les traits suivent la longueur et le reflet traverse plusieurs mèches. La peau offre moins de variations locales. Ce constat visuel ne révèle pas le shader du jeu.
+- [Guide des vues](https://emaostudio.top/guide) et [AI Pose Gallery](https://github.com/anhao/ai-pose-gallery-zh). Les vues cohérentes aident à examiner les bords. La profondeur d’une pose ne fournit pas la direction interne des cheveux.
+- [lilToon, réflexion anisotrope](https://lilxyzw.github.io/lilToon/ja_JP/reflections/anisotropy.html). Paramètres utiles à étudier dans Blender, indépendamment du choix du moteur, notamment largeur du reflet selon deux axes, masque, décalage et variation locale.
+- [80 Level, étude de Weyant dans Blender](https://80.lv/articles/how-to-create-dynamic-wuthering-waves-style-hair-in-blender). Piste de carte dédiée à la distribution de la lumière et de l’ombre sur des groupes de cheveux. Technique à tester. Rien de cette étude n’a été importé dans K.
+
+Inutile de choisir un modèle supplémentaire au hasard. Pour examiner une mise en œuvre, un seul modèle dont l’artiste permet l’étude, avec les UV, les textures de cheveux et le matériau éditable, serait plus utile qu’un maillage seul. Aucun modèle supplémentaire n’est requis pour cet essai.

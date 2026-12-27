@@ -484,6 +484,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `48-retour-raie-h.webp` | Louis décrit les petits pans de la raie de H comme des tuiles |
 | `50-retour-casque-j.webp` | Louis repère sur J la hauteur, la nuque et le départ de la demi-queue |
 | `51-dessus-demi-queue.webp` | Illustration de dessus transmise par Louis après K, directions des mèches et reflets du jade |
+| `52-matiere-cheveux-cuivre.webp` | Référence de Louis après K pour le contraste entre la matière des cheveux et celle de la peau |
 
 ## sources/lourds
 
