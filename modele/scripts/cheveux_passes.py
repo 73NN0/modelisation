@@ -42,8 +42,12 @@ R = pathlib.Path(__file__).resolve().parent.parent.parent
 RES = 600
 ORTHO = .36
 C = np.array([0, -.0156, 1.60])
-VUES = (("face", 0), ("q", 38), ("profil", 90), ("dos", 180),
-        ("profil_d", -90), ("arriere_d", -142))
+# (nom, azimut, élévation). L'élévation n'existait pas : la vue du dessus a été
+# ajoutée le 27 décembre, quand on s'est aperçu que le dépôt contenait un dessin
+# de la coiffure vue de dessus (sources/astra/8-raie-dessus/) et qu'aucun
+# contrôle ne la regardait. C'est pourtant l'angle où les sillons se jugent.
+VUES = (("face", 0, 0), ("q", 38, 0), ("profil", 90, 0), ("dos", 180, 0),
+        ("profil_d", -90, 0), ("arriere_d", -142, 0), ("dessus", 180, 88))
 
 
 def lire_obj(chemin):
@@ -59,22 +63,26 @@ def lire_obj(chemin):
     return np.array(V, float), np.array(F, int)
 
 
-def camera(angle):
+def camera(angle, elev=0):
     """Repère de la caméra : droite, haut, direction de vue. Calqué sur
-    cheveux_rendu.py, où la caméra est posée en (pi/2, 0, r)."""
-    r = math.radians(angle)
+    cheveux_rendu.py, où la caméra est posée en (pi/2 - elev, 0, r).
+
+    À 88 degrés d'élévation on regarde presque à la verticale ; on évite 90
+    pile, où le repère devient indéterminé."""
+    r, e = math.radians(angle), math.radians(elev)
     droite = np.array([math.cos(r), math.sin(r), 0.])
-    haut = np.array([0., 0., 1.])
-    vue = np.array([-math.sin(r), math.cos(r), 0.])     # de la caméra vers le sujet
-    return droite, haut, vue
+    plat = np.array([-math.sin(r), math.cos(r), 0.])
+    vue = plat * math.cos(e) - np.array([0., 0., 1.]) * math.sin(e)
+    haut = np.cross(droite, vue)
+    return droite, haut / np.linalg.norm(haut), vue / np.linalg.norm(vue)
 
 
-def rasteriser(V, F, angle):
+def rasteriser(V, F, angle, elev=0):
     """Tampon de profondeur et carte de normales, par le peintre avec z-tampon.
 
     Rend (profondeur, normales, vu) : profondeur en mètres depuis le plan de la
     caméra, normales en repère caméra, vu = masque des pixels couverts."""
-    droite, haut, vue = camera(angle)
+    droite, haut, vue = camera(angle, elev)
     P = V - C
     u = P @ droite
     v = P @ haut
@@ -122,11 +130,11 @@ def rasteriser(V, F, angle):
     return prof, norm, vu
 
 
-def image_normales(norm, vu, angle):
+def image_normales(norm, vu, angle, elev=0):
     """Normales en fausses couleurs, dans le repère de la caméra.
 
     Une teinte = une orientation. Un pan plat ressort comme un aplat."""
-    droite, haut, vue = camera(angle)
+    droite, haut, vue = camera(angle, elev)
     nx = norm @ droite
     ny = norm @ haut
     nz = -(norm @ vue)            # positif quand la face regarde la caméra
@@ -166,11 +174,11 @@ def passes(objs, sortie, prefixe, glb=None, avec_tete=True):
     V, F = np.vstack(V), np.vstack(F)
     sortie = pathlib.Path(sortie)
     sortie.mkdir(parents=True, exist_ok=True)
-    for nom, a in VUES:
-        prof, norm, vu = rasteriser(V, F, a)
-        cv2.imwrite(str(sortie / f"{prefixe}_normales_{nom}.png"), image_normales(norm, vu, a))
+    for nom, a, e in VUES:
+        prof, norm, vu = rasteriser(V, F, a, e)
+        cv2.imwrite(str(sortie / f"{prefixe}_normales_{nom}.png"), image_normales(norm, vu, a, e))
         cv2.imwrite(str(sortie / f"{prefixe}_profondeur_{nom}.png"), image_profondeur(prof, vu))
-    return [n for n, _ in VUES]
+    return [n for n, _a, _e in VUES]
 
 
 if __name__ == "__main__":

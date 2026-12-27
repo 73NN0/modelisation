@@ -54,7 +54,13 @@ GLB = R / "modele/mira.glb"
 # Les six vues de cheveux_rendu.py, et l'axe de chaque vue dessinée sur la
 # rangée du haut de la planche. None = pas de dessin pour cet angle.
 COLONNES = [("face", "face", AX), ("q", "q", AXQ), ("profil", "profil", PX),
-            ("dos", "dos", AXD), ("profil_d", None, None), ("arriere_d", None, None)]
+            ("dos", "dos", AXD), ("profil_d", None, None), ("arriere_d", None, None),
+            ("dessus", "dessus", None)]
+
+# La vue de dessus n'a pas de repère de recalage : on ne peut pas la cadrer
+# comme les quatre autres. On montre donc la moitié droite du dessin d'Astra
+# (celle avec la queue) telle quelle, redimensionnée, et la planche le dit.
+DESSUS = R / "sources/astra/8-raie-dessus/raie-dessus-dessin.png"
 CASE = 300          # côté d'une case dans la planche finie
 
 
@@ -65,6 +71,12 @@ def cadre_du_dessin(vue, axe):
     La planche est en pixels de la rangée du haut. On passe de l'un à l'autre par
     la similitude de cheveux_releve (rangée haute → rangée basse) et par S_, qui
     donne les mètres par pixel de la rangée basse."""
+    if vue == "dessus":
+        d = cv2.imread(str(DESSUS))
+        if d is None:
+            return None
+        h, w = d.shape[:2]
+        return cv2.resize(d[:, w // 2:], (CASE, CASE), interpolation=cv2.INTER_AREA)
     im = cv2.imread(str(PLANCHE))[:443]
     s, t, _ = similitude(REP["face" if vue == "dos" else vue])
     # centre de la caméra, en pixels de la rangée du bas : x = axe, Y par vers_px
@@ -144,6 +156,8 @@ def planche(sortie, etats):
         for nom, dessin, _ in COLONNES:
             c = np.full((44, CASE, 3), 252, np.uint8)
             t = nom + ("" if dessin else "  (hors planche de tete)")
+            if nom == "dessus":
+                t = "dessus  (dessin non recale)"
             cv2.putText(c, t, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, .62, (30, 30, 30), 2, cv2.LINE_AA)
             tete.append(c)
         rangees.append(np.hstack(tete))

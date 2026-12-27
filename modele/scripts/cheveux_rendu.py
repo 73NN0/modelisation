@@ -47,9 +47,15 @@ C = (0, -.0156, 1.60)
 # angle : 0 = de face ; 38 = trois quarts côté gauche de Mira ; 90 = profil gauche ; 180 = dos.
 # Les deux dernières vues n'ont PAS de dessin : profil droit et trois quarts arrière droit, du côté sans
 # queue de cheval. Elles montrent ce qu'aucun contrôle ne mesure ; on les juge à l'œil, et contre Tripo.
-for nom, a in (('face', 0), ('q', 38), ('profil', 90), ('dos', 180), ('profil_d', -90), ('arriere_d', -142)):
-    r = math.radians(a)
-    cam.location = (C[0] + 2 * math.sin(r), C[1] - 2 * math.cos(r), C[2])
-    cam.rotation_euler = (math.pi / 2, 0, r)
+# La dernière, 'dessus', est à 88 degrés d'élévation : le dépôt contient un
+# dessin de la coiffure vue de dessus (sources/astra/8-raie-dessus/) et aucun
+# contrôle ne la regardait. C'est pourtant l'angle où les sillons se jugent.
+for nom, a, e in (('face', 0, 0), ('q', 38, 0), ('profil', 90, 0), ('dos', 180, 0),
+                  ('profil_d', -90, 0), ('arriere_d', -142, 0), ('dessus', 180, 88)):
+    r, el = math.radians(a), math.radians(e)
+    cam.location = (C[0] + 2 * math.sin(r) * math.cos(el),
+                    C[1] - 2 * math.cos(r) * math.cos(el),
+                    C[2] + 2 * math.sin(el))
+    cam.rotation_euler = (math.pi / 2 - el, 0, r)
     sc.render.filepath = f'{out}_{nom}.png'
     bpy.ops.render.render(write_still=True)
