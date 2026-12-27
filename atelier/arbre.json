@@ -330,7 +330,8 @@
             "cheveux-casque",
             "cheveux-champignon",
             "cheveux-coque-1",
-            "cheveux-coque-2"
+            "cheveux-coque-2",
+            "cheveux-arriere-14"
           ],
           "raison": "Colle aux silhouettes (0 défaut) mais ne contient aucune mèche : impossible à animer ou à soulever. Construite par réflexe sur la méthode de la tête, sans étudier les références. Le relevé, le recalage et le contrôle sont gardés comme instruments. Depuis le 25 décembre, sa construction sert d'opérateur volume_cible (invisible)."
         },
@@ -363,7 +364,8 @@
             "cheveux-traits-10",
             "cheveux-virgule-11",
             "cheveux-dessous-12",
-            "cheveux-plis-13"
+            "cheveux-plis-13",
+            "cheveux-coiffure-16"
           ]
         },
         {
@@ -385,7 +387,6 @@
           ],
           "note": "Manaimovie : queue de 14 points guides, 159 sections. character-3d : deux bords de Bézier et une ligne de bombé, classer chaque bord en contact, recouvrement ou fente. Astra : guides A, B, C relevés sur la frange.",
           "essais": [
-            "cheveux-arriere-14",
             "cheveux-meche-a3-15"
           ]
         },
