@@ -335,3 +335,6 @@ planches/Mira-Matieres-E-F.png	Trois vues identiques avec deux variantes de mat�
 sources/astra/11-retours/*	Neuf captures transmises par Louis, diagnostic de l’essai 17, réponse à Opus et étude du pan
 planches/Mira-Matieres-F-G.png	Lumière commune et ombres individuelles, même géométrie
 modele/scripts/frange/encre_g.py	Adaptateur Blender de la matière G sur les rubans de F
+planches/Mira-Maillage-G.png	G, rendu et arêtes au même angle
+modele/scripts/frange/fils_g.py	Contrôle Blender des arêtes au repos et du coût par groupe
+sources/references-externes/flux-27/*	Vidéo et sept captures de Louis sur maillage, retouches et génération. Lecture dans REFERENCES-DIFF.

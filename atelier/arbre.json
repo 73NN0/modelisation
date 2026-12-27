@@ -444,6 +444,9 @@
           "scene-g": "Lumière par masses",
           "film-g": "Tour de G, matière au repos",
           "comparatif-g": "Comparaison directe F et G",
+          "fil-g": "Apparier rendu et arêtes",
+          "rubans-film": "Comparer les instants t et t + 10 secondes",
+          "rubans-planche": "Sections larges et séparation de la virgule",
           "cours-matiere": "Déformer les guides ou changer de représentation",
           "astra-goutte": "Expérience antérieure en métaballes",
           "materiaux": "Même cadrage E et F",
@@ -480,7 +483,8 @@
           "sources/essais/frange/G/vue6.png",
           "sources/essais/frange/G/vue7.png",
           "sources/essais/frange/G/vue8.png",
-          "sources/essais/frange/G/vue9.png"
+          "sources/essais/frange/G/vue9.png",
+          "sources/essais/frange/G/fil5.png"
         ]
       }
     },
@@ -719,6 +723,9 @@
     "scene-g": "sources/essais/frange/Mira-Coiffure-G.blend",
     "film-g": "sources/essais/frange/Mira-Coiffure-G.mp4",
     "comparatif-g": "planches/Mira-Matieres-F-G.png",
+    "fil-g": "planches/Mira-Maillage-G.png",
+    "rubans-film": "sources/references-externes/flux-27/9Dk3Mw-OBtphqrK-.mp4",
+    "rubans-planche": "sources/references-externes/flux-27/image(20261227-194809).webp",
     "cours-matiere": "atelier/cours/02-matiere-et-animation.md",
     "film-e": "sources/essais/frange/Mira-Coiffure-E.mp4",
     "materiaux": "planches/Mira-Matieres-E-F.png",

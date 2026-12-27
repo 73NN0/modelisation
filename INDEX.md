@@ -155,6 +155,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `coupes_c.py` | Mesurer le relief du raccord sur Tripo 25K, B et C |
 | `encre_g.py` | Adaptateur Blender de la matière G sur les rubans de F |
 | `etude_a.py` | Scènes Blender des franges A et B à partir de la tête V21 ou de l’essai 12 |
+| `fils_g.py` | Contrôle Blender des arêtes au repos et du coût par groupe |
 | `iris_e.py` | Compte les points jaunes visibles au cadrage de D |
 | `lecture_profil.py` | Première surface de profil avant et après masquage des deux petites mèches, sans sauvegarde de la scène |
 | `lumiere_f.py` | Étude F, ombres de contact sur la géométrie E |
@@ -206,6 +207,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `Mira-Frange-B.png` | Racines A et B de profil et du dessus, puis en contexte |
 | `Mira-Frange-C.png` | Relief du front comparé au témoin B |
 | `Mira-Frange-D.png` | Ouvertures de profil et raccord D |
+| `Mira-Maillage-G.png` | G, rendu et arêtes au même angle |
 | `Mira-Matieres-E-F.png` | Trois vues identiques avec deux variantes de matériau |
 | `Mira-Matieres-F-G.png` | Lumière commune et ombres individuelles, même géométrie |
 | `Mira-arriere-controle.png` | Contrôle de dos de l'essai 14 : rouge en trop, bleu non couvert, contour vert du masque du dessin |
@@ -528,6 +530,12 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | Fichier | Contenu |
 |---|---|
 | `LIENS.md` | Dépôt Conxel : un pixel porte sa pièce et sa couche ; licence et leçon |
+
+## sources/references-externes/flux-27
+
+| Fichier | Contenu |
+|---|---|
+| `*` | Vidéo et sept captures de Louis sur maillage, retouches et génération. Lecture dans REFERENCES-DIFF. |
 
 ## sources/references-externes/planche-controles-vrm
 

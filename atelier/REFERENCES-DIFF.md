@@ -1,5 +1,47 @@
 # Chaque référence comparée à notre méthode
 
+## Un même point de vue pour la forme et la matière · 27 décembre 2026
+
+[Planche de Mira](../planches/Mira-Maillage-G.png) · [Vue verticale filaire](../sources/essais/frange/G/fil5.png) · [Vidéo de comparaison fournie par Louis](../sources/references-externes/flux-27/9Dk3Mw-OBtphqrK-.mp4)
+
+### Ce que la nouvelle référence a changé
+
+Le [carton coréen](../sources/references-externes/flux-27/image(20261227-194809).webp) présente des bandes séparées en quadrilatères et annonce l’absence de triangles et de n-gones. La vidéo de vingt secondes associe un tour coloré à un tour filaire. Examiner 0 et 10 s pour la frange, 2 et 12 s pour la tempe, 4 et 14 s pour l’arrière. La vue arrière montre une grande zone de courbure calme entre les attaches. De petites variations colorées la traversent, sans séparation de silhouette correspondante. De face, une large pièce couvre le front et une petite virgule passe en dessous. Les anneaux et fins retours se concentrent sur la silhouette des deux queues. Les fichiers ne prouvent ni le nombre de tentatives, ni le détail des surfaces cachées, ni la technique de peinture. L’attribution commune du texte et du modèle reste à confirmer.
+
+Sur Mira, j’ai donc tracé les arêtes des maillages de cheveux de G aux mêmes caméras que les vues colorées. En plongée on peut compter les bosses à la racine des grandes mèches de la rangée gauche. Sur le profil, le pan supérieur de la tempe couvre la racine de la virgule, ce que l’on cherchait. De dos les rainures verticales entre les larges pièces se prolongent haut. Le motif d’accents blancs en G rend cette répétition plus visible. La référence a les cheveux tirés vers deux attaches. Mira porte un carré libre, donc sa nuque demande des séparations plus franches. Reprendre la hiérarchie des masses en conservant la coupe de Mira.
+
+Le témoin coloré reste G. Pour le prochain essai, prendre un groupe de trois mèches du sommet, conserver l’implantation, la largeur et le contour global, réduire la hauteur de leurs sections près de la raie et décaler les endroits où leurs bords se découvrent. **Test décisif** en vue verticale et en plongée, vérifier sous matériau neutre si les trois lobes deviennent un seul mouvement sans que la peau réapparaisse. En cas d’échec, revenir aux guides de E. Garder la tempe, la queue et les clés du visage. Cette modification de forme reste à faire.
+
+### Distinguer les étapes dans les témoignages
+
+| Document de Louis | Ce qui est rapporté | Décision proposée pour Mira |
+|---|---|---|
+| [Magi et décomposition](../sources/references-externes/flux-27/image(20261227-194827).webp) | Rotation générée, extraction de vues, séparation de calques puis retouches. | Produire une vue manquante si une pièce reste ambiguë. La vue de dessus de Mira existe déjà. Refaire une orbite maintenant apporterait peu. |
+| [Tenue, carte de couleurs et normales](../sources/references-externes/flux-27/image(20261227-194919).webp) | Les îlots UV et leurs noms sont visibles avant la retouche. | Modéliser la tenue sur le corps approuvé, contrôler ses plis majeurs, déplier les UV puis tester couture, liseré et plis fins sous une lumière mobile. Une carte de normales modifie la lumière apparente, elle ne soulève pas le tissu. |
+| [Religieuse et rendu](../sources/references-externes/flux-27/image(20261227-195021).webp) | L’auteur attribue une amélioration au moteur. | Comparer à caméra et maillage constants, comme F et G. Une scène éclairée et habillée ne mesure pas à elle seule la qualité du maillage. |
+| [Génération locale](../sources/references-externes/flux-27/image(20261227-195044).webp) | Une ébauche rapide est montrée. Les chiffres matériels ne sont pas vérifiés. | Exploiter les volumes déjà disponibles de Tripo. Rééchantillonner une pièce avec ses guides conserve mieux l’intention qu’une décimation globale à l’aveugle. |
+| [Zarame](../sources/references-externes/flux-27/image(20261227-195119).webp) | L’auteur souligne le rôle de la référence et reporte la retopologie et le budget. | Juger séparément la ressemblance du portrait, le mouvement et le coût en jeu. |
+| [Asuka](../sources/references-externes/flux-27/image(20261227-195209).webp) et [site public](https://asuka-create.com/body/) | Le site décrit 16 réglages pour un corps du cou aux pieds, l’export OBJ en quads et la sauvegarde des paramètres JSON. Il ne fournit ni tête ni tenue ni rig. | Garder le couple paramètres et géométrie exportée comme modèle d’architecture. Comparer les profils de notre corps et du 25K avant tout changement de base. |
+| [Nocturne](https://06wj.github.io/hilo-vibe-games/cases/nocturne/) | L’interface décrit le cadrage, les couleurs de base, le modèle neutre et les normales. La scène n’a pas démarré dans le navigateur disponible, faute de WebGL 2. | Garder un angle fixe en changeant de mode. Méthode de création et shader exact inconnus. |
+
+### Comment je trierais la prochaine référence
+
+Partir d’une décision encore ouverte. Si la coiffure paraît trop ronde, observer le contour sans texture puis le relief du modèle neutre. Un bord qui dépasse demande de changer la forme. Un contraste interne qui disparaît au changement de matériau relève du rendu. Une pièce qui sort de son logement au mouvement relève du raccord et des poids de déformation. Inscrire dans le graphe le témoin, la référence regardée, le test, le résultat et les limites. Un lien sans hypothèse précise peut rester dans les signets. Le graphisme du personnage et le développement du logiciel ont des calendriers séparés.
+
+**Tripo peut servir de doublure de jeu dès que ses conditions d’usage le permettent.** Pour une simple image fixe, le garder tel quel est une option. Pour Mira animée, commencer par isoler les pièces qui doivent répondre au vent ou se liquéfier. Sur notre 25K, la queue se détache, le carré et la frange appartiennent à une même composante. Une composante commune peut encore être pondérée. Tester le dégagement de la tempe et la stabilité de la raie avant de reconstruire. Garder ce qui passe.
+
+### Coût du témoin G
+
+Le [script de contrôle Blender](../modele/scripts/frange/fils_g.py) compte les triangles après tessellation des faces sur les données de base des objets de cheveux visibles au rendu, avant l’ajout des lignes de visualisation. Les bijoux sont exclus. Les 42 056 quads, 924 triangles et 21 faces de plus de quatre sommets correspondent à **85 594 triangles**. Le sommet en utilise 33 958, la queue et ses deux filets 23 994, le carré 11 712, les autres mèches 10 818 et la sous-couche 5 112. Ce résultat dépasse le budget de 50 000 à 70 000 prévu pour le personnage entier dans DECISIONS.md. C’est une scène d’étude. Garder cette définition pour les gros plans et dériver un maillage de jeu plus léger en réduisant les anneaux sur les parties peu courbées et en conservant les points de flexion. Comparer la silhouette et la pose Brise au témoin dense. Aucune réduction n’a été appliquée ici.
+
+```sh
+d=$(mktemp -d)
+blender -b -Y sources/essais/frange/Mira-Coiffure-G.blend --python-exit-code 1 -P modele/scripts/frange/fils_g.py -- "$d"
+inkscape sources/essais/frange/maillage-g.svg -o "$d/maillage.png"
+```
+
+Le SVG lit les vues archivées. Les arêtes suivent les maillages au repos. Les sourcils et les cils sont masqués uniquement pour la passe filaire.
+
 <a id="etude-g"></a>
 ## Étude G · Pourquoi une mèche prend l’air d’un tube
 
