@@ -34,7 +34,7 @@ les montre, et leurs départs sont bien distincts de la raie.
 | Fait relevé dans `Mira-Coiffure-K.blend` | Ce qu'il implique |
 |---|---|
 | `Queue • courant` = **10 241 sommets**, sur **40 090** de cheveux (26 %) | un tube lisse surdécoupé ; son reflet ne peut qu'être continu |
-| `Carre_00` à `Carre_15` : **373 sommets chacun** ; `Reprise`/`Échappée` : **593 chacun** | clones d'un même gabarit repositionné |
+| `Carre_00` à `Carre_15` : **373 sommets chacun** ; `Reprise`/`Échappée` : **593 chacun** | même résolution de section — mais **pas la même section** (voir Corrections) |
 | **46 objets** partagent le matériau `Mira K • Soie de jade` | la queue n'est effectivement pas séparée |
 | `Brise` n'existe que sur `Queue • courant`, `Sillage`, `Liseré`, en **forme clé** | une interpolation linéaire entre deux poses |
 | `Nuque` existe déjà en forme clé sur `Carre_05` à `Carre_15` | la nuque n'est pas un problème de pose |
@@ -52,9 +52,10 @@ rien derrière : la peau claire du cou passe entre les pointes. Le dégradé ver
 turquoise tombe en outre pile à la hauteur du bord, donc les pointes sont claires sur
 une peau claire et le contraste s'annule.
 
-[Inference] La régularité vient des gabarits clonés relevés ci-dessus : à 373 sommets
-identiques, les seize pièces du carré ont la même section, le même nombre de stries et
-le même effilement.
+~~[Inference] La régularité vient des gabarits clonés relevés ci-dessus.~~ **Corrigé par
+Astra, voir Corrections** : les sections diffèrent. Ce qui est identique est le
+**rythme** — longueurs, espacement, hauteur d'implantation, nombre de rangs — pas la
+géométrie des pièces. La correction porte donc sur le placement.
 
 Allonger les mèches refermerait la coque — c'est l'échec déjà classé. Trois
 corrections, dans cet ordre :
@@ -83,9 +84,10 @@ dépassent. C'est cette différence, plus que la couleur, qui fait « casque vu 
 
 Séparer le matériau est nécessaire mais ne suffira pas : le blocage est la géométrie.
 `Brise` est une **forme clé**, c'est-à-dire une interpolation linéaire entre deux jeux
-de sommets. Elle ne peut ni s'étirer, ni conserver le volume, ni lâcher une goutte,
-et elle perd du volume au milieu de l'interpolation. Pour un moteur, elle coûte une
-seconde copie des 10 241 sommets.
+de sommets. Elle ne donne que **deux poses figées** : elle ne peut ni s'étirer, ni
+lâcher une goutte, ni répondre au mouvement de la tête. Pour un moteur, elle coûte une
+seconde copie des 10 241 sommets. (~~Elle perd du volume au milieu de l'interpolation.~~
+**Faux, corrigé par Astra** : le volume augmente de 1,6 %. Voir Corrections.)
 
 **Proposition : la queue devient une courbe avec un rayon, pas un maillage.** C'est le
 § 4 du cours — `r' = r·√(L/L')` — qu'Astra applique au bras extensible mais pas à la
@@ -176,3 +178,24 @@ Contrôles à ne pas dégrader : `modele/scripts/frange/test_k.py` et `controle.
 traversée de l'anneau au repos, contact des cinq rubans aux cinq poses, aucune nouvelle
 collision avec la tête sur les neuf vues. Et regarder la rotation, pas seulement les
 chiffres, en particulier le profil droit et le trois quarts arrière, que rien ne mesure.
+
+## Corrections apportées par Astra
+
+28 décembre, après relecture de cette note et vérification dans Blender. **Les deux sont
+justes et les passages concernés ci-dessus sont barrés.**
+
+1. **« Clones d'un même gabarit » est faux.** Les pièces à 373 sommets ont des sections
+   différentes. Mon raisonnement allait du nombre de sommets à la forme, ce qui ne tient
+   pas. Le constat visuel reste — le bord bas de `vue6` est régulier — mais la cause est
+   le **rythme**, pas la section.
+2. **« Brise perd du volume » est faux.** Mesuré : le volume du courant principal
+   **augmente de 1,6 %** entre les deux extrémités. L'argument est retiré. La proposition
+   de courbe à rayon variable tient sur les autres raisons, pas sur le volume.
+
+Astra retient par ailleurs les accents transversaux communs à plusieurs mèches, la
+sous-couche de nuque et la courbe dynamique à rayon variable.
+
+## Suite
+
+Les essais ci-dessus sont **remplacés** par ceux de [reference-lily.md](reference-lily.md),
+qui les affine à partir d'une référence apportée par Louis le même jour.
