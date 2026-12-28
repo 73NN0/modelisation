@@ -83,6 +83,7 @@ Fabriqué par `outils/indexer.py`. Ne pas modifier à la main.
 | `galerie-cheveux.html` | Galerie locale des planches, références, passes et vues de diagnostic de la coiffure |
 | `pans-et-mesures.md` | Frange, étude vidéo par pans, lecture d’anime-body et contribution de Voile et Rappel |
 | `profil-tripo.md` | Étude du profil après l’essai 7, annotation de Louis et pistes tirées du 25K |
+| `reference-lily.md` | Ce que Lily d’Azur Promilia apprend pour la finition : hiérarchie des mèches, nuque à trois rangs, accents transversaux, et précaution de licence |
 | `revue-k-opus.md` | Revue indépendante de K par Opus : nuque, textures, queue liquide, désaccords avec Astra et essais proposés |
 
 ## atelier/cours
